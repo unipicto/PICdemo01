@@ -5,3 +5,4 @@ _dl/
 __pycache__/
 *.pyc
 docs/IEEE/
+*.kicad_prl

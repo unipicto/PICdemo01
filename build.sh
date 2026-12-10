@@ -2,7 +2,9 @@
 # Rebuild every generated file of the hardware package, in dependency order.
 #   ./build.sh chip    chip layout, its checks and the link simulation (needs Nazca in .venv, KLayout)
 #   ./build.sh board   board, carrier, bond list, fabrication files, drawings, 3D (needs KiCad 10, KLayout, FreeCAD)
-#   ./build.sh         both
+#   ./build.sh controller   controller schematic and its check, firmware tests (needs KiCad 10, cargo); add ROUTE=1 to place and route the board (about 12 minutes)
+#   ./build.sh fields       3D field check of the bond transition (needs openEMS, see pcb/bond_fieldcheck.py; about 10 minutes)
+#   ./build.sh         chip and board
 # Tool locations: override KICAD, KLAYOUT, FREECAD, PY.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -31,6 +33,24 @@ if [ "${1:-board}" = board ]; then
   cli pcb export step -o photodemo01.step --subst-models --force --drill-origin photodemo01.kicad_pcb
   cli pcb render --side top -w 1800 -h 2400 -o drawings/render_top.png photodemo01.kicad_pcb
   cli pcb render -o drawings/render_iso.png -w 1700 -h 1100 --rotate "-50,0,30" --perspective photodemo01.kicad_pcb
+  "$PY" pcb/bond_diagram.py
   "$FREECAD" pcb/assembly.py | tail -2
+fi
+if [ "${1:-}" = controller ]; then
+  "$KICAD/python" controller/circuit.py | tail -1
+  "$KICAD/python" controller/make_schematic.py | tail -1
+  (cd controller && "$KICAD/kicad-cli" sch erc --severity-all --exit-code-violations -o erc.rpt controller.kicad_sch > /dev/null)
+  (cd controller && "$KICAD/kicad-cli" sch export pdf -o drawings/schematic.pdf controller.kicad_sch > /dev/null)
+  (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY}' --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
+  (cd firmware && cargo test --quiet)
+  if [ "${ROUTE:-}" = 1 ]; then      # the layout is not finished: no fabrication files are exported
+    "$KICAD/python" controller/make_board.py | tail -1 || true
+    (cd controller && "$KICAD/kicad-cli" pcb drc --severity-all --schematic-parity -o drc.rpt controller.kicad_pcb | tail -2)
+    (cd controller && "$KICAD/kicad-cli" pcb render --side top -w 2400 -h 2400 -o drawings/render_top.png controller.kicad_pcb > /dev/null)
+    (cd controller && "$KICAD/kicad-cli" pcb export pdf -o drawings/placement.pdf -l "Edge.Cuts,F.SilkS,F.Fab,B.Fab" --mode-single --black-and-white --include-border-title controller.kicad_pcb > /dev/null)
+  fi
+fi
+if [ "${1:-}" = fields ]; then
+  "$PY" pcb/bond_fieldcheck.py | grep ohm || true
 fi
 echo "build OK: ${1:-chip and board}"

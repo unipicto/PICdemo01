@@ -132,7 +132,7 @@ with open(os.path.join(HERE, "..", "pads.csv")) as f:
 assert len(pads) == 38
 netname = lambda pad: "GND" if pad["kind"] == "RF ground" else pad["name"].replace(" ", "_")
 site = pcbnew.FOOTPRINT(board)
-site.SetReference("U1"); site.Reference().SetVisible(False); site.SetValue("InP_TRX_demo_revB"); site.SetPosition(pt(CHIP_X, CHIP_Y))
+site.SetReference("U1"); site.Reference().SetVisible(False); site.SetValue("InP_TRX_demo_revB"); site.SetPosition(pt(CHIP_X, CHIP_Y)); site.Value().SetVisible(False)     # the drawing names the chip in its notes, not across the notch
 board.Add(site)
 
 
@@ -278,7 +278,7 @@ for layer in (F, IN1, IN2, B):
     board.Add(z)
 
 # --- dimensions for the fabrication drawing ---------------------------------------
-for a, b, h in (((X_W, Y_S), (X_E, Y_S), 6.0), ((X_W, Y_N), (X_W, Y_S), 6.0), ((NOTCH_X, Y_N), (X_E, Y_N), -5.0)):
+for a, b, h in (((X_W, Y_S), (X_E, Y_S), 6.0), ((X_W, Y_N), (X_W, Y_S), 6.0), ((NOTCH_X, NOTCH_S), (X_E, NOTCH_S), 3.0)):
     d = pcbnew.PCB_DIM_ALIGNED(board, pcbnew.PCB_DIM_ALIGNED_T)
     d.SetStart(pt(*a)); d.SetEnd(pt(*b)); d.SetHeight(mm(h)); d.SetLayer(pcbnew.Dwgs_User)
     d.SetUnits(pcbnew.EDA_UNITS_MM); d.SetPrecision(pcbnew.DIM_PRECISION_X_XX); d.Update()

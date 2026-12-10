@@ -1,9 +1,11 @@
 # photoDemo01: an InP transceiver chip demonstrator, from layout to link simulation
 
 A worked, reproducible example of a photonic integrated circuit design flow using only
-free tools: chip layout, layout checks, RF feed design with a field solver, a
+free tools: chip layout, layout checks, RF feed design with field solvers, a
 chip-to-fibre connector model, a 10 Gb/s link simulation with eye diagrams and bit
-error curves, and the specification of a demo board.
+error curves, a chip board with its thin-film carrier and bond list, a controller board
+with an on-board USB-C programmer and debugger, firmware control logic, and the
+assembly, bring-up and test procedure.
 
 ![Chip layout](inp_blocks.png)
 
@@ -12,15 +14,27 @@ Nazca's bundled demo PDK, whose blocks are placeholders with no device data. Eve
 performance figure here comes from assumed textbook values, listed with their ranges
 in `demo_params.py`. Nothing has been fabricated or measured.
 
+What is finished and what is not:
+
+| Part | State |
+|---|---|
+| Chip layout, checks, link simulation | complete (on assumed device values) |
+| Chip board rev B, carrier, bond list | complete, rule check at zero |
+| 3D field check of the RF bond path | done: loss passes, reflection misses its limit by 0.4 dB |
+| Controller circuit and schematic | complete, checked against each other |
+| Controller board layout | **not finished: 108 of 892 connections open**; no fabrication files |
+| Firmware | control logic with tests on a PC; the pin-level part and a flashable file are not written |
+| Bring-up and test procedure | written, never run |
+
 ## The chip
 
 - Two transmitters, each a tunable DBR laser, a booster amplifier and a Mach-Zehnder
   modulator with a 50 Ω ground-signal-ground feed and a monitor photodiode.
-- One receiver: a 1 x 4 arrayed-waveguide demultiplexer and four photodiodes.
+- One receiver: an optical amplifier, a 1 x 4 arrayed-waveguide demultiplexer and four photodiodes.
 - Five optical ports on a 250 µm pitch (alignment loop, loop, TX1, RX, TX2) for an
   expanded-beam connector with a seven-lens array centred on the receive port.
 - Test structures: a tapped loop with a photodiode, and a metal track-resistance test.
-- 6.7 x 2.6 mm, 37 bond pads (`pads.csv`).
+- 6.7 x 2.6 mm, 38 bond pads (`pads.csv`).
 
 ## Results in one table
 
@@ -30,13 +44,14 @@ nominal parameter set, per lane, against IEEE 802.3 Clause 52 (10GBASE-E) limits
 | Quantity | Result | Limit | |
 |---|---|---|---|
 | Average launch power | 3.3 dBm | -4.7 to 4.0 dBm | pass |
-| Launch OMA | 5.0 dBm | at least -1.7 dBm | pass |
-| Extinction ratio | 8.3 dB | at least 3 dB | pass |
-| Eye mask, back to back | 71 % margin (no noise or jitter) | no hits | pass |
-| Dispersion and eye-closure penalty, 40 km | 0.3 dB | at most 3.0 dB | pass |
-| Modulator electrode bandwidth | 7.4 GHz | at least 7.2 GHz (own criterion) | pass, 40 % of random parameter sets |
-| Receiver sensitivity (OMA) | -12.4 dBm | at most -14.1 dBm | **fail by 1.7 dB** |
-| Link margin over a 10.9 dB channel | 6.9 dB | at least 0 dB | pass |
+| Launch OMA | 5.1 dBm | at least -1.7 dBm | pass |
+| Extinction ratio | 8.9 dB | at least 3 dB | pass |
+| Eye mask, back to back | 78 % margin (no noise or jitter) | no hits | pass |
+| Dispersion and eye-closure penalty, 40 km | 0.5 dB | at most 3.0 dB | pass |
+| Modulator electrode bandwidth | 8.0 GHz | at least 7.2 GHz (own criterion) | pass, 49 % of random parameter sets |
+| Receiver sensitivity (OMA) | -21.2 dBm | at most -14.1 dBm | pass |
+| Link margin over a 10.9 dB channel | 15.8 dB | at least 0 dB | pass |
+| RF bond path, to 7.7 GHz (3D field solution) | loss 0.5 dB, reflection -9.6 dB | 1 dB, -10 dB | loss passes, **reflection fails by 0.4 dB** |
 
 The clause is used as a familiar reference set. The chip is not a 10GBASE-ER device,
 and several limit values were written from memory of the standard: confirm them in
@@ -55,8 +70,16 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | `demo_params.py` | Every simulation parameter with range and source, and the reference limits |
 | `link_sim.py` | Device curves, eye diagrams, bit error curves, link budget, tolerance run |
 | `results/` | Plots and `summary.md` |
-| `docs/hardware.md` | Demo board requirements, controller choice, architecture, bill of materials, breakout board |
-| `pcb/make_board.py` | Generates the chip breakout board for KiCad from `pads.csv` |
+| `docs/hardware.md` | Requirements, controller choice, architecture, bills of materials, chip board |
+| `docs/controller.md` | Controller board: blocks, programming and debugging, state of the layout, what is not verified |
+| `docs/bringup.md` | Assembly, bring-up and test steps with pass limits |
+| `pcb/make_board.py` | Generates the chip board for KiCad from `pads.csv` |
+| `pcb/make_carrier.py` | Thin-film carrier layout and the bond list `pcb/bonds.csv` |
+| `pcb/bond_diagram.py` | Bond diagram for the wire bonder |
+| `pcb/bond_fieldcheck.py` | 3D field solution of board line, bond wires and carrier line |
+| `controller/` | Controller board: circuit as data, generated schematic, placement and routing script |
+| `firmware/` | Control logic and its tests |
+| `build.sh` | Rebuilds everything in order |
 | `pcb/assembly.py` | Adds chip, carrier, cooler, ferrule and base plate to the board's STEP file in FreeCAD |
 | `pcb/fab/`, `pcb/drawings/` | Gerber, drill and placement files; fabrication and assembly drawings; renders |
 
@@ -69,6 +92,8 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | KLayout 0.30 | viewing, checks, rendering | GPL |
 | KiCad 10 | breakout board, rule check, Gerber, drawings, STEP | GPL |
 | FreeCAD 1.1 | 3D assembly | LGPL |
+| openEMS 0.37 | 3D field solution of the bond path | GPL |
+| Rust (cargo) | firmware tests | MIT / Apache-2.0 |
 | Autodesk Fusion (optional) | native 3D file of the assembly, through its MCP server | proprietary |
 
 ## Run it
@@ -86,11 +111,15 @@ klayout_app -b -r klayout_check.py -rd gds=<full path>/inp_blocks.gds -rd lyp=<f
 
 The layer file `demofab_klayout_colors.lyp` ships inside Nazca's `demofab` folder.
 
+Or, with the tools in their default places: `./build.sh chip`, `./build.sh board`,
+`./build.sh controller`, `./build.sh fields` (see the comments at the top of `build.sh`).
+
 ## Limits worth knowing
 
 - Assumed, not known: chip thickness 350 µm, metal thickness 1 µm, and every device value.
 - The demo PDK's modulator is a DC phase shifter; high-speed operation is modelled, not shown.
-- The field solver is static and 2D: no loss, dispersion or 3D effects at the taper and pads.
+- The chip's field solver is static and 2D. The 3D solution covers one board-to-carrier hop only, without loss.
+- The controller board is unrouted in part, unbuilt, and its circuit is not simulated.
 - The connector model is paraxial with ideal lenses.
 - The eye diagrams contain no noise or jitter, so mask margins are upper bounds.
 
