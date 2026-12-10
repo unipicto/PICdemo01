@@ -79,7 +79,7 @@ python -m venv .venv
 klayout_app -b -r klayout_check.py -rd gds=<full path>/inp_blocks.gds -rd lyp=<full path>/demofab_klayout_colors.lyp -rd png=<full path>/inp_blocks.png
 .venv/Scripts/python connector_sim.py
 .venv/Scripts/python link_sim.py
-<KiCad>/bin/python pcb/make_board.py                # KiCad's own Python; then kicad-cli pcb drc and export
+<KiCad>/bin/python pcb/make_board.py                # KiCad's own Python; then kicad-cli pcb drc and the exports
 <FreeCAD>/bin/freecadcmd pcb/assembly.py
 ```
 
