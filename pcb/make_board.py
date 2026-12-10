@@ -234,7 +234,7 @@ for layer in (F, IN1, IN2, B):
     board.Add(z)
 
 # --- dimensions for the fabrication drawing ---------------------------------------
-for a, b, h in (((X_W, Y_S), (X_E, Y_S), 6.0), ((X_W, Y_N), (X_W, Y_S), 6.0), ((X_E, NOTCH_N), (X_E, NOTCH_S), -5.0), ((NOTCH_X, Y_N), (X_E, Y_N), -5.0)):
+for a, b, h in (((X_W, Y_S), (X_E, Y_S), 6.0), ((X_W, Y_N), (X_W, Y_S), 6.0), ((NOTCH_X, Y_N), (X_E, Y_N), -5.0)):
     d = pcbnew.PCB_DIM_ALIGNED(board, pcbnew.PCB_DIM_ALIGNED_T)
     d.SetStart(pt(*a)); d.SetEnd(pt(*b)); d.SetHeight(mm(h)); d.SetLayer(pcbnew.Dwgs_User)
     d.SetUnits(pcbnew.EDA_UNITS_MM); d.SetPrecision(pcbnew.DIM_PRECISION_X_XX); d.Update()
@@ -247,7 +247,9 @@ NOTES = """FABRICATION NOTES
 4. Finish ENEPIG, wire-bondable (gold wire) on the bond fingers beside the notch.
 5. Solder mask both sides, none on the bond fingers. Legend white, top only.
 6. Minimum track and gap 0.15 mm, minimum drill 0.20 mm.
-7. The notch is routed; inside corner radius 0.5 mm maximum."""
+7. Notch: 8.00 mm deep from the east edge, 4.60 mm wide, 27.70 mm from the north and from the south edge.
+   Routed; inside corner radius 0.5 mm maximum.
+8. Drill sizes and counts: see the drill maps in fab/."""
 text(NOTES, (76.0, 4.0), 1.3, layer=pcbnew.Dwgs_User)
 ds = board.GetDesignSettings()
 ds.SetAuxOrigin(pt(X_W, Y_S))                                # drill and placement files count from the south-west corner
@@ -273,4 +275,9 @@ with open(OUT.replace(".kicad_pcb", ".kicad_dru"), "w") as f:
     f.write('(version 1)\n(rule "edge-launch connector pads"\n  (condition "A.memberOfFootprint(\'J*\') && A.Type == \'Pad\' && A.Pad_Type == \'SMD\'")\n  (constraint edge_clearance (min 0mm)))\n')
 rf = {name: round(length, 2) for name, length in bond.items() if name.startswith("RF")}
 print("bond wire length in plan: longest %.2f mm (%s); RF pads %s" % (max(bond.values()), max(bond, key=bond.get), rf))
+length = {}
+for t in board.GetTracks():
+    if t.GetNetname().startswith("RF") and t.Type() == pcbnew.PCB_TRACE_T:
+        length[t.GetNetname()] = length.get(t.GetNetname(), 0) + pcbnew.ToMM(t.GetLength())
+print("RF line lengths, mm:", {k: round(v, 1) for k, v in length.items()})
 print("OK:", OUT, "- %d nets, %d footprints, %d tracks and vias" % (len(nets), len(board.GetFootprints()), len(board.GetTracks())))

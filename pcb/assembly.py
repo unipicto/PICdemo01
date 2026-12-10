@@ -52,10 +52,11 @@ z_chip = T_PCB - CHIP[2]
 z_carrier = z_chip - CARRIER_T
 z_tec = z_carrier - TEC_T
 x0, y0 = NOTCH[0] + GAP, NOTCH[1] + GAP
-carrier = block("carrier_AlN", x0, y0, z_carrier, NOTCH[2] - x0, NOTCH[3] - NOTCH[1] - 2 * GAP, CARRIER_T)
-tec = block("cooler", x0, y0, z_tec, NOTCH[2] - x0, NOTCH[3] - NOTCH[1] - 2 * GAP, TEC_T)
-chip = block("chip_InP", CHIP_XY[0], CHIP_XY[1], z_chip, *CHIP)
 facet = CHIP_XY[0] + CHIP[0]
+x1 = facet - 0.05                                        # the facet overhangs the carrier so the ferrule can come close
+carrier = block("carrier_AlN", x0, y0, z_carrier, x1 - x0, NOTCH[3] - NOTCH[1] - 2 * GAP, CARRIER_T)
+tec = block("cooler", x0, y0, z_tec, x1 - x0, NOTCH[3] - NOTCH[1] - 2 * GAP, TEC_T)
+chip = block("chip_InP", CHIP_XY[0], CHIP_XY[1], z_chip, *CHIP)
 ferrule = block("lens_ferrule", facet + 0.05, CHIP_XY[1] + LENS_Y - FERRULE[1] / 2, T_PCB - FERRULE[2] / 2 - CHIP[2] / 2, *FERRULE)
 plate = block("base_plate", -3.0, -3.0, -STANDOFF - PLATE_T, 34.0 + 3.0 + 6.0, 66.0, PLATE_T)
 pedestal = block("pedestal", x0 - 1.0, y0 - 1.0, -STANDOFF, NOTCH[2] - x0 + 4.0, NOTCH[3] - NOTCH[1] - 2 * GAP + 2.0, z_tec + STANDOFF)
@@ -71,6 +72,9 @@ for part in added:
         if shape is pcb and part in spacers:
             continue                                         # spacers touch the board face
         assert part.Shape.common(shape).Volume < 1e-6, part.Name + " cuts into the board or a connector"
+for i, a in enumerate(added):
+    for b in added[i + 1:]:
+        assert a.Shape.common(b.Shape).Volume < 1e-6, a.Name + " cuts into " + b.Name
 assert abs(tec.Shape.BoundBox.ZMin - pedestal.Shape.BoundBox.ZMax) < 1e-6 and abs(pedestal.Shape.BoundBox.ZMin - plate.Shape.BoundBox.ZMax) < 1e-6
 assert chip.Shape.BoundBox.YMin > carrier.Shape.BoundBox.YMin and chip.Shape.BoundBox.YMax < carrier.Shape.BoundBox.YMax
 print("chip top z %.2f, board top z %.2f, cooler z %.2f..%.2f, plate top z %.2f" % (chip.Shape.BoundBox.ZMax, T_PCB, z_tec, z_carrier, -STANDOFF))
