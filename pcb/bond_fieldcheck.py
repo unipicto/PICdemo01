@@ -18,7 +18,8 @@ What is modelled (um, y along the line, z = 0 the top of board and carrier):
 Limits, set before the first run: board line 50 +/- 5 ohm; up to 7.7 GHz (0.75 x bit rate)
 reflection below -10 dB and loss below 1 dB.
 
-shortcut: metal has no thickness and no loss, FR-4 and AlN are lossless, the chip, its bond, the cooler
+shortcut: metal has no thickness and no loss, AlN is lossless, the runs stop at a step limit before the
+carrier's resonances have died away (curves near a resonance are rough), the chip, its bond, the cooler
 under the carrier and the neighbouring lines are left out; measure the built part with a network analyser.
 """
 import os
@@ -44,7 +45,7 @@ Y_FINGER, Y_BOND_B, Y_BOND_C = -1300.0, -1450.0, -680.0
 
 def run(name, signal_wires, wrap=False, all_grounds=False):
     """S11, S21, board-line impedance for one variant. wrap: carrier top ground joined to its back along three edges.
-    all_grounds: also the ground wires of the other lines (two south, three north, three west), as in pcb/bonds.csv."""
+    all_grounds: also the ground wires of the other lines (two south, four north, three west), as in pcb/bonds.csv."""
     fdtd = openEMS(NrTS=80000, EndCriteria=1e-4)
     fdtd.SetGaussExcite(F_MAX / 2, F_MAX / 2)
     fdtd.SetBoundaryCond(["MUR", "MUR", "PML_8", "MUR", "PEC", "MUR"])       # the floor is the metal base plate: the common ground
@@ -52,7 +53,7 @@ def run(name, signal_wires, wrap=False, all_grounds=False):
     fdtd.SetCSX(csx)
     mesh = csx.GetGrid()
     mesh.SetDeltaUnit(1e-6)
-    mesh.AddLine("x", [0, 40, 76, 100, 165, 190, 350, 415, 450, 550, 1500, X_E - 50, X_E, X_E + 600, 900, 800, 1000, 1800, 1700, 1900, 1850, 2300, 2950])
+    mesh.AddLine("x", [0, 40, 76, 100, 165, 190, 350, 415, 450, 550, 1500, X_E - 50, X_E, X_E + 600, 900, 800, 1000, 950, 1800, 1700, 1900, 1850, 2300, 3200])
     mesh.AddLine("x", [-40, -76, -100, -165, -190, -350, -415, -450, -550, -1500, X_W + 50, X_W, X_W - 200, X_W - 650, X_W - 1000, X_W + 110])
     mesh.AddLine("x", np.arange(-640, 641, 45))
     mesh.SmoothMeshLines("x", 250, 1.4)
@@ -63,7 +64,7 @@ def run(name, signal_wires, wrap=False, all_grounds=False):
     mesh.AddLine("z", [-1200, -H_ALN, -H_FR4, -150, -100, -50, 0, 50, LOOP, 1600])
     mesh.SmoothMeshLines("z", 200, 1.4)
 
-    fr4, aln, metal = csx.AddMaterial("FR4", epsilon=4.3), csx.AddMaterial("AlN", epsilon=8.8), csx.AddMetal("metal")
+    fr4, aln, metal = csx.AddMaterial("FR4", epsilon=4.3, kappa=0.024), csx.AddMaterial("AlN", epsilon=8.8), csx.AddMetal("metal")     # FR-4 loss tangent 0.02 at 5 GHz
     xa, xb = mesh.GetLine("x", 0), mesh.GetLine("x", -1)
     # board: plane 0.3 mm back from the edge, side grounds joined to it by a wall (the via row), ground fingers on one via each
     fr4.AddBox([xa, Y0, -1200], [xb, Y_EDGE, 0])
@@ -81,7 +82,7 @@ def run(name, signal_wires, wrap=False, all_grounds=False):
             metal.AddCurve([[x] * 4, [Y_BOND_B, Y_BOND_B, Y_BOND_C, Y_BOND_C], [0, LOOP, LOOP, 0]])
         metal.AddBox([-1500, Y1 + 200, -1200], [X_E, Y1 + 1100, 0], priority=5)             # board ground north and west of the carrier, as solid metal
         metal.AddBox([X_W - 1000, 0, -1200], [X_W - 200, Y1, 0], priority=5)
-        for x in (1850, 2300, 2950):
+        for x in (950, 1850, 2300, 3200):
             metal.AddCurve([[x] * 4, [Y1 - 120, Y1 - 120, Y1 + 650, Y1 + 650], [0, LOOP, LOOP, 0]])
         for y in (1300, 2200, 3100):
             metal.AddCurve([[X_W + 110, X_W + 110, X_W - 650, X_W - 650], [y] * 4, [0, LOOP, LOOP, 0]])
@@ -155,7 +156,7 @@ if __name__ == "__main__":
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    variants = [("as drawn: all 13 ground wires", 2, False, True), ("only this line's 2 ground wires", 2, False, False), ("1 signal wire, 2 ground wires", 1, False, False),
+    variants = [("as drawn: all 11 ground wires", 2, False, True), ("only this line's 2 ground wires", 2, False, False), ("1 signal wire, 2 ground wires", 1, False, False),
                 ("2 ground wires, carrier top joined to back", 2, True, False)]
     db = lambda s: 20 * np.log10(np.abs(s))
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), tight_layout=True)

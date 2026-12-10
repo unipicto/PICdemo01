@@ -1,4 +1,6 @@
-# Re-runs what a hosted machine can run. Never run yet: it starts with the first push.
+# Checks the committed boards and runs the firmware tests. Never run yet: it starts with the first push.
+# It does NOT re-run the generator scripts: they look for KiCad's Windows programs and for tools that are
+# not on a hosted machine. Regenerate locally with ./build.sh before committing.
 # Not run here: the chip layout (Nazca is not on the package index; install it by hand, see README),
 # KLayout checks, the 3D assembly (FreeCAD) and the field solutions. Run ./build.sh locally for those.
 name: check

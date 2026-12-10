@@ -96,7 +96,7 @@ for p in (p for p in pads if p["kind"] == "RF"):
     total += bond(p["name"] + " carrier-board", (f["x"], y1 - sgn * 60), (f["x"], y_fing), 0, 0, wires=2)
     rf_report[p["name"]] = total / 1000
     for g in (g for g in pads if g["name"] == p["name"] + " G"):       # grounds: chip pad to the carrier ground beside the line, on to the board
-        gf = min((q for q in fingers if q["name"] == g["name"]), key=lambda q: abs(q["x"] - g["x"]))
+        gf = next(q for q in fingers if q["name"] == g["name"] and (q["x"] > f["x"]) == (g["x"] > p["x"]))     # the ground finger on the same side of the signal as the pad
         bond(g["name"] + " chip-carrier", (g["x"], g["y"]), (g["x"] + (g["x"] - p["x"]) * 0.3, y0 + sgn * 60), Z_CHIP, 0)
         bond(g["name"] + " carrier-board", (gf["x"], y1 - sgn * 60), (gf["x"], y_fing), 0, 0)
 

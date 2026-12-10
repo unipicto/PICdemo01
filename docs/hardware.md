@@ -25,7 +25,7 @@ sheet could be fetched; `docs/controller.md` lists what could not be checked.
 | Modulator arm bias, 2 channels | 0 to -8.1 V, 16-bit, on one end of each bias electrode; the other end is read back | transfer curve, Vπ 2.5 to 6 V |
 | Modulator RF drive, 2 channels | 2.5 V peak to peak into 50 Ω, 3 dB bandwidth at least 7.5 GHz, from an external pattern generator and driver amplifier | drive swing, bit rate |
 | RF termination, 2 channels | external 50 Ω load on each "RF out" connector (the electrode is a through line) | electrode model |
-| Slow photodiode read-out, 5 inputs (2 monitors, 2 absorbers, test photodiode) | 1 µA to 5 mA, reverse bias 2 V | launch power |
+| Slow photodiode read-out, 5 inputs (2 monitors, receiver photodiodes 2 to 4) | 1 µA to 2.5 mA, pad held at -2.5 V; the absorbers are grounded, the test photodiode is for a probe station | launch power |
 | Fast receiver, 1 lane (PD1) | transimpedance amplifier die on the carrier, input noise at most 14 pA/√Hz, 7.5 GHz; PD2 to PD4 are read at DC | receiver model |
 | Temperature control | 25 to 45 °C set point, ±0.01 K, 1.5 A bidirectional | about 0.7 W chip heat |
 | Track-resistance test R1-R2 | on a probe station, 4-wire; not driven by the controller | layout |
@@ -122,12 +122,12 @@ Limits of rev B, stated plainly:
   1.0 nH in series, which the link simulation uses (`demo_params.py` `bond_l`).
 - **3D field check** of the board line, the 0.97 mm hop and the carrier line: `pcb/bond_fieldcheck.py`,
   results in `results/bond_transition.txt` and `.png`. The board line alone solves to
-  50.4 ohm. For the hop with all 13 ground wires of the bond list, up to 7.7 GHz: loss at most 0.5 dB
-  (limit 1 dB, passes), reflection at most -9.6 dB (limit -10 dB, **fails by 0.4 dB**), and the hop
-  acts like about 0.70 nH (the rule of thumb gave 0.58 nH). With only the line's own two ground wires
-  the carrier's ground resonates near 5 GHz and the path fails outright: **every ground wire in the
-  bond list is part of the RF path.** The model is lossless and did not fully settle, so take these
-  figures as good to about 1 dB. Not modelled: the chip-side hop, the chip, the cooler under the carrier.
+  50.4 ohm. For the hop with all 11 ground wires of the bond list, up to 7.7 GHz: loss at most 0.65 dB
+  (limit 1 dB) and reflection at most -10.7 dB (limit -10 dB): inside both limits, the reflection only
+  just. The hop acts like about 0.59 nH (the rule of thumb gave 0.58 nH). With only the line's own two
+  ground wires the carrier's ground resonates near 5 GHz and the path fails outright: **every ground
+  wire in the bond list is part of the RF path.** The runs stop at a step limit before the carrier's
+  resonances have died away, so read the result as "at the limit", not as a margin. Not modelled: the chip-side hop, the chip, the cooler under the carrier.
 - **One fast receive lane only:** PD1 goes to the amplifier die; PD2 to PD4 are DC read-outs.
 - **Amplifier overload:** at full receive-amplifier gain and the overload power the photocurrent swing is
   2.66 mA against the die's 2.5 mA rating. Reduce the RSOA current at high input power.

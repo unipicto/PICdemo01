@@ -1,5 +1,5 @@
-board line alone: 50.4 ohm, S11 max -50.1 dB, S21 min -0.00 dB to 7.7 GHz | PASS
-as drawn: all 13 ground wires              line 51.6 ohm | to 7.7 GHz: S11 max -9.6 dB, S21 min -0.52 dB | about 0.70 nH at 2 GHz | FAIL
-only this line's 2 ground wires            line 51.6 ohm | to 7.7 GHz: S11 max -2.9 dB, S21 min -9.49 dB | about 1.67 nH at 2 GHz | FAIL
-1 signal wire, 2 ground wires              line 51.6 ohm | to 7.7 GHz: S11 max -2.6 dB, S21 min -9.49 dB | about 1.85 nH at 2 GHz | FAIL
-2 ground wires, carrier top joined to back line 51.6 ohm | to 7.7 GHz: S11 max -3.1 dB, S21 min -8.98 dB | about 1.57 nH at 2 GHz | FAIL
+board line alone: 50.4 ohm, S11 max -50.0 dB, S21 min -0.00 dB to 7.7 GHz | PASS
+as drawn: all 11 ground wires              line 51.5 ohm | to 7.7 GHz: S11 max -10.7 dB, S21 min -0.65 dB | about 0.59 nH at 2 GHz | PASS
+only this line's 2 ground wires            line 51.6 ohm | to 7.7 GHz: S11 max -3.1 dB, S21 min -9.51 dB | about 1.61 nH at 2 GHz | FAIL
+1 signal wire, 2 ground wires              line 51.6 ohm | to 7.7 GHz: S11 max -2.8 dB, S21 min -9.52 dB | about 1.79 nH at 2 GHz | FAIL
+2 ground wires, carrier top joined to back line 51.6 ohm | to 7.7 GHz: S11 max -3.3 dB, S21 min -9.02 dB | about 1.51 nH at 2 GHz | FAIL
