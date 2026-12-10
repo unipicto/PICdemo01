@@ -1,0 +1,54 @@
+ERC report (2026-12-10T20:15:03, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /01 Power in/
+
+***** Sheet /02 Quiet 5 V rails for the current sources/
+
+***** Sheet /03 Negative rails/
+
+***** Sheet /04 Microcontroller, its own USB, headers/
+
+***** Sheet /05 Programmer and debugger/
+
+***** Sheet /06 Set-point converters/
+
+***** Sheet /07 Read-out converter/
+
+***** Sheet /08 Current source GAIN/
+
+***** Sheet /09 Current source SOA/
+
+***** Sheet /10 Current source DBRf/
+
+***** Sheet /11 Current source DBRr/
+
+***** Sheet /12 Current source PHASE/
+
+***** Sheet /13 Current source GAINb/
+
+***** Sheet /14 Current source SOAb/
+
+***** Sheet /15 Current source DBRfb/
+
+***** Sheet /16 Current source DBRrb/
+
+***** Sheet /17 Current source PHASEb/
+
+***** Sheet /18 Current source RSOA/
+
+***** Sheet /19 Photodiode read-out/
+
+***** Sheet /20 Cooler driver/
+
+***** Sheet /21 Sockets under the board, onto the chip board's headers/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
