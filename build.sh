@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Rebuild every generated file of the hardware package, in dependency order.
+#   ./build.sh chip    chip layout, its checks and the link simulation (needs Nazca in .venv, KLayout)
+#   ./build.sh board   board, carrier, bond list, fabrication files, drawings, 3D (needs KiCad 10, KLayout, FreeCAD)
+#   ./build.sh         both
+# Tool locations: override KICAD, KLAYOUT, FREECAD, PY.
+set -euo pipefail
+cd "$(dirname "$0")"
+KICAD=${KICAD:-"/c/Program Files/KiCad/10.0/bin"}
+KLAYOUT=${KLAYOUT:-"$APPDATA/KLayout/klayout_app.exe"}
+FREECAD=${FREECAD:-"/c/Program Files/FreeCAD 1.1/bin/freecadcmd.exe"}
+PY=${PY:-.venv/Scripts/python.exe}
+here=$(pwd -W 2>/dev/null || pwd)
+cli() { (cd pcb && "$KICAD/kicad-cli" "$@" > /dev/null); }
+
+if [ "${1:-chip}" = chip ]; then
+  "$PY" inp_blocks.py | tail -1
+  "$KLAYOUT" -b -r klayout_check.py -rd gds="$here/inp_blocks.gds" -rd png="$here/inp_blocks.png" \
+      -rd lyp="$("$PY" -c "import nazca, os; print(os.path.dirname(nazca.__file__).replace(os.sep, '/'))")/demofab/demofab_klayout_colors.lyp" | tail -1
+  "$PY" link_sim.py | tail -1
+fi
+if [ "${1:-board}" = board ]; then
+  "$KICAD/python" pcb/make_board.py | tail -1
+  cli pcb drc --severity-all --exit-code-violations -o drc.rpt photodemo01.kicad_pcb
+  "$KLAYOUT" -b -r pcb/make_carrier.py | tail -1
+  cli pcb export gerbers -o fab/ --use-drill-file-origin -l "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" photodemo01.kicad_pcb
+  cli pcb export drill -o fab/ --format excellon --excellon-separate-th --drill-origin plot --generate-map --map-format pdf photodemo01.kicad_pcb
+  cli pcb export pos -o fab/photodemo01-pos.csv --format csv --units mm --use-drill-file-origin photodemo01.kicad_pcb
+  cli pcb export pdf -o drawings/fabrication.pdf -l "Edge.Cuts,Dwgs.User,F.Fab" --mode-single --black-and-white --include-border-title photodemo01.kicad_pcb
+  cli pcb export pdf -o drawings/assembly.pdf -l "Edge.Cuts,F.SilkS,F.Fab,F.Mask" --mode-single --black-and-white --include-border-title --sketch-pads-on-fab-layers photodemo01.kicad_pcb
+  cli pcb export step -o photodemo01.step --subst-models --force --drill-origin photodemo01.kicad_pcb
+  cli pcb render --side top -w 1800 -h 2400 -o drawings/render_top.png photodemo01.kicad_pcb
+  cli pcb render -o drawings/render_iso.png -w 1700 -h 1100 --rotate "-50,0,30" --perspective photodemo01.kicad_pcb
+  "$FREECAD" pcb/assembly.py | tail -2
+fi
+echo "build OK: ${1:-chip and board}"

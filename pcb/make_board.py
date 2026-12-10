@@ -3,10 +3,11 @@
 Run with KiCad's own Python:  "<KiCad>/bin/python" pcb/make_board.py
   -> pcb/photodemo01.kicad_pcb (+ .kicad_pro with the design rules)
 
-The board holds the chip on its carrier in an edge notch (facet and ferrule face
-east), wire-bond fingers for all 37 pads, four 50 ohm lines to edge-mount SMA
-connectors, and pin headers for every DC net. The drive electronics of
-docs/hardware.md are not on this board.
+Rev B. The board holds the chip on its carrier (make_carrier.py) in an edge notch (facet
+and ferrule face east), wire-bond fingers for every chip pad but PD1, six 50 ohm lines to
+edge-mount SMA connectors (four modulator ports, the two outputs of the receive amplifier
+die that sits on the carrier at PD1) and pin headers for every DC net. The drive
+electronics are on the controller board (controller/).
 
 shortcut: there is no schematic; the nets are the pad names in ../pads.csv and this
 script is the source of the board. Draw a schematic when electronics are added.
@@ -24,20 +25,22 @@ FOOTPRINTS = os.environ.get("KICAD10_FOOTPRINT_DIR", r"C:\Program Files\KiCad\10
 
 # --- geometry, mm (KiCad: x right, y down) -------------------------------------
 X_W, X_E, Y_N, Y_S = 36.0, 70.0, 0.0, 60.0           # board edges
-NOTCH_X, NOTCH_N, NOTCH_S = 62.0, 27.7, 32.3         # notch for the carrier, open to the east
+NOTCH_X, NOTCH_N, NOTCH_S = 61.2, 27.7, 32.3         # notch for the carrier, open to the east; 1.6 mm west of the chip for the amplifier die
 CHIP_X, CHIP_Y = 63.0, 31.3                          # chip origin (its south-west corner) on the board
 Y_MID = (NOTCH_N + NOTCH_S) / 2
 EDGE = 0.3                                           # copper to board edge
 FINGER, FINGER_L, PITCH = 0.2, 1.0, 0.45             # bond finger width, length, pitch
+PITCH_MIN = 0.35                                     # finger plus clearance: used east of the RF fingers when the row runs out of board
 TRACK, CLEAR = 0.15, 0.15                            # DC track width, copper clearance
 # 50 ohm grounded coplanar line on the 0.2 mm outer dielectric (FR-4, er 4.3, 35 um copper):
 # width for gap 0.25 mm from cpw_fieldsolve.impedance(w, 250, 2000, substrate=200, carrier=True, metal=35), EPS = 4.3
 W_RF, GAP_RF = 0.33, 0.25
 VIA, DRILL = 0.5, 0.25
 HDR = 1.27                                           # header pitch
-Y_VIA, Y_HDR, X_SLOT0, RF_SLOT = 48.0, 50.0, 47.5, 2.5   # south side; the north side is mirrored
+Y_VIA, Y_HDR, X_SLOT0, RF_SLOT = 48.0, 50.0, 46.0, 2.5   # south side; the north side is mirrored
 SMA_X = (52.5, 62.5)                                 # 10 mm apart: room for a spanner
-STUB = 0.5                                           # straight run off a finger before the fan-out turns
+SMA_RX, RX_TURN, RX_REACH = 42.5, 57.9, 9.5          # receiver outputs: connector x, where the lines part, how far north and south they go
+STUB = 0.35                                          # straight run off a finger before the fan-out turns
 SMA_PAD = 1.6                                        # SMA footprint origin to board edge
 
 board = pcbnew.BOARD()
@@ -121,19 +124,19 @@ carrier = [(NOTCH_X + 0.2, NOTCH_S - 0.2), (X_E, NOTCH_S - 0.2), (X_E, NOTCH_N +
 for shape in (chip, carrier):
     for a, b in zip(shape, shape[1:] + shape[:1]):
         line(a, b, pcbnew.Dwgs_User)
-text("notch: chip 6.7 x 2.6 on its carrier,\nferrule to the east", (X_E + 2.0, Y_MID + 6.0), 1.0, layer=pcbnew.Dwgs_User)
+text("notch: chip 6.7 x 2.6 on its carrier\n(pcb/carrier/), ferrule to the east", (X_E + 2.0, Y_MID + 6.0), 1.0, layer=pcbnew.Dwgs_User)
 
 # --- chip site: one footprint holding every bond finger -------------------------
 with open(os.path.join(HERE, "..", "pads.csv")) as f:
     pads = [dict(r, x=float(r["x_um"]) / 1000, y=float(r["y_um"]) / 1000) for r in csv.DictReader(f)]
-assert len(pads) == 37
+assert len(pads) == 38
 netname = lambda pad: "GND" if pad["kind"] == "RF ground" else pad["name"].replace(" ", "_")
 site = pcbnew.FOOTPRINT(board)
-site.SetReference("U1"); site.Reference().SetVisible(False); site.SetValue("InP_TRX_demo_revA"); site.SetPosition(pt(CHIP_X, CHIP_Y))
+site.SetReference("U1"); site.Reference().SetVisible(False); site.SetValue("InP_TRX_demo_revB"); site.SetPosition(pt(CHIP_X, CHIP_Y))
 board.Add(site)
 
 
-bond = {}
+fingers = []                                             # (pad name, net, x, y, side) for the carrier and the bond diagram
 
 
 def finger(pad, centre, vertical):
@@ -141,7 +144,7 @@ def finger(pad, centre, vertical):
     p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetLayerSet(p.SMDMask())
     p.SetSize(VECTOR2I(mm(FINGER), mm(FINGER_L)) if vertical else VECTOR2I(mm(FINGER_L), mm(FINGER)))
     p.SetPosition(pt(*centre)); p.SetNumber(pad["name"]); p.SetNet(net(netname(pad)))
-    bond[pad["name"]] = ((centre[0] - CHIP_X - pad["x"]) ** 2 + (centre[1] - CHIP_Y + pad["y"]) ** 2) ** 0.5   # pad to finger centre, in plan
+    fingers.append((pad["name"], netname(pad), centre[0], centre[1], "W" if not vertical else "S" if centre[1] > Y_MID else "N"))
     site.Add(p)
 
 
@@ -150,20 +153,30 @@ def edge_row(row, south):
     row = sorted(row, key=lambda pad: pad["x"])
     sgn = 1 if south else -1
     y = lambda d: Y_MID + sgn * (d - Y_MID)                       # mirror a south-side y for the north side
-    span = PITCH * (len(row) - 1)
-    x0 = min(CHIP_X + sum(pad["x"] for pad in row) / len(row), X_E - EDGE - FINGER - span / 2) - span / 2
+    # The RF fingers sit opposite their chip pads (as a block, centred on its signal pads), so the
+    # carrier's lines run straight; the DC fingers fill in west and east of them.
+    rf_i = [i for i, pad in enumerate(row) if pad["kind"] != "DC"]
+    sig = [i for i, pad in enumerate(row) if pad["kind"] == "RF"]
+    east, x_max = len(row) - 1 - rf_i[-1], X_E - EDGE - FINGER / 2
+    x_rf = CHIP_X + sum(row[i]["x"] for i in sig) / len(sig) - PITCH * (sum(sig) / len(sig) - rf_i[0])   # first RF finger
+    block = PITCH * (rf_i[-1] - rf_i[0] + 1)                      # to the first DC finger east of the ground via
+    x_rf = min(x_rf, x_max - block - PITCH_MIN * (east - 1))
+    pitch_e = min(PITCH, (x_max - x_rf - block) / (east - 1)) if east > 1 else PITCH
+    xs_f = [x_rf + PITCH * (i - rf_i[0]) if i <= rf_i[-1] + 1 else x_rf + block + pitch_e * (i - rf_i[-1] - 1) for i in range(len(row))]
+    assert xs_f[0] > NOTCH_X + FINGER and pitch_e >= PITCH_MIN - 1e-9, "finger row does not fit beside the notch"
     y_fing = NOTCH_S + EDGE + FINGER_L / 2
     y_end = y_fing + FINGER_L / 2
     slot, groups, sma = X_SLOT0, [[]], iter(SMA_X)
     for i, pad in enumerate(row):
-        xf, name = x0 + PITCH * i, netname(pad)
+        xf, name = xs_f[i], netname(pad)
         finger(pad, (xf, y(y_fing)), vertical=True)
         if pad["kind"] == "RF ground":                           # no room for the pour here: a via to the planes
             track((xf, y(y_fing)), (xf, y(y_end + 0.25)), name)
             via((xf, y(y_end + 0.25)), name, size=0.4, drill=0.2)
             continue
         rf = pad["kind"] == "RF"
-        start = (xf, y(y_end + STUB + (0.2 if rf else 0)))       # the wider RF track turns a little later
+        # every track fans out to the west: each turns a little later than its western neighbour, which keeps them apart
+        start = (xf, y(y_end + STUB + 0.06 * i + (0.2 if rf else 0)))   # the wider RF track turns later still
         track((xf, y(y_fing)), start, name)
         if rf:
             if groups[-1]:
@@ -200,15 +213,46 @@ def edge_row(row, south):
 edge_row([pad for pad in pads if pad["y"] < 0.4], south=True)
 edge_row([pad for pad in pads if pad["y"] > 2.0], south=False)
 
+# West side: PD1 is bonded to the receive amplifier die on the carrier, whose two outputs come to
+# the board as RX_P and RX_N; the die runs between ground and VEE (-3.3 V), which keeps the
+# photodiode, whose other side is the grounded chip substrate, reverse biased.
 west = sorted((pad for pad in pads if 0.4 <= pad["y"] <= 2.0), key=lambda pad: -pad["y"])   # north to south on the board
-assert len(west) == 4 and all(pad["x"] < 0.4 for pad in west)
-X_PD = 50.0
-for i, pad in enumerate(west):
-    yf = CHIP_Y - sum(p["y"] for p in west) / 4 + PITCH * (i - 1.5)
-    xf = NOTCH_X - EDGE - FINGER_L / 2
+assert [pad["name"] for pad in west] == ["PD1", "PD2", "PD3", "PD4"] and all(pad["x"] < 0.4 for pad in west)
+X_PD, xf = 50.0, NOTCH_X - EDGE - FINGER_L / 2
+x_end = xf - FINGER_L / 2
+g = {"name": "G", "kind": "RF ground"}
+row = [g, {"name": "RX P", "kind": "RF"}, g, {"name": "RX N", "kind": "RF"}, g, {"name": "VEE", "kind": "DC"}] + west[1:]
+dc = 0
+for i, pad in enumerate(row):
+    yf, name = Y_MID + PITCH * (i - (len(row) - 1) / 2), netname(pad)
     finger(pad, (xf, yf), vertical=False)
-    track((xf - FINGER_L / 2 + FINGER / 2, yf), (X_PD, Y_MID + HDR * (i - 2)), netname(pad))
-header("J%d" % (len(board.GetFootprints()) + 1), [netname(pad) for pad in west] + ["GND"], (X_PD, Y_MID - 2 * HDR), vertical=True)
+    if pad["kind"] == "RF ground":
+        track((xf, yf), (x_end - 0.25, yf), name)
+        via((x_end - 0.25, yf), name, size=0.4, drill=0.2)
+    elif pad["kind"] == "RF":
+        north = pad["name"] == "RX P"
+        turn, corner = (RX_TURN, yf), (SMA_RX, Y_MID + (-RX_REACH if north else RX_REACH))
+        end = (SMA_RX, Y_N + SMA_PAD if north else Y_S - SMA_PAD)
+        track((xf, yf), (x_end - 0.9, yf), name)                  # narrow past the ground vias
+        for a, b in (((x_end - 0.9, yf), turn), (turn, corner), (corner, end)):
+            track(a, b, name, width=W_RF)
+        fp = place("Connector_Coaxial", "SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount", "J%d" % (len(board.GetFootprints()) + 1), end, 90 if north else -90)
+        for p in fp.Pads():
+            p.SetNet(net(name if p.GetNumber() == "1" else "GND"))
+        fp.Reference().SetVisible(False)
+        text(name, (end[0] + 5.0, Y_N + 0.7 if north else Y_S - 0.7), 0.9, angle=90, justify=pcbnew.GR_TEXT_H_ALIGN_RIGHT if north else pcbnew.GR_TEXT_H_ALIGN_LEFT)
+        for k in range(1, 5):                                     # ground via fence along the straight run
+            cy = corner[1] + (end[1] - corner[1]) * k / 5
+            for side in (-1, 1):
+                via((SMA_RX + side * (W_RF / 2 + GAP_RF + VIA / 2 + 0.25), cy), "GND")
+    else:                                                         # down to the back, under the RX_N line, to the header
+        xv = x_end - (0.35 if dc % 2 else 1.05)
+        track((xf, yf), (xv, yf), name)
+        via((xv, yf), name, size=0.4, drill=0.2)
+        track((xv, yf), (x_end - 1.7, yf), name, layer=B)         # clear of the neighbours' vias before fanning out
+        track((x_end - 1.7, yf), (X_PD, Y_MID + HDR * (dc - 2)), name, layer=B)
+        dc += 1
+header("J%d" % (len(board.GetFootprints()) + 1), ["VEE"] + [netname(pad) for pad in west[1:]] + ["GND"], (X_PD, Y_MID - 2 * HDR), vertical=True)
 
 # Cooler and thermistor: their leads solder into one row, the cable to the controller plugs onto the other.
 tec = place("Connector_PinHeader_2.54mm", "PinHeader_2x04_P2.54mm_Vertical", "J%d" % (len(board.GetFootprints()) + 1), (37.9, Y_MID - 3.81))
@@ -219,9 +263,9 @@ for i, name in enumerate(("TEC+", "TEC-", "NTC", "GND")):
         pad.SetNet(net(name))
     track(ends[0], ends[1], name, width=1.0)                  # the cooler takes up to 1.5 A
     text(name, (ends[1][0] + 1.4, ends[1][1]))
-for i, p in enumerate(((39.5, 3.5), (39.5, 56.5), (47.0, 20.0), (47.0, 40.0))):
+for i, p in enumerate(((38.5, 12.0), (38.5, 48.0), (49.0, 18.0), (49.0, 42.0))):
     place("MountingHole", "MountingHole_3.2mm_M3", "H%d" % (i + 1), p).Reference().SetVisible(False)
-text("photoDemo01 rev A", (37.4, 53.5), 1.2, angle=90)
+text("photoDemo01 rev B", (37.0, 21.0), 1.2)
 
 # --- ground on all four layers ---------------------------------------------------
 for layer in (F, IN1, IN2, B):
@@ -247,7 +291,7 @@ NOTES = """FABRICATION NOTES
 4. Finish ENEPIG, wire-bondable (gold wire) on the bond fingers beside the notch.
 5. Solder mask both sides, none on the bond fingers. Legend white, top only.
 6. Minimum track and gap 0.15 mm, minimum drill 0.20 mm.
-7. Notch: 8.00 mm deep from the east edge, 4.60 mm wide, 27.70 mm from the north and from the south edge.
+7. Notch: 8.80 mm deep from the east edge, 4.60 mm wide, 27.70 mm from the north and from the south edge.
    Routed; inside corner radius 0.5 mm maximum.
 8. Drill sizes and counts: see the drill maps in fab/."""
 text(NOTES, (76.0, 4.0), 1.3, layer=pcbnew.Dwgs_User)
@@ -255,7 +299,7 @@ ds = board.GetDesignSettings()
 ds.SetAuxOrigin(pt(X_W, Y_S))                                # drill and placement files count from the south-west corner
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 title = board.GetTitleBlock()
-title.SetTitle("photoDemo01 chip breakout board"); title.SetRevision("A"); title.SetDate("2026-12-10")
+title.SetTitle("photoDemo01 chip breakout board"); title.SetRevision("B"); title.SetDate("2026-12-10")
 title.SetComment(0, "Generated by pcb/make_board.py from pads.csv")
 # shortcut: KiCad's Python cannot set the layer stack, so the notes above are the stack specification; enter it in Board Setup before using KiCad's own impedance tools.
 ds.m_MinClearance, ds.m_TrackMinWidth, ds.m_CopperEdgeClearance = mm(CLEAR), mm(TRACK), mm(EDGE)
@@ -273,8 +317,9 @@ with open(OUT.replace(".kicad_pcb", ".kicad_pro"), "w") as f:
 # Edge-mount connector pads reach the board edge by design.
 with open(OUT.replace(".kicad_pcb", ".kicad_dru"), "w") as f:
     f.write('(version 1)\n(rule "edge-launch connector pads"\n  (condition "A.memberOfFootprint(\'J*\') && A.Type == \'Pad\' && A.Pad_Type == \'SMD\'")\n  (constraint edge_clearance (min 0mm)))\n')
-rf = {name: round(length, 2) for name, length in bond.items() if name.startswith("RF")}
-print("bond wire length in plan: longest %.2f mm (%s); RF pads %s" % (max(bond.values()), max(bond, key=bond.get), rf))
+with open(os.path.join(HERE, "fingers.csv"), "w") as f:      # board mm, origin at the chip's south-west corner, y north: as pads.csv
+    f.write("name,net,x_mm,y_mm,side\n")
+    f.writelines("%s,%s,%.3f,%.3f,%s\n" % (n, nn, x - CHIP_X, CHIP_Y - y, side) for n, nn, x, y, side in fingers)
 length = {}
 for t in board.GetTracks():
     if t.GetNetname().startswith("RF") and t.Type() == pcbnew.PCB_TRACE_T:

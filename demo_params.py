@@ -31,7 +31,7 @@ P = {
     "mzm_rs":          (10.0, 5.0, 20.0, "ohm", "assumed series resistance"),
     "drive_vpp":       (2.5, 2.5, 2.5, "V", "PCB driver output swing at the modulator"),
     "drive_rise":      (30e-12, 25e-12, 40e-12, "s", "assumed driver 20-80 % rise time"),
-    "bond_l":          (0.5e-9, 0.3e-9, 0.8e-9, "H", "assumed, one 0.5 mm bond wire per RF pad"),
+    "bond_l":          (1.0e-9, 0.8e-9, 1.3e-9, "H", "pcb/bonds.csv: chip to carrier and carrier to board in series, two wires each, at an assumed 1 nH/mm"),
     "z0":              (50.0, 48.0, 52.0, "ohm", "cpw_fieldsolve.py: feed solved to 50.0 ohm"),
     # --- passive chip paths -------------------------------------------------
     "wg_loss":         (2.0e2, 1.0e2, 4.0e2, "dB/m", "assumed (2 dB/cm deep waveguide)"),
