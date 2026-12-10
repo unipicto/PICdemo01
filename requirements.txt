@@ -1,0 +1,4 @@
+numpy
+scipy
+matplotlib
+# nazca-design 0.6.1 is not on PyPI: install the wheel/zip from https://nazca-design.org (AGPL-3.0)

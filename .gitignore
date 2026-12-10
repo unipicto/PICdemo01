@@ -1,0 +1,6 @@
+.venv/
+_dl/
+.remember/
+.claude/
+__pycache__/
+*.pyc
