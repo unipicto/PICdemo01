@@ -7,13 +7,14 @@ conductor, RF ground pads as nets of their own), so the number of separate
 metal shapes must equal the number of pads, less the pads joined on purpose
 (JOINED): fewer means two nets touch, more means a track or contact that reaches
 no pad. The routed tracks must also stay
-off every waveguide and trench layer; waveguides inside black-box blocks are not
+off every waveguide and trench layer, except the one declared crossing (CROSSING); waveguides inside black-box blocks are not
 drawn, so those cannot be checked.
 """
 import pya
 
 METAL = [(10, 0), (11, 0)]   # demofab MetalDC, MetalRF
 JOINED = 1   # the track-resistance test R1-R2 is one track between two pads
+CROSSING = 2   # the receive amplifier's track over "TX1 out": one overlap each on Deep and DeepTrench
 OPTICAL = [(1, 0), (2, 0), (3, 0), (4, 0)]   # Shallow, ShallowTrench, Deep, DeepTrench
 
 
@@ -50,7 +51,7 @@ view.set_config("text-visible", "false")
 view.zoom_fit()
 view.save_image(png, 2600, 1300)
 
-if shapes + JOINED != pads or crossings:
-    print("FAIL: two nets touch, some metal reaches no pad, or a track crosses a waveguide")
+if shapes + JOINED != pads or crossings != CROSSING:
+    print("FAIL: two nets touch, some metal reaches no pad, or a track crosses a waveguide it should not")
     pya.Application.instance().exit(1)
-print("OK: %d separate nets, no shorts, no track over a waveguide" % shapes)
+print("OK: %d separate nets, no shorts, only the declared track over a waveguide" % shapes)

@@ -39,6 +39,7 @@ PORT_Y = [675 + con.PITCH * i for i in range(con.N_PORTS)]
 Y_LOOP1, Y_LOOP2, Y_OUT, Y_IN, Y_OUT2 = PORT_Y   # con.PORTS: alignment loop (x2), transmit 1, receive, transmit 2
 LENS_Y = [PORT_Y[0] + con.PITCH * i for i in range(con.N_LENSES)]   # the lens array has unused lenses north of the ports
 X_AWG = 1400
+X_RSOA = 5200                      # receive amplifier: its contact sits above a free slot of the south pad row
 FAN = (215, 240, 270, 305)         # headings (deg) of the four AWG outputs after fan-out
 DOC = "FiberIO"                    # documentation layer: off-chip parts, not on the mask
 
@@ -205,7 +206,20 @@ with nd.Cell("inp_transceiver") as chip:
     assert np.allclose(xy(loop_end.pin["b0"]), xy(facet_port(Y_LOOP2)), atol=1e-3)
 
     # --- Receiver: facet -> AWG -> four photodiodes facing the west pads.
+    # A 300 um amplifier in the line lifts the signal above the electrical amplifier's noise;
+    # the AWG behind it passes only 200 GHz of its spontaneous emission to each photodiode.
     rx = facet_port(Y_IN)
+    demo.deep.strt(length=xy(rx)[0] - X_RSOA - 300).put(rx)
+    demo.shallow.strt(length=100).put(demo.s2d().put("b0").pin["a0"])
+    rsoa = demo.soa_sh(length=300).put()
+    demo.shallow.strt(length=100).put()
+    rx = demo.s2d().put().pin["b0"]
+    x, y = xy(rsoa.pin["c0"])
+    assert y < Y_IN, "receive amplifier's contact faces away from its pad row"
+    # shortcut: this track crosses the "TX1 out" waveguide, the only metal over a waveguide on
+    # the chip (the amplifier is enclosed by waveguides); check the foundry's rule for it.
+    nets.append(([(x, y), (x, PAD_S)], "RSOA"))
+    label("receive amplifier", x - 240, y + 110, height=60)
     demo.deep.strt(length=xy(rx)[0] - X_AWG - demo.Rdeep).put(rx)
     demo.deep.bend(angle=-90).put()
     awg = demo.awg1x4().put(flip=True)           # reversed, the same AWG multiplexes
@@ -245,7 +259,7 @@ with nd.Cell("inp_transceiver") as chip:
     # like the longest bias runs, folded between two pads. It joins its two pads by
     # design, which klayout_check.py allows for (JOINED).
     # shortcut: two pads, so probe contact resistance is in the reading; use four for Kelvin.
-    R_PADS, lo, hi = (5200, 5700), 400, 1000
+    R_PADS, lo, hi = (5300, 5800), 400, 1000    # east of the receive amplifier's pad
     legs = np.arange(R_PADS[1], R_PADS[0] - 1, -100)
     turns = [(x, y) for i, x in enumerate(legs) for y in ((hi, lo) if i % 2 else (lo, hi))]
     nets.append(([(legs[0], PAD_S)] + turns[1:-1] + [(legs[-1], PAD_S)], "R1"))
@@ -254,7 +268,7 @@ with nd.Cell("inp_transceiver") as chip:
     # --- Chip label and alignment crosses in the band enclosed by channel 1 and "RX in":
     # unconnected metal by design, in its own cell so the short check can allow for it.
     with nd.Cell("marks") as marks:
-        nd.text("InP TRX demo  rev A", height=150, layer="MetalDC", align="cc").put(3150, 1195)
+        nd.text("InP TRX demo  rev B", height=150, layer="MetalDC", align="cc").put(3150, 1195)
         for x in (1900, 4400):
             for w, h in ((100, 10), (10, 100)):
                 nd.Polygon(layer="MetalDC", points=[(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]).put(x, 1195)
@@ -371,5 +385,5 @@ for block in ("dbr_laser", "soa_sh", "mzi", "mmi2x2_dp", "awg1x4", "pd_", "pad_d
 with open(os.path.join(HERE, "pads.csv"), "w") as f:
     f.write("name,x_um,y_um,kind\n")
     f.writelines("%s,%.1f,%.1f,%s\n" % pad for pad in sorted(pad_map, key=lambda pad: (pad[2], pad[1])))
-assert len(pad_map) == 37, "pad map and pad count disagree"
+assert len(pad_map) == 38, "pad map and pad count disagree"
 print("OK:", GDS)

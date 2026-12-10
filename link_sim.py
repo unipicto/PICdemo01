@@ -27,7 +27,7 @@ from demo_params import LIMITS, P, nominal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
-C0, Q_E = 299792458.0, 1.602176634e-19
+C0, Q_E, H_PLANCK = 299792458.0, 1.602176634e-19, 6.62607015e-34
 SPB = 32                                   # samples per bit
 NOISE_BW = 1.05                            # noise bandwidth / 3 dB bandwidth, 4th-order Bessel-Thomson (assumed)
 Q_1E12 = 7.034
@@ -94,8 +94,24 @@ def tx_on_power(p, hot=False):
 
 
 def rx_loss(p):
-    """Fibre to photodiode: connector (centre port, no drift), waveguide, demultiplexer."""
+    """Fibre to photodiode, passive parts only: connector (centre port, no drift), waveguide, demultiplexer."""
     return connector_loss(p, 0) + p["wg_loss"] * p["rx_path"] + p["awg_loss"]
+
+
+def rx_gain(p):
+    """Fibre to photodiode, power ratio, with the receive amplifier (small signal)."""
+    return 10 ** ((p["rx_soa_gain"] - rx_loss(p)) / 10)
+
+
+def rx_ase(p):
+    """The receive amplifier's spontaneous emission at a photodiode: (A per A of signal current
+    for the signal beat, A^2 for the emission beating with itself, A of direct current), all per Hz.
+    One polarisation beats with the signal, both reach the photodiode through one 200 GHz AWG passband."""
+    gain = 10 ** (p["rx_soa_gain"] / 10)
+    after = 10 ** (-(p["wg_loss"] * (p["rx_path"] - p["rx_pre_path"]) + p["awg_loss"]) / 10)
+    density = 10 ** (p["rx_soa_nf"] / 10) / 2 * H_PLANCK * C0 / p["wavelength"] * (gain - 1) * after * p["pd_resp"]   # A/Hz
+    optical_bw = p["awg_spacing"] / 2
+    return 4 * density, 4 * density**2 * optical_bw, 2 * density * optical_bw
 
 
 def awg_channel(p, f_offset, channel):
@@ -193,11 +209,13 @@ def eye_metrics(y):
 
 def receiver_ber(p, power_at_fibre_end):
     """BER of the chip's receiver for an optical waveform (W) arriving at its connector."""
-    current = p["pd_resp"] * power_at_fibre_end * 10 ** (-rx_loss(p) / 10) + p["pd_dark"]
+    beat, self_beat, ase_dc = rx_ase(p)
+    current = p["pd_resp"] * power_at_fibre_end * rx_gain(p) + p["pd_dark"]
     current = align(reference_receiver(p, current))          # the amplifier is modelled as the same filter
     sample = current.reshape(len(BITS), SPB)[:, SPB // 2]
     bw = NOISE_BW * p["rx_bandwidth"]
-    sigma = np.sqrt((p["tia_noise"] ** 2 + 2 * Q_E * sample + sample**2 * 10 ** (p["laser_rin"] / 10)) * bw)
+    sigma = np.sqrt((p["tia_noise"] ** 2 + 2 * Q_E * (sample + ase_dc) + sample**2 * 10 ** (p["laser_rin"] / 10)
+                     + beat * sample + self_beat) * bw)
     best = 1.0
     for th in np.linspace(sample.min(), sample.max(), 201)[1:-1]:
         q = np.where(BITS == 1, sample - th, th - sample) / sigma
@@ -218,13 +236,19 @@ def static_figures(p):
     d = 10 ** (-p["mzm_static_er"] / 10)
     hi, lo = (1 + np.sin(swing)) / 2 + d, (1 - np.sin(swing)) / 2 + d
     on = tx_on_power(p, hot=True)
-    sigma = p["tia_noise"] * np.sqrt(NOISE_BW * p["rx_bandwidth"])
+    # Q = I1 / (sigma1 + sigma0) with sigma1^2 = sigma0^2 + beat * I1 * bw solves to I1 = 2 Q sigma0 + Q^2 beat bw.
+    beat, self_beat, ase_dc = rx_ase(p)
+    bw = NOISE_BW * p["rx_bandwidth"]
+    one = 2 * Q_1E12 * np.sqrt((p["tia_noise"] ** 2 + 2 * Q_E * ase_dc + self_beat) * bw) + Q_1E12**2 * beat * bw
     return dict(er_db=10 * np.log10(hi / lo), launch_avg=dbm(on * (hi + lo) / 2), launch_oma=dbm(on * (hi - lo)),
-                eo_bw=eo_bandwidth(p), rx_sens=dbm(2 * Q_1E12 * sigma / p["pd_resp"]) + rx_loss(p))
+                eo_bw=eo_bandwidth(p), rx_sens=dbm(one / p["pd_resp"] / rx_gain(p)))
 
 
 # --- self-checks -------------------------------------------------------------
 assert abs(ber_of_q(Q_1E12) / 1e-12 - 1) < 0.02
+_off = dict(nominal(), rx_soa_gain=0.0)        # amplifier off: no emission, the thermal-noise formula is left
+assert rx_ase(_off) == (0, 0, 0) and abs(static_figures(_off)["rx_sens"] - rx_loss(_off)
+           - dbm(2 * Q_1E12 * _off["tia_noise"] * np.sqrt(NOISE_BW * _off["rx_bandwidth"]) / _off["pd_resp"])) < 1e-9
 assert abs(abs(electrode_response(nominal(), np.array([0.0]))[0]) - 1) < 1e-6
 _p = nominal()
 _e = tx_field(_p)
@@ -376,7 +400,10 @@ def main():
     check("Dispersion and eye-closure penalty (TDP estimate)", tdp, "dB", high=L["tdp_max"])
     check("Laser noise referred to OMA", p["laser_rin"] + 20 * np.log10(b2b["avg"] / b2b["oma"]), "dB/Hz", high=L["rin_oma_max"], fmt="%.1f")
     check("Side-mode suppression (assumed, not simulated)", p["laser_smsr"], "dB", low=L["smsr_min"], fmt="%.0f")
-    check("Fibre-to-photodiode loss", rx_loss(p), "dB")
+    check("Fibre-to-photodiode loss, passive parts", rx_loss(p), "dB")
+    check("Fibre-to-photodiode gain with the receive amplifier", p["rx_soa_gain"] - rx_loss(p), "dB")
+    overload = (10 ** (LIMITS["rx_overload"][0] / 10) * 1e-3) * rx_gain(p) * p["pd_resp"] * 2e3
+    check("Photocurrent swing at overload, amplifier at full gain (information)", overload, "mA")
     check("Receiver sensitivity, OMA, ideal transmitter", sens_ref, "dBm", high=L["rx_sens_oma_max"])
     check("Receiver sensitivity, OMA, this transmitter after fibre", sens_far, "dBm", high=L["rx_stressed_oma_max"])
     check("Link margin over a %.1f dB channel" % L["channel_loss"], launch_oma - L["channel_loss"] - sens_far, "dB", low=0)

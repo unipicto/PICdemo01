@@ -44,7 +44,10 @@ P = {
     # --- receiver -----------------------------------------------------------
     "pd_resp":         (0.8, 0.6, 0.9, "A/W", "assumed"),
     "pd_dark":         (10e-9, 1e-9, 100e-9, "A", "assumed"),
-    "tia_noise":       (12e-12, 9e-12, 18e-12, "A/rtHz", "assumed input-referred, 10G-class transimpedance amplifier"),
+    "tia_noise":       (9e-12, 9e-12, 14e-12, "A/rtHz", "amplifier datasheet (see docs/hardware.md): 0.9 uA typical, 1.4 uA maximum, over 10 GHz"),
+    "rx_soa_gain":     (8.0, 5.0, 11.0, "dB", "assumed, same 300 um amplifier as the booster"),
+    "rx_soa_nf":       (7.0, 6.0, 9.0, "dB", "assumed noise figure"),
+    "rx_pre_path":     (1.0e-3, 1.0e-3, 1.0e-3, "m", "layout, facet to the receive amplifier"),
     "rx_bandwidth":    (7.5e9, 7.5e9, 7.5e9, "Hz", "802.3 52.9.7 reference receiver: 4th-order Bessel-Thomson"),
 }
 
