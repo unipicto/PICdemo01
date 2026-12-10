@@ -86,3 +86,23 @@ if __name__ == "__main__":
         raw, pins = symbol(*arg.split(":"))
         print("==", arg, "units:", sorted({p[0] for p in pins}))
         print("  ", " ".join("%s=%s/%s@%d" % (n, nm, t, u) for u, n, nm, t, *_ in sorted(pins, key=lambda p: (p[0], len(p[1]), p[1]))))
+
+
+def resolve(p):
+    """Every pin of a circuit.py part: (unit, number, type, x, y, angle, net or None for not connected)."""
+    lib, name = p["sym"].split(":")
+    raw, pins = symbol(lib, name)
+    used, out = set(), []
+    for unit, number, pin_name, kind, x, y, angle in pins:
+        key = number if number in p["pins"] or number in p["nc"] else pin_name
+        assert key in p["pins"] or key in p["nc"], "%s (%s): pin %s %s has no net" % (p["ref"], p["sym"], number, pin_name)
+        used.add(key)
+        out.append((unit, number, kind, x, y, angle, p["pins"].get(key)))
+    assert used == set(p["pins"]) | set(p["nc"]), "%s: no such pin: %s" % (p["ref"], (set(p["pins"]) | set(p["nc"])) - used)
+    return raw, out
+
+
+def uid(*key):
+    """The same id for the same thing on every run: the schematic and the board refer to each other by these."""
+    import uuid
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "photodemo01/controller/" + "/".join(str(k) for k in key)))

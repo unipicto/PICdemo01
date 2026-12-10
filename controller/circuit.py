@@ -153,7 +153,8 @@ part("J", "Connector_Generic:Conn_01x03", "Connector_PinHeader_2.54mm:PinHeader_
 # --- programmer and debugger on the board ------------------------------------------------------
 # A second small processor running the open CMSIS-DAP probe firmware ("debugprobe", pin map of its board_pico_config.h):
 # one USB-C cable gives flashing, debugging and a serial console. Its own boot ROM shows up as a USB drive while
-# BOOTSEL is held at plug-in, so the probe firmware is loaded by copying one file: no other programmer is ever needed.
+# BOOTSEL is held while the probe starts (press and release PROBE RESET with BOOTSEL held), so the probe firmware is
+# loaded by copying one file: no other programmer is ever needed.
 # Powered from this board's 3.3 V, not from the cable: the 12 V supply must be on to program or debug.
 GROUP = "Programmer and debugger: USB-C to SWD and serial"
 PROBE = {"GPIO1": "P_NRST", "GPIO2": "P_SWCLK", "GPIO3": "P_SWDIO", "GPIO4": "P_TX", "GPIO5": "P_RX", "GPIO25": "P_LED",
@@ -168,7 +169,7 @@ c("1u", "+3V3"); c("1u", "P_1V1"); c("100n", "P_1V1"); c("100n", "P_1V1"); r("10
 part("U", "Memory_Flash:W25Q16JVSS", "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm", "W25Q16JV",
      {1: "P_QSS", 2: "P_QD1", 3: "P_QD2", 4: "GND", 5: "P_QD0", 6: "P_QCLK", 7: "P_QD3", 8: "+3V3"})
 c("100n", "+3V3"); r("10k", "P_QSS", "+3V3")
-part("SW", "Switch:SW_Push", "Button_Switch_SMD:SW_Push_1P1T_NO_CK_PTS125Sx43SMTR", "BOOTSEL", {1: "P_BOOT", 2: "GND"}); r("1k", "P_QSS", "P_BOOT")
+part("SW", "Switch:SW_Push", "Button_Switch_SMD:SW_SPST_B3U-1000P", "BOOTSEL", {1: "P_BOOT", 2: "GND"}); r("1k", "P_QSS", "P_BOOT")
 part("Y", "Device:Crystal_GND24", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "12 MHz", {1: "P_XIN", 3: "P_XO", "G": "GND"})
 c("15p", "P_XIN"); c("15p", "P_XO"); r("1k", "P_XOUT", "P_XO")
 part("J", "Connector:USB_C_Receptacle_USB2.0_16P", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "USB-C DEBUG",
@@ -179,6 +180,9 @@ r("27R", "P_DP", "P_DP_R"); r("27R", "P_DM", "P_DM_R")
 # series resistors: an outside probe on the SWD header, or an outside serial adapter, can still win against this one
 r("100R", "P_SWCLK", "SWCLK"); r("100R", "P_SWDIO", "SWDIO"); r("100R", "P_NRST", "NRST"); r("1k", "P_TX", "UART_RX"); r("100R", "P_RX", "UART_TX")
 part("D", "Device:LED", "LED_SMD:LED_0603_1608Metric", "blue", {"A": "P_LED", "K": "P_LED_K"}); r("1k", "P_LED_K", "GND")
+part("SW", "Switch:SW_Push", "Button_Switch_SMD:SW_SPST_B3U-1000P", "PROBE RESET", {1: "P_RUN", 2: "GND"})
+# The probe's pins are inputs with weak pull-downs until its firmware runs: hold the target's reset and serial input high against them.
+r("10k", "NRST", "+3V3"); r("10k", "UART_RX", "+3V3")
 
 # --- converters ----------------------------------------------------------------------------
 GROUP = "Set-point converters (4 x 4 channels, 16 bit; outputs at 0 V after reset)"
@@ -211,8 +215,9 @@ for name, rail, full_ma, sense in SOURCES:
     GROUP = "Current source %s: 0 to %d mA, sense %s ohm, rail VQ%s" % (name, full_ma, sense, rail)
     n, rail = "I_" + name, "VQ" + rail
     part("U", "Amplifier_Operational:OPA2333xxDGK", "Package_SO:VSSOP-8_3x3mm_P0.65mm", "OPA2333",
-         {3: "SET_" + name, 2: n + "_FB1", 1: n + "_O1", 5: n + "_MIR", 6: n + "_FB2", 7: n + "_O2", "V+": rail, "V-": "GND"})
+         {3: n + "_IN", 2: n + "_FB1", 1: n + "_O1", 5: n + "_MIR", 6: n + "_FB2", 7: n + "_O2", "V+": rail, "V-": "GND"})
     c("100n", rail)
+    r("10k", "SET_" + name, n + "_IN"); c("10n", n + "_IN")     # the converter is powered before this rail: limit the current into the input clamp; 1.6 kHz noise filter
     r("100R", n + "_O1", n + "_G1"); r("1k", n + "_S1", n + "_FB1"); c("1n", n + "_O1", n + "_FB1")
     part("Q", "Transistor_FET:BSS138", F_SOT23, "BSS138", {"G": n + "_G1", "S": n + "_S1", "D": n + "_MIR"})
     r("10k 0.1%", n + "_S1", "GND"); r("4.99k 0.1%", rail, n + "_MIR")

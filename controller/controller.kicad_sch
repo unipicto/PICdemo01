@@ -89,6 +89,6 @@
   (property "Sheetname" "21 Sockets under the board, onto the chip board's headers" (at 20.00 157.40 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
   (property "Sheetfile" "sheets/21.kicad_sch" (at 20.00 164.50 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
   (instances (project "controller" (path "/1c57de42-bbe4-585e-a869-6b5479493a3e" (page "22")))))
-(text "photoDemo01 controller board, rev A: 379 parts on 21 pages. Netlist style: nets join by name." (exclude_from_sim no) (at 20 28 0) (effects (font (size 2.5 2.5) (bold yes)) (justify left bottom)) (uuid "ecbe9427-78a4-5a40-90b4-9fc1028d7a00"))
+(text "photoDemo01 controller board, rev A: 404 parts on 21 pages. Netlist style: nets join by name." (exclude_from_sim no) (at 20 28 0) (effects (font (size 2.5 2.5) (bold yes)) (justify left bottom)) (uuid "ecbe9427-78a4-5a40-90b4-9fc1028d7a00"))
 (sheet_instances (path "/" (page "1")))
 )

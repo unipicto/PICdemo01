@@ -1,0 +1,23 @@
+# Re-runs what a hosted machine can run. Never run yet: it starts with the first push.
+# Not run here: the chip layout (Nazca is not on the package index; install it by hand, see README),
+# KLayout checks, the 3D assembly (FreeCAD) and the field solutions. Run ./build.sh locally for those.
+name: check
+on: [push, pull_request]
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --manifest-path firmware/Cargo.toml
+  boards:
+    runs-on: ubuntu-latest
+    container: kicad/kicad:10.0
+    steps:
+      - uses: actions/checkout@v4
+      # the committed boards must pass the rule checks; the schematic must agree with its board
+      - run: kicad-cli sch erc --severity-all --exit-code-violations -o /tmp/erc.rpt controller/controller.kicad_sch
+      - run: kicad-cli pcb drc --severity-all --exit-code-violations -o /tmp/drc.rpt pcb/photodemo01.kicad_pcb
+      - run: kicad-cli pcb drc --severity-error --schematic-parity --exit-code-violations -o /tmp/drc_c.rpt controller/controller.kicad_pcb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: reports, path: /tmp/*.rpt}
