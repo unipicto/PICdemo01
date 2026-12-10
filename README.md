@@ -69,6 +69,7 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | KLayout 0.30 | viewing, checks, rendering | GPL |
 | KiCad 10 | breakout board, rule check, Gerber, drawings, STEP | GPL |
 | FreeCAD 1.1 | 3D assembly | LGPL |
+| Autodesk Fusion (optional) | native 3D file of the assembly, through its MCP server | proprietary |
 
 ## Run it
 

@@ -4,3 +4,4 @@ _dl/
 .claude/
 __pycache__/
 *.pyc
+docs/IEEE/

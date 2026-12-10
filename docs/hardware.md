@@ -130,8 +130,11 @@ Limits of rev A, stated plainly:
   for the coplanar lines, a 3D viewer with STEP export, and writes Gerber, drill,
   position and drawing files directly.
 - **3D assembly:** the STEP file from KiCad, with carrier, cooler, lens ferrule and base
-  plate added by a FreeCAD script. The result is a neutral STEP file that any mechanical
-  CAD tool opens.
+  plate added by a FreeCAD script (`pcb/assembly.py`). The neutral STEP result is then
+  imported into Autodesk Fusion by `pcb/fusion_import.py`, sent through Fusion's MCP
+  server, which saves the native archive `pcb/assembly.f3d`
+  (`pcb/drawings/fusion_assembly.png` is the view from Fusion). Fusion is not free for
+  commercial use; the STEP and FreeCAD files are the open route.
 
 ## Known gaps
 
