@@ -38,6 +38,9 @@ Known weak points of the assembly, to watch on the first unit:
 - Rows 4 and 6, and rows 16 and 18, of `pcb/bonds.csv` name the same wire twice (two ground pads share
   one board finger): bond it once.
 - The amplifier die's bond pads are not drawn; place its wires from the die's own data sheet.
+- Do not leave out any ground wire, also not one that looks redundant. The field solution
+  (`results/bond_transition.png`) shows the carrier's ground resonating near 5 GHz when only two of its
+  13 ground wires are fitted.
 - The chip thickness is assumed to be 0.35 mm. Measure it; the RF wire lengths depend on it.
 
 ## 2. Controller alone (no chip board plugged in)
@@ -75,7 +78,7 @@ Supply current limit 2 A. Thermistor target 25 °C.
 | C4 | Tuning: DBRr 0 to 50 mA. | Wavelength moves 4 to 8 nm; side-mode suppression stays above 30 dB between mode hops. | `demo_params.py` `dbr_tuning` |
 | C5 | Modulator: bias MZT1 from 0 to −8 V, no RF. | Extinction above 20 dB; half-wave voltage 2.5 to 6 V. | `demo_params.py` `mzm_static_er`, `mzm_vpi` |
 | C6 | Fibre alignment, then average power in the fibre. | −4.7 to +4.0 dBm. | 802.3 `launch_avg_min`, `launch_avg_max` |
-| C7 | RF path, before any data: network analyser on RF in with RF out terminated in 50 Ω. | Reflection below −10 dB to 7.7 GHz. | `pcb/bond_fieldcheck.py`, `results/bond_transition.txt` |
+| C7 | RF path, before any data: network analyser on RF in with RF out terminated in 50 Ω. | Reflection below −10 dB to 7.7 GHz; no dip in transmission deeper than 1 dB. | `pcb/bond_fieldcheck.py`, `results/bond_transition.txt`: the model predicts −9.6 dB, so expect this to be marginal |
 | C8 | 10.3125 Gb/s, 2.5 V peak-to-peak into RF in, modulator at its half-power point. Eye through the reference receiver filter. | Extinction above 3.0 dB; modulation amplitude above −1.7 dBm; no hits on the eye mask. | 802.3 `er_min`, `launch_oma_min`, `mask` |
 | C9 | Relative intensity noise. | Below −128 dB/Hz. | 802.3 `rin_oma_max` |
 | C10 | Receiver: bit error ratio against received power, test pattern PRBS 2^31 − 1, RX P and RX N into the error detector. | Sensitivity at 10^−12 better than −14.1 dBm modulation amplitude. | 802.3 `rx_sens_oma_max`; see the result in `results/summary.md` before expecting this to pass |
