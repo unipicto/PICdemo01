@@ -55,7 +55,10 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | `demo_params.py` | Every simulation parameter with range and source, and the reference limits |
 | `link_sim.py` | Device curves, eye diagrams, bit error curves, link budget, tolerance run |
 | `results/` | Plots and `summary.md` |
-| `docs/hardware.md` | Demo board requirements, controller choice, architecture, bill of materials |
+| `docs/hardware.md` | Demo board requirements, controller choice, architecture, bill of materials, breakout board |
+| `pcb/make_board.py` | Generates the chip breakout board for KiCad from `pads.csv` |
+| `pcb/assembly.py` | Adds chip, carrier, cooler, ferrule and base plate to the board's STEP file in FreeCAD |
+| `pcb/fab/`, `pcb/drawings/` | Gerber, drill and placement files; fabrication and assembly drawings; renders |
 
 ## Tool stack
 
@@ -64,7 +67,8 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | Python 3.13 with numpy, scipy, matplotlib | all scripts | BSD-style |
 | Nazca Design 0.6.1 with its demo PDK | chip layout | AGPL-3.0 |
 | KLayout 0.30 | viewing, checks, rendering | GPL |
-| KiCad (planned) | demo board | GPL |
+| KiCad 10 | breakout board, rule check, Gerber, drawings, STEP | GPL |
+| FreeCAD 1.1 | 3D assembly | LGPL |
 
 ## Run it
 
@@ -75,6 +79,8 @@ python -m venv .venv
 klayout_app -b -r klayout_check.py -rd gds=<full path>/inp_blocks.gds -rd lyp=<full path>/demofab_klayout_colors.lyp -rd png=<full path>/inp_blocks.png
 .venv/Scripts/python connector_sim.py
 .venv/Scripts/python link_sim.py
+<KiCad>/bin/python pcb/make_board.py                # KiCad's own Python; then kicad-cli pcb drc and export
+<FreeCAD>/bin/freecadcmd pcb/assembly.py
 ```
 
 The layer file `demofab_klayout_colors.lyp` ships inside Nazca's `demofab` folder.

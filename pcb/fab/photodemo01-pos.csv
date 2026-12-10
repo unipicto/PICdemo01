@@ -1,0 +1,12 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"J2","SMA edge-launch jack","SMA_edge_launch_1.6mm",16.500000,1.600000,-90.000000,top
+"J3","SMA edge-launch jack","SMA_edge_launch_1.6mm",26.500000,1.600000,-90.000000,top
+"J4","1x09 header 1.27mm","PinHeader_1x09_P1.27mm_Vertical",10.229999,10.000000,90.000000,top
+"J5","1x04 header 1.27mm","PinHeader_1x04_P1.27mm_Vertical",29.160000,10.000000,90.000000,top
+"J6","SMA edge-launch jack","SMA_edge_launch_1.6mm",16.500000,58.400000,90.000000,top
+"J7","SMA edge-launch jack","SMA_edge_launch_1.6mm",26.500000,58.400000,90.000000,top
+"J8","1x09 header 1.27mm","PinHeader_1x09_P1.27mm_Vertical",10.229999,50.000000,90.000000,top
+"J9","1x01 header 1.27mm","PinHeader_1x01_P1.27mm_Vertical",29.160000,50.000000,90.000000,top
+"J10","1x05 header 1.27mm","PinHeader_1x05_P1.27mm_Vertical",14.000000,32.540000,0.000000,top
+"J11","2x04 header 2.54mm","PinHeader_2x04_P2.54mm_Vertical",1.900000,33.810000,0.000000,top
+"U1","InP_TRX_demo_revA","",27.000000,28.700000,0.000000,top

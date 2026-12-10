@@ -1,0 +1,80 @@
+"""3D assembly: the board from KiCad plus chip, carrier, cooler, lens ferrule and base plate.
+
+Run with FreeCAD's command-line Python:  "<FreeCAD>/bin/freecadcmd" pcb/assembly.py
+  -> pcb/assembly.step and pcb/assembly.FCStd
+
+Coordinates are those of pcb/photodemo01.step: mm, origin at the board's south-west
+corner, board bottom at z = 0. The added parts are plain blocks at nominal size; they
+show fit and stack height, they are not manufacturing models.
+"""
+import os
+
+import FreeCAD
+import Import
+import Part
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+T_PCB = 1.6
+# from make_board.py: board 34 x 60, notch x 26..34, y 27.7..32.3, chip south-west corner at (27.0, 28.7)
+NOTCH = (26.0, 27.7, 34.0, 32.3)
+CHIP_XY, CHIP = (27.0, 28.7), (6.65, 2.6, 0.10)          # cleaved length, width, thickness
+CARRIER_T, TEC_T, GAP, PLATE_T = 0.635, 1.9, 0.2, 4.0
+STANDOFF = 4.0                                           # board bottom to plate: the header pins reach 3 mm below the board
+LENS_Y, FERRULE = 1.425, (3.0, 2.45, 1.25)               # lens array centre on the chip; ferrule length, width, height
+
+doc = FreeCAD.newDocument("photodemo01")
+Import.insert(os.path.join(HERE, "photodemo01.step"), doc.Name)
+doc.recompute()
+
+
+def world(o):
+    """The object's shape where it really sits (connectors are placed copies of one model)."""
+    shape = o.Shape.copy()
+    shape.Placement = o.getGlobalPlacement()
+    return shape
+
+
+solids = [world(o) for o in doc.Objects if o.isDerivedFrom("Part::Feature") and o.Shape.Solids]      # leaves, not the containers
+box = FreeCAD.BoundBox()
+for shape in solids:
+    box.add(shape.BoundBox)
+print("board with connectors: x %.1f..%.1f  y %.1f..%.1f  z %.1f..%.1f" % (box.XMin, box.XMax, box.YMin, box.YMax, box.ZMin, box.ZMax))
+
+
+def block(name, x, y, z, dx, dy, dz):
+    obj = doc.addObject("Part::Feature", name)
+    obj.Shape = Part.makeBox(dx, dy, dz, FreeCAD.Vector(x, y, z))
+    return obj
+
+
+# The chip surface sits level with the board surface so the bond wires stay short.
+z_chip = T_PCB - CHIP[2]
+z_carrier = z_chip - CARRIER_T
+z_tec = z_carrier - TEC_T
+x0, y0 = NOTCH[0] + GAP, NOTCH[1] + GAP
+carrier = block("carrier_AlN", x0, y0, z_carrier, NOTCH[2] - x0, NOTCH[3] - NOTCH[1] - 2 * GAP, CARRIER_T)
+tec = block("cooler", x0, y0, z_tec, NOTCH[2] - x0, NOTCH[3] - NOTCH[1] - 2 * GAP, TEC_T)
+chip = block("chip_InP", CHIP_XY[0], CHIP_XY[1], z_chip, *CHIP)
+facet = CHIP_XY[0] + CHIP[0]
+ferrule = block("lens_ferrule", facet + 0.05, CHIP_XY[1] + LENS_Y - FERRULE[1] / 2, T_PCB - FERRULE[2] / 2 - CHIP[2] / 2, *FERRULE)
+plate = block("base_plate", -3.0, -3.0, -STANDOFF - PLATE_T, 34.0 + 3.0 + 6.0, 66.0, PLATE_T)
+pedestal = block("pedestal", x0 - 1.0, y0 - 1.0, -STANDOFF, NOTCH[2] - x0 + 4.0, NOTCH[3] - NOTCH[1] - 2 * GAP + 2.0, z_tec + STANDOFF)
+spacers = [block("spacer%d" % (i + 1), x - 3.0, y - 3.0, -STANDOFF, 6.0, 6.0, STANDOFF) for i, (x, y) in enumerate(((3.5, 56.5), (3.5, 3.5), (11.0, 40.0), (11.0, 20.0)))]
+doc.recompute()
+
+# self-check: nothing added may cut into the board or a connector, and the stack must close on the plate
+pcb = max(solids, key=lambda shape: shape.Volume)
+assert abs(pcb.BoundBox.ZLength - T_PCB) < 0.2 and abs(pcb.BoundBox.XLength - 34.0) < 0.1, "largest solid is not the bare board"
+added = [carrier, tec, chip, ferrule, plate, pedestal] + spacers
+for part in added:
+    for shape in solids:
+        if shape is pcb and part in spacers:
+            continue                                         # spacers touch the board face
+        assert part.Shape.common(shape).Volume < 1e-6, part.Name + " cuts into the board or a connector"
+assert abs(tec.Shape.BoundBox.ZMin - pedestal.Shape.BoundBox.ZMax) < 1e-6 and abs(pedestal.Shape.BoundBox.ZMin - plate.Shape.BoundBox.ZMax) < 1e-6
+assert chip.Shape.BoundBox.YMin > carrier.Shape.BoundBox.YMin and chip.Shape.BoundBox.YMax < carrier.Shape.BoundBox.YMax
+print("chip top z %.2f, board top z %.2f, cooler z %.2f..%.2f, plate top z %.2f" % (chip.Shape.BoundBox.ZMax, T_PCB, z_tec, z_carrier, -STANDOFF))
+
+Import.export([o for o in doc.Objects if not o.InList], os.path.join(HERE, "assembly.step"))     # top-level objects only
+doc.saveAs(os.path.join(HERE, "assembly.FCStd"))
+print("OK: assembly.step, assembly.FCStd")
