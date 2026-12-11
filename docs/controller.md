@@ -139,7 +139,7 @@ absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are 
 
 - Fabrication files: `fab/` (Gerber for 4 copper layers, mask, paste, silk, outline; drill files and
   maps; placement list) and `controller.step`.
-- Not done: test points; the controller in the 3D assembly (`pcb/assembly.py`).
+- Not done: test points.
 - Parts are placed block by block in schematic order, not by a layout engineer: decoupling capacitors
   are near, not necessarily nearest to, their pins. Nobody has looked at return paths, the switching
   regulators' loops or the analogue ground.

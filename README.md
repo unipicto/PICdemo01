@@ -96,7 +96,7 @@ assumed. `results/twin.txt` has the commands, replies and figures.
 | `controller/` | Controller board: circuit as data, generated schematic, placement and routing script |
 | `firmware/` | Control logic and its tests; `board/`: the program for the controller's processor |
 | `build.sh` | Rebuilds everything in order |
-| `pcb/assembly.py` | Adds chip, carrier, cooler, ferrule and base plate to the board's STEP file in FreeCAD |
+| `pcb/assembly.py` | Adds chip, carrier, cooler, ferrule, base plate and the controller board to the chip board's STEP file in FreeCAD, with a collision check |
 | `pcb/fab/`, `pcb/drawings/` | Gerber, drill and placement files; fabrication and assembly drawings; renders |
 
 ## Tool stack
