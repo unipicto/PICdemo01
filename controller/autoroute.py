@@ -110,17 +110,19 @@ elif stage == "finish":
     by_id = {t.m_Uuid.AsString(): t for t in tracks}
     start = {u: by_id[u].GetWidth() for u in level}
     report = os.path.join(HERE, "widen.json")
-    for _ in range(len(STEPS) + 2):
+    for _ in range(20):
         for u, i in level.items():
             by_id[u].SetWidth(max(start[u], pcbnew.FromMM(STEPS[i])))
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
         pcbnew.SaveBoard(PCB, board)
         subprocess.run([os.path.join(os.path.dirname(sys.executable), "kicad-cli"), "pcb", "drc", "--severity-all", "--format", "json", "-o", report, PCB], check=True, stdout=subprocess.DEVNULL)
-        hit = {i["uuid"] for v in json.load(open(report))["violations"] for i in v["items"]} & {u for u, i in level.items() if i < len(STEPS) - 1}
+        hit = {i["uuid"] for v in json.load(open(report))["violations"] if v["type"] != "track_dangling" for i in v["items"]} & {u for u, i in level.items() if i < len(STEPS) - 1}
         if not hit:
             break
         for u in hit:
             level[u] += 1
+    else:
+        raise SystemExit("widening did not settle: " + ", ".join(sorted(by_id[u].GetNetname() for u in hit)))
     os.remove(report)
     per = {}
     for u in level:

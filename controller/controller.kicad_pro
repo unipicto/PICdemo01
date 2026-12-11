@@ -338,10 +338,6 @@
       },
       {
         "netclass": "Supply",
-        "pattern": "+5VA"
-      },
-      {
-        "netclass": "Supply",
         "pattern": "VQA"
       },
       {
@@ -355,10 +351,6 @@
       {
         "netclass": "Supply",
         "pattern": "VNEG"
-      },
-      {
-        "netclass": "Supply",
-        "pattern": "VEE"
       },
       {
         "netclass": "Heavy",

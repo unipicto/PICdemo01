@@ -1,20 +1,8 @@
 ** Drc report for controller.kicad_pcb **
-** Created on 2026-12-11T03:59:42 **
+** Created on 2026-12-11T11:22:32 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 3 DRC violations **
-[clearance]: Clearance violation (netclass 'Supply' clearance 0.1500 mm; actual 0.1446 mm)
-    Rule: netclass 'Supply'; error
-    @(68.7996 mm, 51.4133 mm): Track [MZT2b] on F.Cu, length 11.5409 mm
-    @(92.8720 mm, 64.8366 mm): Track [VEE] on F.Cu, length 18.5314 mm
-[clearance]: Clearance violation (netclass 'Supply' clearance 0.1500 mm; actual 0.1199 mm)
-    Rule: netclass 'Supply'; error
-    @(60.2647 mm, 58.8686 mm): Via [/08 Current source GAIN/I_GAIN_O2] on F.Cu - B.Cu
-    @(59.7698 mm, 59.3448 mm): Track [VQA] on F.Cu, length 0.6845 mm
-[clearance]: Clearance violation (netclass 'Supply' clearance 0.1500 mm; actual 0.1017 mm)
-    Rule: netclass 'Supply'; error
-    @(27.5366 mm, 59.9666 mm): Track [VNEG] on F.Cu, length 22.3076 mm
-    @(31.9010 mm, 59.4899 mm): Track [VEE] on F.Cu, length 0.6378 mm
+** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 

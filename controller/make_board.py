@@ -30,7 +30,8 @@ CHANNEL = 1.6                                             # between blocks: room
 GAP = 0.8                                                 # between part outlines: room for a via beside a pad
 PLANES = {"GND": IN1, "+3V3": IN2}
 HEAVY, HEAVY_NETS = 0.8, ["+12V", "VIN_RAW", "TEC+", "TEC-", "TEC_LX1", "TEC_LX2"]      # the 12 V input and the cooler, up to 1.5 A
-FAT_NETS = ["+12V", "VIN_RAW", "V5", "V6", "V5_SW", "V6_SW", "+5VA", "VQA", "VQB", "VQC", "VNEG", "VEE", "TEC+", "TEC-", "TEC_CS", "TEC_LX1", "TEC_LX2"]
+FAT_NETS = ["+12V", "VIN_RAW", "V5", "V6", "V5_SW", "V6_SW", "VQA", "VQB", "VQC", "VNEG",      # +5VA and VEE carry tens of mA: ordinary tracks
+            "TEC+", "TEC-", "TEC_CS", "TEC_LX1", "TEC_LX2"]
 
 # --- outline: page coordinates shared with the chip board, so the sockets land on its headers --------
 X0, Y0, X1, Y1 = -24.0, 10.0, 110.0, 140.0

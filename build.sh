@@ -43,10 +43,12 @@ if [ "${1:-}" = controller ]; then
   (cd controller && "$KICAD/kicad-cli" sch export pdf -o drawings/schematic.pdf controller.kicad_sch > /dev/null)
   (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY}' --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
   (cd firmware && cargo test --quiet)
-  if [ "${ROUTE:-}" = 1 ]; then      # the layout is not finished: no fabrication files are exported
-    "$KICAD/python" controller/make_board.py | tail -1 || true
+  if [ "${ROUTE:-}" = 1 ]; then      # about 95 minutes, a different board every run; needs FREEROUTING_JAR and JAVA (25) or the copies in _dl/freerouting
+    "$KICAD/python" controller/make_board.py | tail -1
+    "$KICAD/python" controller/autoroute.py | tail -8
     (cd controller && "$KICAD/kicad-cli" pcb drc --severity-all --schematic-parity -o drc.rpt controller.kicad_pcb | tail -2)
-    (cd controller && "$KICAD/kicad-cli" pcb render --side top -w 2400 -h 2400 -o drawings/render_top.png controller.kicad_pcb > /dev/null)
+    (cd controller && "$KICAD/kicad-cli" pcb render --side top -w 2000 -h 1950 -o drawings/render_top.png controller.kicad_pcb > /dev/null)
+    (cd controller && "$KICAD/kicad-cli" pcb render --side bottom -w 2000 -h 1950 -o drawings/render_bottom.png controller.kicad_pcb > /dev/null)
     (cd controller && "$KICAD/kicad-cli" pcb export pdf -o drawings/placement.pdf -l "Edge.Cuts,F.SilkS,F.Fab,B.Fab" --mode-single --black-and-white --include-border-title controller.kicad_pcb > /dev/null)
   fi
 fi

@@ -22,7 +22,7 @@ What is finished and what is not:
 | Chip board rev B, carrier, bond list | complete, rule check at zero |
 | 3D field check of the RF bond path | done for one hop: inside its limits, reflection only just |
 | Controller circuit and schematic | complete, checked against each other |
-| Controller board layout | **not finished: 108 of 892 connections open**; no fabrication files |
+| Controller board layout | autorouted, all 892 connections made, rule check at zero; **not reviewed by a person, some supply tracks too thin**; no fabrication files |
 | Firmware | control logic with tests on a PC; the pin-level part and a flashable file are not written |
 | Bring-up and test procedure | written, never run |
 
@@ -93,6 +93,7 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | KiCad 10 | breakout board, rule check, Gerber, drawings, STEP | GPL |
 | FreeCAD 1.1 | 3D assembly | LGPL |
 | openEMS 0.37 | 3D field solution of the bond path | GPL |
+| Freerouting 2.6 (needs Java 25) | routes the controller board | GPL |
 | Rust (cargo) | firmware tests | MIT / Apache-2.0 |
 | Autodesk Fusion (optional) | native 3D file of the assembly, through its MCP server | proprietary |
 
@@ -119,7 +120,7 @@ Or, with the tools in their default places: `./build.sh chip`, `./build.sh board
 - Assumed, not known: chip thickness 350 µm, metal thickness 1 µm, and every device value.
 - The demo PDK's modulator is a DC phase shifter; high-speed operation is modelled, not shown.
 - The chip's field solver is static and 2D. The 3D solution covers one board-to-carrier hop only, without loss.
-- The controller board is unrouted in part, unbuilt, and its circuit is not simulated.
+- The controller board is autorouted and not reviewed, unbuilt, and its circuit is not simulated.
 - The connector model is paraxial with ideal lenses.
 - The eye diagrams contain no noise or jitter, so mask margins are upper bounds.
 
