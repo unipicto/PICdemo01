@@ -3,15 +3,17 @@
 #   ./build.sh chip    chip layout, its checks, the link simulation and the digital twin (needs Nazca in .venv, KLayout, cargo)
 #   ./build.sh board   board, carrier, bond list, fabrication files, drawings, 3D (needs KiCad 10, KLayout, FreeCAD)
 #   ./build.sh controller   controller schematic and its check, firmware tests (needs KiCad 10, cargo); add ROUTE=1 to place and route the board (about 12 minutes)
+#   ./build.sh images       stacked-board renders, block diagram, hero and social preview (needs KiCad, FreeCAD, Blender; about 4 minutes)
 #   ./build.sh fields       3D field check of the bond transition (needs openEMS, see pcb/bond_fieldcheck.py; about 10 minutes)
 #   ./build.sh         chip and board
-# Tool locations: override KICAD, KLAYOUT, FREECAD, PY.
+# Tool locations: override KICAD, KLAYOUT, FREECAD, BLENDER, PY.
 set -euo pipefail
 cd "$(dirname "$0")"
 KICAD=${KICAD:-"/c/Program Files/KiCad/10.0/bin"}
 KLAYOUT=${KLAYOUT:-"$APPDATA/KLayout/klayout_app.exe"}
 FREECAD=${FREECAD:-"/c/Program Files/FreeCAD 1.1/bin/freecadcmd.exe"}
 PY=${PY:-.venv/Scripts/python.exe}
+BLENDER=${BLENDER:-"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"}
 here=$(pwd -W 2>/dev/null || pwd)
 cli() { (cd pcb && "$KICAD/kicad-cli" "$@" > /dev/null); }
 
@@ -44,7 +46,7 @@ if [ "${1:-}" = controller ]; then
   (cd controller && "$KICAD/kicad-cli" sch export pdf -o drawings/schematic.pdf controller.kicad_sch > /dev/null)
   (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY}' --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
   (cd firmware && cargo test --quiet)
-  python controller/spice_check.py > /dev/null          # ngspice from KiCad: current source and cooler set-point
+  "$PY" controller/spice_check.py > /dev/null          # ngspice from KiCad: current source and cooler set-point
   (cd firmware/board && cargo build --release --quiet && "$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n "s/host: //p")/bin/rust-objcopy" -O ihex target/thumbv7em-none-eabihf/release/picdemo01-board ../picdemo01-controller.hex)
   if [ "${ROUTE:-}" = 1 ]; then      # minutes to an hour, a different board every run; if the rule check below fails, run it again; needs FREEROUTING_JAR and JAVA (25) or the copies in _dl/freerouting
     "$KICAD/python" controller/make_board.py | tail -1
@@ -60,6 +62,18 @@ if [ "${1:-}" = controller ]; then
     (cd controller && "$KICAD/kicad-cli" pcb export step -o controller.step --subst-models --force --drill-origin controller.kicad_pcb > /dev/null)
     (cd controller && "$KICAD/kicad-cli" pcb export pdf -o drawings/placement.pdf -l "Edge.Cuts,F.SilkS,F.Fab,B.Fab" --mode-single --black-and-white --include-border-title --scale 1.5 controller.kicad_pcb > /dev/null)
   fi
+fi
+if [ "${1:-}" = images ]; then
+  mkdir -p images/_build
+  for b in pcb/picdemo01 controller/controller; do
+    "$KICAD/kicad-cli" pcb export glb -f --drill-origin --subst-models --include-tracks --include-pads --include-zones \
+      --include-silkscreen --include-soldermask -o "images/_build/$(basename $b).glb" $b.kicad_pcb > /dev/null
+  done
+  "$FREECAD" images/export_parts.py > /dev/null
+  for m in assembled exploded detail; do
+    "$BLENDER" -b --factory-startup -P images/render_stack.py -- images/stack_$m.png $m 1920 1200 128 | grep "OK:"
+  done
+  "$PY" images/make_figures.py
 fi
 if [ "${1:-}" = fields ]; then
   "$PY" pcb/bond_fieldcheck.py | grep ohm || true

@@ -1,0 +1,152 @@
+"""Repository images: system block diagram, hero picture and the 1280 x 640 social preview.
+
+    python images/make_figures.py   ->  images/block_diagram.png, images/hero.png, images/social_preview.png
+
+Uses images already in the repository (chip layout, stack renders from images/render_stack.py, eye diagram,
+error-ratio curve, twin run); run build.sh images first if the renders are missing.
+"""
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+INK, MUTED = "#1f2328", "#59636e"
+C = {"pc": ("#f4f5f7", "#6e7781"), "ctl": ("#eaf1fb", "#2f6db5"), "chip": ("#e8f5ef", "#23845f"),
+     "opt": ("#fdf1e9", "#c0622a"), "twin": ("#f2edfa", "#6a4fa3")}
+plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
+
+
+def box(ax, x, y, w, h, kind, title, lines=(), title_size=12.5, line_size=10.5, fill=None, lw=1.6):
+    face, edge = C[kind]
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.2", fc=fill or face, ec=edge, lw=lw))
+    ax.text(x + 1.6, y + h - 1.8, title, fontsize=title_size, weight="bold", va="top", color=edge if fill else INK)
+    for i, t in enumerate(lines):
+        ax.text(x + 1.6, y + h - 5.4 - 3.1 * i, t, fontsize=line_size, va="top", color=MUTED)
+
+
+def arrow(ax, a, b, color, label=None, both=False, ls="-", lw=2.0, off=(0, 1.2), size=9.5):
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="<|-|>" if both else "-|>", mutation_scale=13, color=color, lw=lw, ls=ls,
+                                 shrinkA=0, shrinkB=0))
+    if label:
+        ax.text((a[0] + b[0]) / 2 + off[0], (a[1] + b[1]) / 2 + off[1], label, fontsize=size, ha="center", va="bottom", color=color)
+
+
+def block_diagram(path):
+    fig = plt.figure(figsize=(16, 9.6), dpi=110)
+    ax = fig.add_axes((0, 0, 1, 1)); ax.set_xlim(0, 160); ax.set_ylim(0, 96); ax.axis("off")
+    ax.text(3, 92.5, "PICdemo01: system", fontsize=20, weight="bold", va="top")
+    ax.text(3, 87.6, "What runs where. Hardware above, the digital twin of the same control code below.", fontsize=12, color=MUTED, va="top")
+
+    box(ax, 3, 52, 21, 30, "pc", "Host PC", ["terminal, 115200 Bd:", "set · start · stop", "status · read · clear", "", "probe-rs: flash, debug"])
+
+    # controller board
+    box(ax, 30, 31, 66, 53, "ctl", "Controller board", fill="#f7faff", title_size=13.5)
+    ax.text(30 + 1.6, 31 + 53 - 5.4, "4 layers · 134 x 130 mm · autorouted, not yet reviewed", fontsize=10, color=MUTED, va="top")
+    box(ax, 33, 64, 26, 12, "ctl", "Programmer / debugger", ["CMSIS-DAP + serial", "USB-C \"DEBUG\""], 11, 9.5)
+    box(ax, 33, 48, 26, 13.5, "ctl", "Processor", ["Rust, Embassy", "10 ms control loop", "USB-C \"TARGET\""], 11, 9.5)
+    box(ax, 33, 34, 26, 11, "ctl", "Supplies", ["12 V in; quiet 5 V rails", "off until enabled"], 11, 9.5)
+    box(ax, 63, 64, 30, 12, "ctl", "Set-point converters", ["4 x 4 ch, 16 bit"], 11, 9.5)
+    box(ax, 63, 48, 30, 13.5, "ctl", "11 current sources", ["0-150 mA, bound at 135 %", "2 bias amps, 0 to -8.1 V"], 11, 9.5)
+    box(ax, 63, 34, 30, 11, "ctl", "Read-out and cooler", ["8 ch, 16 bit read-out", "cooler driver, 1.5 A"], 11, 9.5)
+
+    # chip board
+    box(ax, 102, 31, 28, 53, "chip", "Chip board", fill="#f6fcf9", title_size=13.5)
+    ax.text(102 + 1.6, 31 + 53 - 5.4, "34 x 60 mm, rule check at zero", fontsize=10, color=MUTED, va="top")
+    box(ax, 104.5, 52, 23, 24, "chip", "InP chip, 6.7 x 2.6 mm",
+        ["2 transmitters:", " DBR laser, booster,", " MZ modulator, monitor", "receiver:", " amplifier, 1x4 AWG,", " 4 photodiodes"], 10.5, 9.2)
+    box(ax, 104.5, 34, 23, 15, "chip", "Around the chip", ["AlN carrier on cooler,", "thermistor, amplifier die", "6 SMA on the board"], 10.5, 9.2)
+
+    # optics, simulated
+    box(ax, 136, 31, 21, 53, "opt", "Fibre link", ["(simulated)", "", "lens-array", "connector", "", "40 km", "single-mode", "fibre", "", "eye diagram,", "error ratio vs", "802.3 limits"], 13.5, 10.5)
+
+    arrow(ax, (24, 70), (33, 70), C["ctl"][1], "USB-C", both=True)
+    arrow(ax, (24, 56), (33, 56), C["ctl"][1], "USB-C", both=True)
+    arrow(ax, (46, 64), (46, 61.5), C["ctl"][1], "SWD", off=(3.2, -1.2))
+    arrow(ax, (59, 56), (63, 70), C["ctl"][1], both=False)
+    arrow(ax, (59, 52), (63, 40), C["ctl"][1], both=True)
+    arrow(ax, (78, 64), (78, 61.5), C["ctl"][1])
+    arrow(ax, (93, 55), (104.5, 62), C["chip"][1], "headers", off=(-3.5, 0.8))
+    arrow(ax, (104.5, 41), (93, 41), C["chip"][1], "PD, NTC", off=(0, 0.6))
+    arrow(ax, (127.5, 64), (136, 64), C["opt"][1], "1550 nm", both=True, lw=3)
+
+    # digital twin
+    box(ax, 3, 3, 154, 23, "twin", "Digital twin", fill="#faf7fe", title_size=13.5)
+    box(ax, 6, 6, 42, 13.5, "twin", "Same control code", ["firmware/src/lib.rs on the PC", "(firmware/examples/twin.rs)"], 11, 9.5)
+    box(ax, 58, 6, 46, 13.5, "twin", "Board and chip models", ["converters, current sources, cooler,", "thermistor, laser, monitor photodiode"], 11, 9.5)
+    box(ax, 114, 6, 40, 13.5, "twin", "Link model", ["operating point -> eye,", "error ratio (link_sim.py)"], 11, 9.5)
+    arrow(ax, (48, 14), (58, 14), C["twin"][1], "set points", both=False, off=(0, 0.5), size=9)
+    arrow(ax, (58, 9.5), (48, 9.5), C["twin"][1], "readings", off=(0, 0.5), size=9)
+    arrow(ax, (104, 12.5), (114, 12.5), C["twin"][1])
+    ax.plot([33, 27, 27], [50, 50, 22], color=C["twin"][1], lw=1.6, ls=(0, (4, 3)))     # down the gap beside the board
+    arrow(ax, (27, 22), (27, 19.5), C["twin"][1], lw=1.6)
+    ax.text(26, 36, "same code", fontsize=9.5, color=C["twin"][1], rotation=90, ha="right", va="center")
+    fig.savefig(path, facecolor="white")
+    plt.close(fig)
+
+
+def panel(fig, rect, img, title=None, sub=None, fit="cover", card=False):
+    """Image in a fixed frame: "cover" crops it to fill the frame, "contain" fits it whole on a light card."""
+    im = plt.imread(os.path.join(ROOT, img)) if isinstance(img, str) else img
+    fw, fh = fig.get_size_inches()
+    frame = rect[2] * fw / (rect[3] * fh)                 # frame aspect, width / height
+    h, w = im.shape[:2]
+    if fit == "cover":
+        if w / h > frame:
+            cut = int((w - h * frame) / 2); im = im[:, cut:w - cut]
+        else:
+            cut = int((h - w / frame) / 2); im = im[cut:h - cut]
+    outer = rect
+    if card:                                              # rounded white card behind a plot with a white background
+        fig.patches.append(FancyBboxPatch(rect[:2], rect[2], rect[3], boxstyle="round,pad=0,rounding_size=0.008",
+                                          transform=fig.transFigure, fc="white", ec="none", zorder=0))
+        pad = 0.006
+        rect = (rect[0] + pad, rect[1] + 2 * pad, rect[2] - 2 * pad, rect[3] - 4 * pad)
+    ax = fig.add_axes(rect, zorder=2)                     # above the card, which the figure draws after its axes
+    ax.imshow(im, aspect="auto" if fit == "cover" else "equal", interpolation="lanczos")
+    ax.axis("off")
+    if title:
+        fig.text(outer[0], outer[1] + outer[3] + 0.05, title, fontsize=15, weight="bold", color="#e6edf3", va="bottom")
+        fig.text(outer[0], outer[1] + outer[3] + 0.018, sub, fontsize=11, color="#9aa4ae", va="bottom")
+
+
+def crop(img, box):
+    im = plt.imread(os.path.join(ROOT, img))
+    h, w = im.shape[:2]
+    return im[int(box[1] * h):int(box[3] * h), int(box[0] * w):int(box[2] * w)]
+
+
+def hero(path, social=False):
+    fig = plt.figure(figsize=(16, 8), dpi=80 if social else 100, facecolor="#0d1117")
+    chip = crop("inp_blocks.png", (0.04, 0.15, 0.99, 0.84))
+    eye = crop("results/eye_transmitter.png", (0.5, 0.0, 1.0, 1.0))
+    if social:                                            # 1280 x 640, text large enough for a link card
+        fig.text(0.04, 0.9, "PICdemo01", fontsize=44, weight="bold", color="#e6edf3", va="top")
+        fig.text(0.04, 0.76, "InP transceiver chip, boards, firmware\nand a digital twin, from layout to link",
+                 fontsize=19, color="#9aa4ae", va="top", linespacing=1.4)
+        panel(fig, (0.04, 0.06, 0.44, 0.5), "images/stack_exploded.png")
+        panel(fig, (0.52, 0.53, 0.44, 0.41), chip)
+        panel(fig, (0.52, 0.06, 0.44, 0.41), "images/stack_detail.png")
+    else:
+        fig.text(0.03, 0.95, "PICdemo01", fontsize=30, weight="bold", color="#e6edf3", va="top")
+        fig.text(0.215, 0.935, "an InP transceiver demonstrator, from chip layout to a digital twin of the boards",
+                 fontsize=15, color="#9aa4ae", va="top")
+        top, bottom, mid = 0.76, 0.05, 0.31                # rows: the right column splits at mid
+        panel(fig, (0.03, bottom, 0.47, top - bottom), "images/stack_exploded.png", "Boards", "controller on the chip board, 3D assembly")
+        panel(fig, (0.53, mid + 0.13, 0.44, top - mid - 0.13), chip, "Chip", "2 transmitters, 1 receiver, 6.7 x 2.6 mm")
+        panel(fig, (0.53, bottom, 0.21, mid - bottom), eye, "Eye", "after 40 km, simulated", fit="contain", card=True)
+        panel(fig, (0.76, bottom, 0.21, mid - bottom), "results/ber.png", "Errors", "against 802.3 sensitivity", fit="contain", card=True)
+    fig.savefig(path, facecolor=fig.get_facecolor())
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    block_diagram(os.path.join(HERE, "block_diagram.png"))
+    hero(os.path.join(HERE, "hero.png"))
+    hero(os.path.join(HERE, "social_preview.png"), social=True)
+    im = plt.imread(os.path.join(HERE, "social_preview.png"))
+    assert im.shape[:2] == (640, 1280), im.shape          # GitHub's social preview size
+    print("OK: block_diagram.png, hero.png, social_preview.png")

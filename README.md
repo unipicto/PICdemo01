@@ -7,7 +7,7 @@ error curves, a chip board with its thin-film carrier and bond list, a controlle
 with an on-board USB-C programmer and debugger, firmware control logic, and the
 assembly, bring-up and test procedure.
 
-![Chip layout](inp_blocks.png)
+![PICdemo01: boards, chip layout, eye diagram and error-ratio curve](images/hero.png)
 
 **This is a teaching demonstrator, not a product design.** The chip is drawn with
 Nazca's bundled demo PDK, whose blocks are placeholders with no device data. Every
@@ -27,7 +27,12 @@ What is finished and what is not:
 | Digital twin | firmware control logic in the loop with board and chip models: start-up, cooling, lasers on, a fault; board-level model values assumed |
 | Bring-up and test procedure | written, never run |
 
+![System block diagram](images/block_diagram.png)
+
 ## The chip
+
+![Chip layout](inp_blocks.png)
+
 
 - Two transmitters, each a tunable DBR laser, a booster amplifier and a Mach-Zehnder
   modulator with a 50 Ω ground-signal-ground feed and a monitor photodiode.
@@ -74,6 +79,21 @@ assumed. `results/twin.txt` has the commands, replies and figures.
 
 ![Digital twin](results/twin.png)
 
+## Gallery
+
+All rendered from the design files by `./build.sh images`; nothing here is a photograph.
+
+| | |
+|---|---|
+| ![Assembled stack](images/stack_assembled.png) | ![Exploded stack](images/stack_exploded.png) |
+| The controller plugged onto the chip board, on its base plate | Lifted off: the chip board with its six RF connectors and the headers |
+| ![Chip close-up](images/stack_detail.png) | ![Controller board, top](controller/drawings/render_top.png) |
+| The chip on its carrier and cooler, the lens ferrule at the facet (bond wires not modelled) | Controller board from KiCad; the USB-C footprints on the left edge have no 3D model there |
+| ![Bond diagram](pcb/drawings/bond_diagram.png) | ![Current sources, simulated](results/current_source.png) |
+| Bond diagram: chip, carrier, receive amplifier die and board | Current source circuit simulation: set point to current, step response |
+
+The USB-C sockets in the 3D views are plain stand-in shells: KiCad's library has no 3D model for their footprint.
+
 ## Files
 
 | File | What it does |
@@ -85,6 +105,7 @@ assumed. `results/twin.txt` has the commands, replies and figures.
 | `demo_params.py` | Every simulation parameter with range and source, and the reference limits |
 | `link_sim.py` | Device curves, eye diagrams, bit error curves, link budget, tolerance run |
 | `twin.py` | Digital twin: firmware control logic in the loop with board and chip models |
+| `images/` | Scripts for the stacked-board renders, block diagram, hero and social preview, and their output |
 | `results/` | Plots, `summary.md`, `twin.txt` |
 | `docs/hardware.md` | Requirements, controller choice, architecture, bills of materials, chip board |
 | `docs/controller.md` | Controller board: blocks, programming and debugging, state of the layout, what is not verified |
