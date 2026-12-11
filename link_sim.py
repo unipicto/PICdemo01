@@ -351,9 +351,9 @@ def main():
     sens_ref = sensitivity_oma(p, shape_ref, ref["oma"] / ref["avg"])
     sens_far = sensitivity_oma(p, shape_far, b2b["oma"] / b2b["avg"])
     plt.figure(figsize=(6.5, 4.2))
-    for shape, ratio, name in ((shape_ref, ref["oma"] / ref["avg"], "ideal transmitter"),
-                               (shape_far, b2b["oma"] / b2b["avg"], "this transmitter after fibre")):
-        avg = np.linspace(-22, -6, 33)
+    for shape, ratio, sens, name in ((shape_ref, ref["oma"] / ref["avg"], sens_ref, "ideal transmitter"),
+                                     (shape_far, b2b["oma"] / b2b["avg"], sens_far, "this transmitter after fibre")):
+        avg = sens - 10 * np.log10(ratio) + np.linspace(-3, 3, 49)     # around the curve's own sensitivity, so it shows
         ber = np.array([receiver_ber(p, shape * watt(a)) for a in avg])
         plt.semilogy(avg + 10 * np.log10(ratio), np.maximum(ber, 1e-18), label=name)
     plt.axhline(1e-12, color="grey", lw=0.8); plt.axvline(LIMITS["rx_sens_oma_max"][0], color="C3", ls="--", label="802.3 sensitivity limit")
