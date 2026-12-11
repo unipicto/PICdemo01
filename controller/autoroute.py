@@ -101,6 +101,13 @@ elif stage == "import":
     assert pcbnew.ImportSpecctraSES(board, SES)
     pcbnew.SaveBoard(PCB, board)
 elif stage == "finish":
+    # cut supply tracks into pieces of about 2 mm, so one tight spot holds 2 mm thin and not the whole run
+    for t in [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and t.GetNetClassName() != "Default" and mm(t.GetLength()) > 3]:
+        ax, ay, ex, ey = t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y; n = int(mm(t.GetLength()) // 2)   # numbers, not live references
+        pts = [pcbnew.VECTOR2I(ax + (ex - ax) * i // n, ay + (ey - ay) * i // n) for i in range(n)] + [pcbnew.VECTOR2I(ex, ey)]
+        t.SetEnd(pts[1])
+        for i in range(1, n):
+            c = pcbnew.PCB_TRACK(board); c.SetStart(pts[i]); c.SetEnd(pts[i + 1]); c.SetWidth(t.GetWidth()); c.SetLayer(t.GetLayer()); c.SetNetCode(t.GetNetCode()); board.Add(c)
     tracks = [t for t in board.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T]
     # The router leaves a whole connection thin when one end is a fine-pitch pin. Widen every thin segment of the
     # supply nets as far as KiCad's own rule check allows: start at the class width, step down where it collides.

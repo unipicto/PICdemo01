@@ -46,7 +46,7 @@ if [ "${1:-}" = controller ]; then
   if [ "${ROUTE:-}" = 1 ]; then      # about 95 minutes, a different board every run; needs FREEROUTING_JAR and JAVA (25) or the copies in _dl/freerouting
     "$KICAD/python" controller/make_board.py | tail -1
     "$KICAD/python" controller/autoroute.py | tail -8
-    (cd controller && "$KICAD/kicad-cli" pcb drc --severity-all --schematic-parity -o drc.rpt controller.kicad_pcb | tail -2)
+    (cd controller && "$KICAD/kicad-cli" pcb drc --severity-all --schematic-parity --exit-code-violations -o drc.rpt controller.kicad_pcb | tail -2)
     (cd controller && "$KICAD/kicad-cli" pcb render --side top -w 2000 -h 1950 -o drawings/render_top.png controller.kicad_pcb > /dev/null)
     (cd controller && "$KICAD/kicad-cli" pcb render --side bottom -w 2000 -h 1950 -o drawings/render_bottom.png controller.kicad_pcb > /dev/null)
     (cd controller && "$KICAD/kicad-cli" pcb export pdf -o drawings/placement.pdf -l "Edge.Cuts,F.SilkS,F.Fab,B.Fab" --mode-single --black-and-white --include-border-title controller.kicad_pcb > /dev/null)

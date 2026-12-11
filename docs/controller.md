@@ -66,41 +66,35 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 - Inner layers are a ground plane and a 3.3 V plane. Every surface pad on those nets has its own via or
   hole within 2.2 mm of track (script check, limit 3 mm).
 - Track widths asked for: 0.5 mm on supply rails, 0.8 mm on the 12 V input and the cooler path, 0.15 mm
-  elsewhere. Reached: 895 of 1100 mm of supply track at 0.5 mm, 375 of 447 mm of heavy track at 0.8 mm.
+  elsewhere. Reached: 978 of 1100 mm of supply track at 0.5 mm, 383 of 448 mm of heavy track at 0.8 mm.
   The router keeps a connection at the width of the narrowest pin it starts from; a pass after routing
-  widens what the rule check allows.
+  cuts supply tracks into 2 mm pieces and widens each as far as the rule check allows.
 - A supply-first run (supply nets routed alone, locked, then the rest) was tried and came out worse:
   5 connections open and one short. It was discarded.
+- The committed board was routed with the analogue 5 V and the -3.3 V rail in the 0.5 mm class.
+  `make_board.py` now gives them ordinary tracks (their load was estimated at tens of mA, not read from
+  the data sheets); a new run would differ in that as well.
 
-Thin runs left on supply nets (3 mm and longer, narrower than 0.3 mm), to widen by hand in KiCad before
-ordering. Positions are in board coordinates, mm:
+**Supply paths that are still too thin.** For each load, the widest copper path from its source was
+traced; the table gives that path's narrowest width and how much of it is narrower than 0.3 mm. These
+must be widened by hand in KiCad before the board is ordered:
 
-| Net | Length mm | Width mm | Layer | Starts at x, y | Ends on |
-|---|---|---|---|---|---|
-| cooler switch node 2 | 10.1 | 0.15 | top | 84.6, 111.9 | L4 pin 1 |
-| cooler switch node 2 | 3.3 | 0.15 | top | 87.2, 111.5 | U33 pins 6, 8, 10 |
-| 12 V | 15.5 | 0.15 | bottom | 48.7, 94.2 | between vias |
-| 12 V | 9.4 | 0.20 | top | 89.8, 98.7 | between vias |
-| 12 V | 4.9 | 0.15 | top | 91.9, 100.4 | C128, C134 |
-| 12 V | 3.1 | 0.20 | top | 81.7, 91.2 | between vias |
-| 5 V | 75.0 | 0.15 | top | 11.0, 121.0 | between vias |
-| 5 V | 22.3 | 0.15 | top | 84.8, 121.6 | U33 pin 1 |
-| 5 V | 8.9 | 0.20 | bottom | 11.8, 114.9 | C5 |
-| 5 V | 3.5 | 0.20 | bottom | 91.3, 106.6 | between vias |
-| quiet rail A | 32.0 | 0.15 | top | 33.5, 31.3 | between vias |
-| quiet rail A | 13.5 | 0.15 | top | 19.0, 26.5 | between vias |
-| quiet rail A | 9.1 | 0.15 | top | 66.0, 117.1 | between vias |
-| quiet rail A | 8.7 | 0.15 | top | 21.7, 30.2 | between vias |
-| quiet rail A | 5.5 | 0.15 | top | 57.9, 78.9 | U21 pin 8 |
-| quiet rail A | 3.3 | 0.15 | top | 59.1, 103.6 | R76 |
+| Net | From, to | Narrowest mm | Path mm | Of it below 0.3 mm |
+|---|---|---|---|---|
+| 5 V | inductor L1 to cooler driver power pins U33.9, U33.11 | 0.15 | 133 | 23 mm |
+| 5 V | L1 to cooler driver power pins U33.18, U33.20 | 0.15 | 155 | 38 mm |
+| cooler switch node 2 | U33 pins 6, 8, 10 to inductor L4 | 0.15 | 12 to 14 | 10 to 12 mm |
+| cooler switch node 1 | U33 pins 19, 21 to inductor L3 (pin 23: 0.5 mm) | 0.15 | 7 to 9 | 2 to 3 mm |
+| 12 V | input diode D1 to U31, U32 | 0.15 | 111, 125 | 17 mm |
+| quiet rail A | regulator U3 to the op-amps U20 to U24 and the sense resistors | 0.15 | 68 to 183 | 33 to 41 mm |
 
-- The first row matters most: it carries the cooler current, up to 1.5 A, through 10 mm of 0.15 mm
-  track. That track would overheat. The cooler's two output tracks and its sense track are 0.8 mm
-  throughout.
-- Which of the other rows carry real current was not worked out: some end on feedback resistors or
-  chip supply pins that draw milliamps. Treat each as too thin until checked.
-- Not done because of this: Gerber and drill files, the fit check against the chip board in
-  `pcb/assembly.py`, test points.
+- The first three rows carry the cooler current, up to 1.5 A. About 0.5 A is what a 0.15 mm outer
+  track carries for a 10 K rise, so these would overheat and drop voltage. This alone rules out ordering.
+- 12 V to both switching regulators and to U8 is 0.8 mm throughout. The cooler's two output tracks and
+  its sense track are 0.8 mm throughout.
+- Quiet rail A feeds five current sources (up to 150 mA each); its thin length is spread along the rail.
+- Not done: Gerber and drill files (held back for the reason above); the fit check of this board over
+  the chip board in `pcb/assembly.py` (does not depend on the tracks; simply not done yet); test points.
 - Parts are placed block by block in schematic order, not by a layout engineer: decoupling capacitors
   are near, not necessarily nearest to, their pins. Nobody has looked at return paths, the switching
   regulators' loops or the analogue ground.
