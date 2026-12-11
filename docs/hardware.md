@@ -157,4 +157,4 @@ Limits of rev B, stated plainly:
   passes (`results/summary.md`), on assumed device values.
 - No thermal simulation: the 0.7 W heat load is a sum of drive currents times assumed voltages.
 - No circuit simulation of the current sources, the cooler loop or the switch-on behaviour.
-- The reference limits recalled from the standard are not yet checked against its text.
+- The reference limits are not yet checked against the standard's text. Most agree with a summary from secondary sources (module datasheets, a test procedure); RIN, the eye mask and the error ratio are still from memory.

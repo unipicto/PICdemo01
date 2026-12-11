@@ -81,17 +81,20 @@ Bias slope: of the two quadrature points, the one with the wider eye after fibre
 
 | Name | Value | Unit | Source |
 |---|---|---|---|
-| launch_avg_max | 4.0 | dBm | Table 52-16, recalled |
-| launch_avg_min | -4.7 | dBm | Table 52-16, recalled |
-| launch_oma_min | -1.7 | dBm | Table 52-16, recalled |
-| er_min | 3.0 | dB | Table 52-16, recalled |
+| launch_avg_max | 4.0 | dBm | Table 52-16, agrees with secondary sources |
+| launch_avg_min | -4.7 | dBm | Table 52-16, agrees with secondary sources |
+| launch_oma_min | -1.7 | dBm | Table 52-16, agrees with secondary sources |
+| er_min | 3.0 | dB | Table 52-16, agrees with secondary sources |
 | rin_oma_max | -128.0 | dB/Hz | Table 52-16, recalled |
-| smsr_min | 30.0 | dB | Table 52-16, recalled; same figure in a 10GBASE-ER module datasheet |
-| tdp_max | 3.0 | dB | Table 52-16, recalled; same figure in a 10GBASE-ER module datasheet |
+| smsr_min | 30.0 | dB | Table 52-16, agrees with secondary sources |
+| tdp_max | 3.0 | dB | Table 52-16, agrees with secondary sources |
 | mask | (0.25, 0.4, 0.45, 0.25, 0.28, 0.4) | UI / normalised | Table 52-16 {X1,X2,X3,Y1,Y2,Y3}, recalled |
-| rx_sens_oma_max | -14.1 | dBm | Table 52-17, seen in module datasheets |
-| rx_stressed_oma_max | -11.3 | dBm | Table 52-17, seen in module datasheets |
-| rx_avg_min | -15.8 | dBm | Table 52-17 (informative), recalled; same figure in a 10GBASE-ER module datasheet |
-| rx_overload | -1.0 | dBm | Table 52-17, recalled |
-| channel_loss | 10.9 | dB | Table 52-18 channel insertion loss, recalled |
+| rx_sens_oma_max | -14.1 | dBm | Table 52-17, agrees with secondary sources |
+| rx_stressed_oma_max | -11.3 | dBm | Table 52-17, agrees with secondary sources |
+| rx_avg_min | -15.8 | dBm | Table 52-17 (informative), agrees with secondary sources |
+| rx_overload | -1.0 | dBm | Table 52-17, agrees with secondary sources |
+| channel_loss | 10.9 | dB | Table 52-18 channel insertion loss, agrees with secondary sources |
 | ber | 1e-12 |  | Clause 52 |
+| oma_minus_tdp_min | -2.1 | dBm | Table 52-16, from secondary sources only |
+| channel_loss_min | 5.0 | dB | Table 52-18, from secondary sources only: a short loop-back needs at least 5 dB of attenuation |
+| rx_damage | 4.0 | dBm | Table 52-17, from secondary sources only |
