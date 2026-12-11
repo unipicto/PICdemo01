@@ -53,7 +53,65 @@ if stage == "export":
             if gap > 0 and bb.GetLeft() - r - gap < x < bb.GetRight() + r + gap and bb.GetTop() - r - gap < y < bb.GetBottom() + r + gap:
                 return False
         return all(n == net or (x - a) ** 2 + (y - b) ** 2 >= (r + c + pcbnew.FromMM(0.2)) ** 2 for a, b, c, n in laid)
+    # --- The cooler driver's power pins, laid as a person would and locked. Its supply and switch pins alternate
+    # along both sides, so left to the router they share one thin channel. Here: ground pins go straight into the
+    # part's own thermal pad; each supply pin drops through a via at its tip to a bar on the bottom face that runs
+    # to a reservoir capacitor; the switch pins run out as fingers between those vias into a bar that runs to the
+    # inductor. Every piece is checked against all other copper before it is laid.
+    F_, B_, done, FM = pcbnew.F_Cu, pcbnew.B_Cu, set(), pcbnew.FromMM
+    def clear(x, y, r, net, layer):
+        q = V(int(x), int(y))
+        if not edge.Contains(q) or any(a.Contains(q) for a in areas):
+            return False
+        for p, bb in boxes:
+            if (p.GetNetname() == net and not p.HasHole()) or not (p.HasHole() or p.IsOnLayer(layer)):
+                continue
+            g = r + FM(0.2)
+            if bb.GetLeft() - g < x < bb.GetRight() + g and bb.GetTop() - g < y < bb.GetBottom() + g:
+                return False
+        return all(n == net or (x - a) ** 2 + (y - b) ** 2 >= (r + c + FM(0.2)) ** 2 for a, b, c, n in laid)
+    def line(pad, pts, w, layer):
+        for (ax, ay), (ex, ey) in zip(pts, pts[1:]):
+            n = max(1, int(mm(abs(ex - ax) + abs(ey - ay)) / 0.1))
+            for k in range(n + 1):
+                x, y = ax + (ex - ax) * k / n, ay + (ey - ay) * k / n
+                assert clear(x, y, FM(w) / 2, pad.GetNetname(), layer), "cooler fan-out: no room for %s at %.2f, %.2f" % (pad.GetNetname(), mm(x), mm(y))
+                new.append((x, y, FM(w) / 2, pad.GetNetname()))
+            t = pcbnew.PCB_TRACK(board); t.SetStart(V(int(ax), int(ay))); t.SetEnd(V(int(ex), int(ey))); t.SetWidth(FM(w)); t.SetLayer(layer); t.SetNet(pad.GetNet()); t.SetLocked(True); board.Add(t)
+    def hole(pad, x, y, d, drill):
+        assert clear(x, y, FM(d) / 2, pad.GetNetname(), F_) and clear(x, y, FM(d) / 2, pad.GetNetname(), B_), "cooler fan-out: no room for a via at %.2f, %.2f" % (mm(x), mm(y))
+        new.append((x, y, FM(d) / 2, pad.GetNetname())); placed.append((x, y))
+        v = pcbnew.PCB_VIA(board); v.SetPosition(V(int(x), int(y))); v.SetWidth(F_, FM(d)); v.SetDrill(FM(drill)); v.SetLayerPair(F_, B_); v.SetNet(pad.GetNet()); v.SetLocked(True); board.Add(v)
+    new = []                                              # joins `laid` at the end: the pieces of one net may touch each other
+    u = board.FindFootprintByReference("U33"); mid = u.GetBoundingBox(False).GetCenter()
+    ep = max((p for p in u.Pads() if p.GetNetname() == "GND"), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight()).GetBoundingBox()
+    two = [p for p in board.GetPads() if p.GetParentFootprint().GetPadCount() == 2]
+    caps = sorted((p for p in two if p.GetNetname() == "V5"), key=lambda p: abs(p.GetPosition().x - mid.x) + abs(p.GetPosition().y - mid.y))
+    for s_ in (-1, 1):
+        side = [p for p in u.Pads() if p.GetNumber() and (p.GetPosition().x - mid.x) * s_ > FM(1.5)]
+        tip = (max if s_ > 0 else min)(p.GetBoundingBox().GetRight() if s_ > 0 else p.GetBoundingBox().GetLeft() for p in side)
+        lx = sorted((p for p in side if "TEC_LX" in p.GetNetname()), key=lambda p: p.GetPosition().y)
+        v5 = [p for p in side if p.GetNetname() == "V5" and lx[0].GetPosition().y - FM(1) < p.GetPosition().y < lx[-1].GetPosition().y + FM(1)]
+        for p in side:                                    # ground pins facing the thermal pad
+            if p.GetNetname() == "GND" and ep.GetTop() < p.GetPosition().y < ep.GetBottom():
+                line(p, [(p.GetPosition().x, p.GetPosition().y), ((ep.GetRight() - FM(0.3)) if s_ > 0 else (ep.GetLeft() + FM(0.3)), p.GetPosition().y)], 0.3, F_)
+                done.add(p.GetNumber())
+        xv = tip + s_ * FM(0.5)
+        for p in v5:                                      # supply: a via at each pin tip, joined on the bottom face
+            line(p, [(p.GetPosition().x, p.GetPosition().y), (xv, p.GetPosition().y)], 0.3, F_)
+            hole(p, xv, p.GetPosition().y, 0.5, 0.25)
+        cap = caps.pop(0); c = cap.GetPosition(); ys = sorted(p.GetPosition().y for p in v5); yc = c.y - FM(2.1)
+        line(v5[0], [(xv, ys[0]), (xv, yc), (c.x, yc)], 0.8, B_)
+        hole(v5[0], c.x, yc, 0.8, 0.4)
+        line(v5[0], [(c.x, yc), (c.x, c.y)], 0.8, F_)
+        xb = tip + s_ * FM(1.7)                           # switch node: fingers past the vias into a bar, bar to the inductor
+        for p in lx:
+            line(p, [(p.GetPosition().x, p.GetPosition().y), (xb, p.GetPosition().y)], 0.4, F_)
+        ind = next(p for p in two if p.GetNetname() == lx[0].GetNetname()).GetPosition()
+        line(lx[0], [(xb, lx[0].GetPosition().y), (xb, max(lx[-1].GetPosition().y, ind.y)), (ind.x, max(lx[-1].GetPosition().y, ind.y))] + ([(ind.x, ind.y)] if ind.y < lx[-1].GetPosition().y else []), 0.8, F_)
+    laid += new
     for pad in [p for p in board.GetPads() if p.GetNetname() in PLANES and not p.HasHole() and p.GetNumber()
+                and not (p.GetParentFootprint().GetReference() == "U33" and p.GetNumber() in done)
                 and not any(q.HasHole() and q.GetNumber() == p.GetNumber() for q in p.GetParentFootprint().Pads())]:      # a thermal pad with its own via needs none
         net, c, bb = pad.GetNetname(), pad.GetPosition(), pad.GetBoundingBox()
         o = pad.GetParentFootprint().GetBoundingBox(False).GetCenter()
@@ -143,7 +201,36 @@ elif stage == "finish":
     for v in vias:                                        # the router sometimes puts the wide classes' drill in the small via
         if v.GetWidth(pcbnew.F_Cu) - v.GetDrill() < pcbnew.FromMM(0.2):
             v.SetDrill(pcbnew.FromMM(0.25))
-    assert all(t.GetWidth() >= thin for t in tracks), "tracks below the minimum width"
+    bumped = {}
+    for t in tracks:                                      # the router sometimes leaves a piece under 1 mm long below the minimum; the rule check judges the result
+        if t.GetWidth() < thin:
+            assert mm(t.GetLength()) < 1, "a long track below the minimum width"
+            t.SetWidth(thin); bumped[t.m_Uuid.AsString()] = t
+    report = os.path.join(HERE, "bump.json")
+    for _ in range(6 if bumped else 0):                   # a piece brought up to the minimum may now sit too close to a pad: move its ends away, 0.04 mm a round
+        pcbnew.SaveBoard(PCB, board)
+        subprocess.run([os.path.join(os.path.dirname(sys.executable), "kicad-cli"), "pcb", "drc", "--severity-all", "--format", "json", "-o", report, PCB], check=True, stdout=subprocess.DEVNULL)
+        hits = [v for v in json.load(open(report))["violations"] if v["type"] == "clearance" and any(i["uuid"] in bumped for i in v["items"])]
+        if not hits:
+            break
+        moved = set()
+        for v in hits:
+            t = next(bumped[i["uuid"]] for i in v["items"] if i["uuid"] in bumped)
+            o = next(i for i in v["items"] if i["uuid"] not in bumped)["pos"]
+            cx, cy = (t.GetStart().x + t.GetEnd().x) / 2 - pcbnew.FromMM(o["x"]), (t.GetStart().y + t.GetEnd().y) / 2 - pcbnew.FromMM(o["y"])
+            dx, dy = (pcbnew.FromMM(0.04) * (1 if cx > 0 else -1), 0) if abs(cx) > abs(cy) else (0, pcbnew.FromMM(0.04) * (1 if cy > 0 else -1))
+            for e in ((t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)):
+                if e in moved:
+                    continue
+                moved.add((e[0] + dx, e[1] + dy))
+                for u in tracks:
+                    if u.GetNetCode() == t.GetNetCode() and u.GetLayer() == t.GetLayer():
+                        if (u.GetStart().x, u.GetStart().y) == e: u.SetStart(pcbnew.VECTOR2I(e[0] + dx, e[1] + dy))
+                        if (u.GetEnd().x, u.GetEnd().y) == e: u.SetEnd(pcbnew.VECTOR2I(e[0] + dx, e[1] + dy))
+    else:
+        assert not bumped, "pieces brought up to the minimum width still sit too close"
+    if os.path.exists(report):
+        os.remove(report)
     classes = {}
     for t in tracks:
         c = classes.setdefault(t.GetNetClassName(), {}); w = round(mm(t.GetWidth()), 2); c[w] = c.get(w, 0) + mm(t.GetLength())
@@ -160,6 +247,8 @@ elif stage == "finish":
         front = [(0.0, key(v.GetPosition(), layer)) for v in vias if v.GetNetname() == net for layer in (pcbnew.F_Cu, pcbnew.B_Cu)]
         pads = [p for p in board.GetPads() if p.GetNetname() == net]
         front += [(0.0, k) for p in pads if p.HasHole() for k in edges if p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(k[0]), pcbnew.FromMM(k[1])))]
+        holed = [p for p in pads if not p.HasHole() and any(p.GetBoundingBox().Contains(v.GetPosition()) for v in vias if v.GetNetname() == net)]
+        front += [(0.0, k) for p in holed for k in edges if k[2] == p.GetLayer() and p.HitTest(pcbnew.VECTOR2I(pcbnew.FromMM(k[0]), pcbnew.FromMM(k[1])))]      # a pin tied into its part's thermal pad, which has a via
         while front:                                      # shortest track length from any via to every track end
             front.sort(); d, k = front.pop(0)
             if k not in done:

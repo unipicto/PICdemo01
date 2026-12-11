@@ -1,10 +1,10 @@
 # Controller board, rev A
 
-Status: **routed by an autorouter, not reviewed by a person, not ready to order.** The circuit and
-schematic are complete and checked against each other; all 404 parts are placed; all 892 connections are
-made; KiCad's rule check is at zero in every category. Some supply tracks are still too thin for their
-current (table below), so no fabrication files are exported for this board, on purpose. Never built,
-never simulated as a circuit.
+Status: **routed, every automated check passes, fabrication files exported; not reviewed by a person and
+never built.** The circuit and schematic are complete and checked against each other; all 404 parts are
+placed; all 892 connections are made; KiCad's rule check is at zero in every category; the high-current
+paths are measured and meet their widths. A board laid out by an autorouter should be looked over by
+someone who lays out boards before money is spent on it. Never simulated as a circuit.
 
 ## What it is
 
@@ -55,51 +55,68 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 | `relay.py`, `check_supply.py` | re-lays and pours the thin stretches of the high-current nets; measures the copper from each source to each load |
 | `controller.kicad_sch`, `sheets/`, `drawings/schematic.pdf`, `erc.rpt` | schematic, 0 electrical rule violations |
 | `controller.kicad_pcb`, `drc.rpt` | the routed board and KiCad's rule check report |
-| `drawings/placement.pdf`, `drawings/render_top.png`, `drawings/render_bottom.png` | placement drawing and renders, for review only |
+| `drawings/placement.pdf`, `drawings/render_top.png`, `drawings/render_bottom.png` | placement drawing and renders |
+| `fit_check.py` | checks the sockets, screw holes and clear area against the chip board |
+| `fab/`, `controller.step` | fabrication files and 3D model |
 | `bom.csv`, `channels.csv` | bill of materials; channel table shared with the firmware |
 
 ## The layout, plainly
 
-- Routed by Freerouting 2.6, a free autorouter, through `autoroute.py`. One run takes about 95 minutes
-  and no two runs give the same board; the committed board is one run.
+- Routed by Freerouting 2.6, a free autorouter, through `autoroute.py`. No two runs give the same board;
+  the committed board is one run. Runs took between 3 and 95 minutes.
 - Checked by KiCad (`drc.rpt`): 0 violations, 0 unconnected items, 0 differences between schematic and
   board, 0 warnings.
 - Inner layers are a ground plane and a 3.3 V plane. Every surface pad on those nets has its own via or
   hole within 2.2 mm of track (script check, limit 3 mm).
-- Track widths asked for: 0.5 mm on supply rails, 0.8 mm on the 12 V input and the cooler path, 0.15 mm
-  elsewhere. The router keeps a connection at the width of the narrowest pin it starts from, so three
-  passes follow it: `autoroute.py` cuts supply tracks into 2 mm pieces and widens each as far as the rule
-  check allows; `relay.py` replaces thin stretches by a wide track where a free path exists (39 mm), and
-  lays 25 small copper pours over the thin stretches of the five high-current nets.
-- A supply-first run (supply nets routed alone, locked, then the rest) was tried and came out worse:
-  5 connections open and one short. It was discarded.
-- The committed board was routed with the analogue 5 V and the -3.3 V rail in the 0.5 mm class.
-  `make_board.py` now gives them ordinary tracks (their load was estimated at tens of mA, not read from
-  the data sheets); a new run would differ in that as well.
+- Track widths: 0.5 mm on supply rails, 0.8 mm on the 12 V input and the cooler path, 0.15 mm elsewhere.
+- The cooler driver's power pins are laid by rule in `autoroute.py` before the router runs, and locked.
+  Its supply and switch pins alternate along both sides of the package; left to the router they shared
+  one thin channel (0.2 mm at the narrowest, for up to 1.5 A). Now the ground pins go straight into the
+  part's thermal pad, each supply pin drops through a via at its tip to a 0.8 mm track on the bottom
+  face that runs to a 10 µF capacitor, and the switch pins run out as fingers into a 0.8 mm bar to the
+  inductor.
+- After routing, `autoroute.py` widens supply tracks in 2 mm pieces as far as the rule check allows and
+  `relay.py` re-lays or pours what is still thin. On the committed run `relay.py` found nothing to do.
+- The router sometimes squeezes a signal track below the minimum width through a gap that is too small
+  (seen in two of four runs). `autoroute.py` stops on that; the answer is another run.
+- A supply-first run (supply nets routed alone, locked, then the rest) was tried and came out worse.
 
-**Supply paths, measured.** `check_supply.py` draws each net's copper (tracks, pads, vias, pours) on a
-0.05 mm grid and finds the widest track that fits all the way from source to load. The last 1.5 mm at a
-pin is not judged. "Before" is after widening in place only:
+**Supply paths, measured** by `check_supply.py`: each net's copper (tracks, pads, vias, pours) is drawn
+on a 0.05 mm grid and the widest track that fits all the way from source to load is found. The last
+1.5 mm at a pin is not judged. Required: 0.5 mm on the three cooler nets.
 
-| Path | Before, mm | Now, mm | Wanted |
+| Net | From | To | Copper at least this wide all the way, mm |
 |---|---|---|---|
-| 5 V, inductor L1 to cooler driver pins U33.9, U33.11, U33.1 | 0.20 | 0.40 | 0.5 |
-| 5 V, L1 to cooler driver pins U33.18, U33.20 | 0.20 | **0.20** | 0.5 |
-| cooler switch node 1, L3 to U33.19 | 0.20 | 0.40 | 0.5 |
-| cooler switch node 1, L3 to U33.21, U33.23 | 0.60 | 0.60 | 0.5 |
-| cooler switch node 2, L4 to U33.6, U33.8, U33.10 | 0.20 | **0.20** | 0.5 |
-| 12 V, input diode to U1, U2, U8 | 0.80 | 0.80 | |
-| 12 V, input diode to U31, U32 | 0.20 | 0.30 | |
-| quiet rail A, regulator U3 to op-amps U20 to U24 | 0.20 | 0.40 | |
+| V5 | L1.2 | U33.9 | 0.50 |
+| V5 | L1.2 | U33.11 | 0.50 |
+| V5 | L1.2 | U33.18 | 0.50 |
+| V5 | L1.2 | U33.20 | 0.50 |
+| V5 | L1.2 | U33.1 | 0.50 |
+| TEC_LX1 | L3.1 | U33.19 | 0.80 |
+| TEC_LX1 | L3.1 | U33.21 | 0.80 |
+| TEC_LX1 | L3.1 | U33.23 | 0.80 |
+| TEC_LX2 | L4.1 | U33.6 | 0.80 |
+| TEC_LX2 | L4.1 | U33.8 | 0.80 |
+| TEC_LX2 | L4.1 | U33.10 | 0.80 |
+| +12V | D1.1 | U1.3 | 0.80 |
+| +12V | D1.1 | U2.3 | 0.80 |
+| +12V | D1.1 | U8.8 | 0.80 |
+| +12V | D1.1 | U31.4 | 0.80 |
+| +12V | D1.1 | U32.4 | 0.80 |
+| VQA | U3.10 | U20.8 | 0.50 |
+| VQA | U3.10 | U21.8 | 0.50 |
+| VQA | U3.10 | U22.8 | 0.50 |
+| VQA | U3.10 | U23.8 | 0.50 |
+| VQA | U3.10 | U24.8 | 0.50 |
 
-- Still not orderable: two cooler paths, up to 1.5 A, are 0.2 mm at their narrowest. The cooler
-  driver's supply pins and switch pins alternate along the same sides of the package, with ground vias
-  between them, and both nets fan out on the top face. Fixing it means moving parts: the supply should
-  come up from the bottom face at the pins, or the inductors and capacitors move. That is a placement
-  change in `make_board.py` and a new routing run, or an hour of hand work in KiCad.
-- How long the 0.2 mm necks are was not measured; only that they exist.
-- Not done: Gerber and drill files (held back for the reason above); the fit check of this board over
-  the chip board in `pcb/assembly.py` (does not depend on the tracks; simply not done yet); test points.
+**Fit over the chip board** (`fit_check.py`, plan view only): 29 socket pins sit on 5 headers pin for
+pin with matching signals, two screw holes line up, and no chip-board part lies under the controller
+except the mating headers. The controller leaves three header pins open (R1, R2, TPD) and ties the two
+absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are not checked.
+
+- Fabrication files: `fab/` (Gerber for 4 copper layers, mask, paste, silk, outline; drill files and
+  maps; placement list) and `controller.step`.
+- Not done: test points; the controller in the 3D assembly (`pcb/assembly.py`).
 - Parts are placed block by block in schematic order, not by a layout engineer: decoupling capacitors
   are near, not necessarily nearest to, their pins. Nobody has looked at return paths, the switching
   regulators' loops or the analogue ground.

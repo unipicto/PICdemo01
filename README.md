@@ -22,7 +22,7 @@ What is finished and what is not:
 | Chip board rev B, carrier, bond list | complete, rule check at zero |
 | 3D field check of the RF bond path | done for one hop: inside its limits, reflection only just |
 | Controller circuit and schematic | complete, checked against each other |
-| Controller board layout | autorouted, all 892 connections made, rule check at zero; **not reviewed by a person, some supply tracks too thin**; no fabrication files |
+| Controller board layout | autorouted, all 892 connections made, rule check at zero, supply paths measured, fabrication files exported; **not reviewed by a person** |
 | Firmware | control logic with tests on a PC; the pin-level part and a flashable file are not written |
 | Bring-up and test procedure | written, never run |
 
