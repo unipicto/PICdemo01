@@ -4,7 +4,8 @@ Status: **routed, every automated check passes, fabrication files exported; not 
 never built.** The circuit and schematic are complete and checked against each other; all 404 parts are
 placed; all 892 connections are made; KiCad's rule check is at zero in every category; the high-current
 paths are measured and meet their widths. A board laid out by an autorouter should be looked over by
-someone who lays out boards before money is spent on it. Never simulated as a circuit.
+someone who lays out boards before money is spent on it. One current source and the cooler set-point
+are simulated with generic part models (below).
 
 ## What it is
 
@@ -146,9 +147,17 @@ absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are 
 
 ## Not verified
 
-- No circuit simulation: stability of the current sources with a laser as load, the cooler loop, and
-  what the outputs do while the supply rises and falls. `docs/bringup.md` steps B10, B11 and B14 are
-  the checks; do them on dummy loads first.
+- Circuit simulation covers less than it seems. `controller/spice_check.py` runs the 150 mA and the
+  20 mA source, as wired in `circuit.py`, into a laser-like diode with the ngspice engine KiCad ships
+  (`results/spice.txt`, `results/current_source.png`): set point to current within 0.03 % of
+  V x 0.499 / R; 134 % of full scale with the converter wrongly at 5 V; no overshoot on a step, 1 %
+  settling in 0.46 ms (set by the 10k / 10n input filter); 1.5 mA at most when the rail switches on with
+  the set point at 0. The cooler set-point network: 1.3 ms time constant, and back to 1.5 V (no cooler
+  current) with a 10 ms time constant once the converter pin floats. The models are generic (a 350 kHz
+  amplifier, level-1 transistors with the data sheets' threshold and capacitance, an ideal rail), so this
+  shows the circuit's structure and margins, not the parts' own behaviour. Not simulated: the cooler
+  driver's internal current loop (no model of the part), the supply falling, and the bias amplifiers.
+  `docs/bringup.md` steps B10, B11 and B14 remain the checks; do them on dummy loads first.
 - Data sheet facts that could not be fetched and are from memory: everything about the -11 V charge pump
   (maximum supply, strapping, capacitor values); what to do with the read-out converter's unused
   auxiliary input; the cooler driver's filter values at its higher switching frequency (it is strapped

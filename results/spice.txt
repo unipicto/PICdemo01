@@ -1,0 +1,23 @@
+# Circuit simulation (controller/spice_check.py, ngspice from KiCad)
+
+Generic models (see the script): this checks the circuit's structure and margins, not the parts' own behaviour.
+
+| Circuit | Case | Result | Expected | Error | |
+|---|---|---|---|---|---|
+| GAIN | 10 % of full scale | 15.13 mA | 15.12 mA | +0.03 % | pass |
+| GAIN | 50 % of full scale | 75.61 mA | 75.61 mA | +0.00 % | pass |
+| GAIN | 100 % of full scale | 151.21 mA | 151.21 mA | +0.00 % | pass |
+| GAIN | converter at 5 V (fault) | 201.6 mA | at most 202.5 mA (135 %) | 134 % of full scale | pass |
+| GAIN | step 0 to 80 % | overshoot 0.0 % | settles to 1 % in 462 us |  | pass |
+| GAIN | step 80 to 88 % | overshoot 0.0 % | settles to 1 % in 222 us |  | pass |
+| GAIN | rail switched on, set at 0 | peak 1.54 mA | no pulse: under 2 % of full scale |  | pass |
+| PHASE | 10 % of full scale | 2.02 mA | 2.02 mA | +0.03 % | pass |
+| PHASE | 50 % of full scale | 10.08 mA | 10.08 mA | +0.00 % | pass |
+| PHASE | 100 % of full scale | 20.15 mA | 20.15 mA | +0.00 % | pass |
+| PHASE | converter at 5 V (fault) | 26.9 mA | at most 27.0 mA (135 %) | 134 % of full scale | pass |
+| PHASE | step 0 to 80 % | overshoot 0.0 % | settles to 1 % in 462 us |  | pass |
+| PHASE | step 80 to 88 % | overshoot 0.0 % | settles to 1 % in 222 us |  | pass |
+| PHASE | rail switched on, set at 0 | peak 0.20 mA | no pulse: under 2 % of full scale |  | pass |
+| cooler set-point | time constant | 1.31 ms | well under the 10 ms step |  | pass |
+| cooler set-point | time constant after the pin floats | 10.0 ms | 100k x 100n = 10 ms |  | pass |
+| cooler set-point | converter pin floating, 54 ms later | CTLI 1.504 V | 1.5 V: no cooler current | 8.2 mA in the cooler | pass |

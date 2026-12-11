@@ -93,7 +93,7 @@ assumed. `results/twin.txt` has the commands, replies and figures.
 | `pcb/make_carrier.py` | Thin-film carrier layout and the bond list `pcb/bonds.csv` |
 | `pcb/bond_diagram.py` | Bond diagram for the wire bonder |
 | `pcb/bond_fieldcheck.py` | 3D field solution of board line, bond wires and carrier line |
-| `controller/` | Controller board: circuit as data, generated schematic, placement and routing script |
+| `controller/` | Controller board: circuit as data, generated schematic, placement and routing script, circuit simulation (`spice_check.py`) |
 | `firmware/` | Control logic and its tests; `board/`: the program for the controller's processor |
 | `build.sh` | Rebuilds everything in order |
 | `pcb/assembly.py` | Adds chip, carrier, cooler, ferrule, base plate and the controller board to the chip board's STEP file in FreeCAD, with a collision check |
@@ -123,6 +123,7 @@ klayout_app -b -r klayout_check.py -rd gds=<full path>/inp_blocks.gds -rd lyp=<f
 .venv/Scripts/python connector_sim.py
 .venv/Scripts/python link_sim.py
 .venv/Scripts/python twin.py                       # needs cargo: builds the firmware's control logic for the PC
+.venv/Scripts/python controller/spice_check.py     # needs KiCad's ngspice.dll (or set NGSPICE to its path)
 <KiCad>/bin/python pcb/make_board.py                # KiCad's own Python; then kicad-cli pcb drc and the exports
 <FreeCAD>/bin/freecadcmd pcb/assembly.py
 ```
@@ -137,7 +138,8 @@ Or, with the tools in their default places: `./build.sh chip`, `./build.sh board
 - Assumed, not known: chip thickness 350 µm, metal thickness 1 µm, and every device value.
 - The demo PDK's modulator is a DC phase shifter; high-speed operation is modelled, not shown.
 - The chip's field solver is static and 2D. The 3D solution covers one board-to-carrier hop only, without loss.
-- The controller board is autorouted and not reviewed, unbuilt, and its circuit is not simulated.
+- The controller board is autorouted and not reviewed, and unbuilt. Only one current source and the cooler
+  set-point are simulated, with generic part models (`controller/spice_check.py`).
 - The connector model is paraxial with ideal lenses.
 - The eye diagrams contain no noise or jitter, so mask margins are upper bounds.
 
