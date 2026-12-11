@@ -23,16 +23,16 @@ if [ "${1:-chip}" = chip ]; then
 fi
 if [ "${1:-board}" = board ]; then
   "$KICAD/python" pcb/make_board.py | tail -1
-  cli pcb drc --severity-all --exit-code-violations -o drc.rpt photodemo01.kicad_pcb
+  cli pcb drc --severity-all --exit-code-violations -o drc.rpt picdemo01.kicad_pcb
   "$KLAYOUT" -b -r pcb/make_carrier.py | tail -1
-  cli pcb export gerbers -o fab/ --use-drill-file-origin -l "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" photodemo01.kicad_pcb
-  cli pcb export drill -o fab/ --format excellon --excellon-separate-th --drill-origin plot --generate-map --map-format pdf photodemo01.kicad_pcb
-  cli pcb export pos -o fab/photodemo01-pos.csv --format csv --units mm --use-drill-file-origin photodemo01.kicad_pcb
-  cli pcb export pdf -o drawings/fabrication.pdf -l "Edge.Cuts,Dwgs.User,F.Fab" --mode-single --black-and-white --include-border-title photodemo01.kicad_pcb
-  cli pcb export pdf -o drawings/assembly.pdf -l "Edge.Cuts,F.SilkS,F.Fab,F.Mask" --mode-single --black-and-white --include-border-title --sketch-pads-on-fab-layers photodemo01.kicad_pcb
-  cli pcb export step -o photodemo01.step --subst-models --force --drill-origin photodemo01.kicad_pcb
-  cli pcb render --side top -w 1800 -h 2400 -o drawings/render_top.png photodemo01.kicad_pcb
-  cli pcb render -o drawings/render_iso.png -w 1700 -h 1100 --rotate "-50,0,30" --perspective photodemo01.kicad_pcb
+  cli pcb export gerbers -o fab/ --use-drill-file-origin -l "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" picdemo01.kicad_pcb
+  cli pcb export drill -o fab/ --format excellon --excellon-separate-th --drill-origin plot --generate-map --map-format pdf picdemo01.kicad_pcb
+  cli pcb export pos -o fab/picdemo01-pos.csv --format csv --units mm --use-drill-file-origin picdemo01.kicad_pcb
+  cli pcb export pdf -o drawings/fabrication.pdf -l "Edge.Cuts,Dwgs.User,F.Fab" --mode-single --black-and-white --include-border-title picdemo01.kicad_pcb
+  cli pcb export pdf -o drawings/assembly.pdf -l "Edge.Cuts,F.SilkS,F.Fab,F.Mask" --mode-single --black-and-white --include-border-title --sketch-pads-on-fab-layers picdemo01.kicad_pcb
+  cli pcb export step -o picdemo01.step --subst-models --force --drill-origin picdemo01.kicad_pcb
+  cli pcb render --side top -w 1800 -h 2400 -o drawings/render_top.png picdemo01.kicad_pcb
+  cli pcb render -o drawings/render_iso.png -w 1700 -h 1100 --rotate "-50,0,30" --perspective picdemo01.kicad_pcb
   "$PY" pcb/bond_diagram.py
   "$FREECAD" pcb/assembly.py | tail -2
 fi
@@ -43,7 +43,7 @@ if [ "${1:-}" = controller ]; then
   (cd controller && "$KICAD/kicad-cli" sch export pdf -o drawings/schematic.pdf controller.kicad_sch > /dev/null)
   (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY}' --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
   (cd firmware && cargo test --quiet)
-  (cd firmware/board && cargo build --release --quiet && "$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n "s/host: //p")/bin/rust-objcopy" -O ihex target/thumbv7em-none-eabihf/release/photodemo01-board ../photodemo01-controller.hex)
+  (cd firmware/board && cargo build --release --quiet && "$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n "s/host: //p")/bin/rust-objcopy" -O ihex target/thumbv7em-none-eabihf/release/picdemo01-board ../picdemo01-controller.hex)
   if [ "${ROUTE:-}" = 1 ]; then      # minutes to an hour, a different board every run; if the rule check below fails, run it again; needs FREEROUTING_JAR and JAVA (25) or the copies in _dl/freerouting
     "$KICAD/python" controller/make_board.py | tail -1
     "$KICAD/python" controller/autoroute.py | tail -8

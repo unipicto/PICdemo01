@@ -1,6 +1,6 @@
-//! photoDemo01 controller firmware for the board's STM32G431CBT6.
+//! PICdemo01 controller firmware for the board's STM32G431CBT6.
 //!
-//! Everything that decides what may switch on lives in `photodemo01-control` and is tested on a PC.
+//! Everything that decides what may switch on lives in `picdemo01-control` and is tested on a PC.
 //! This file only moves numbers: thermistor and supply readings in, converter codes and enable pins out,
 //! and text commands from two serial ports (the board's own USB port and the debug probe's serial
 //! port) to the controller. Pin names follow `controller/circuit.py`.
@@ -25,7 +25,7 @@ use embassy_time::{Duration, Ticker};
 use embassy_usb::class::cdc_acm::{CdcAcmClass, State};
 use embedded_io_async::{Read, Write};
 use panic_halt as _;
-use photodemo01_control as ctl;
+use picdemo01_control as ctl;
 
 bind_interrupts!(struct Irqs {
     USB_LP => usb::InterruptHandler<peripherals::USB>;
@@ -269,8 +269,8 @@ async fn main(_spawner: Spawner) {
     // The board's own USB port, a serial port with the same commands.
     // shortcut: pid.codes test IDs, for development only; a board that is handed out needs its own IDs.
     let mut usb_config = embassy_usb::Config::new(0x1209, 0x0001);
-    usb_config.manufacturer = Some("photoDemo01");
-    usb_config.product = Some("photoDemo01 controller");
+    usb_config.manufacturer = Some("PICdemo01");
+    usb_config.product = Some("PICdemo01 controller");
     usb_config.self_powered = true; // VBUS only feeds the protection part
     usb_config.max_power = 0;
     let (mut config_descriptor, mut bos_descriptor, mut control_buf) = ([0; 256], [0; 256], [0; 64]);

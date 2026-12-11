@@ -727,7 +727,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a513e167849a384b7f9b746e517604398518590a9142f4846a32e3c2a4de7b11"
 
 [[package]]
-name = "photodemo01-board"
+name = "picdemo01-board"
 version = "0.1.0"
 dependencies = [
  "cortex-m",
@@ -740,12 +740,12 @@ dependencies = [
  "embassy-usb",
  "embedded-io-async 0.7.0",
  "panic-halt",
- "photodemo01-control",
+ "picdemo01-control",
  "static_cell",
 ]
 
 [[package]]
-name = "photodemo01-control"
+name = "picdemo01-control"
 version = "0.1.0"
 
 [[package]]

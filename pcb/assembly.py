@@ -3,7 +3,7 @@
 Run with FreeCAD's command-line Python:  "<FreeCAD>/bin/freecadcmd" pcb/assembly.py
   -> pcb/assembly.step and pcb/assembly.FCStd
 
-Coordinates are those of pcb/photodemo01.step: mm, origin at the board's south-west
+Coordinates are those of pcb/picdemo01.step: mm, origin at the board's south-west
 corner, board bottom at z = 0. The added parts are plain blocks at nominal size; they
 show fit and stack height, they are not manufacturing models.
 """
@@ -23,8 +23,8 @@ CARRIER_T, TEC_T, GAP, PLATE_T = 0.635, 1.9, 0.2, 4.0
 STANDOFF = 4.0                                           # board bottom to plate: the header pins reach 3 mm below the board
 LENS_Y, FERRULE = 1.425, (3.0, 2.45, 1.25)               # lens array centre on the chip; ferrule length, width, height
 
-doc = FreeCAD.newDocument("photodemo01")
-Import.insert(os.path.join(HERE, "photodemo01.step"), doc.Name)
+doc = FreeCAD.newDocument("picdemo01")
+Import.insert(os.path.join(HERE, "picdemo01.step"), doc.Name)
 doc.recompute()
 
 

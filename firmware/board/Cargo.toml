@@ -1,13 +1,13 @@
 [package]
-name = "photodemo01-board"
+name = "picdemo01-board"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "photoDemo01 controller firmware for the board's STM32G431: pins, converters and serial ports around photodemo01-control"
+description = "PICdemo01 controller firmware for the board's STM32G431: pins, converters and serial ports around picdemo01-control"
 publish = false
 
 [dependencies]
-photodemo01-control = { path = ".." }
+picdemo01-control = { path = ".." }
 embassy-stm32 = { version = "0.6", features = ["stm32g431cb", "memory-x", "time-driver-any", "unstable-pac"] }
 embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
 embassy-time = { version = "0.5", features = ["tick-hz-32_768"] }

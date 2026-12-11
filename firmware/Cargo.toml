@@ -1,8 +1,8 @@
 [package]
-name = "photodemo01-control"
+name = "picdemo01-control"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Control logic of the photoDemo01 controller board: sequencing, limits and faults, independent of the hardware"
+description = "Control logic of the PICdemo01 controller board: sequencing, limits and faults, independent of the hardware"
 
 [dependencies]

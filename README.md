@@ -1,4 +1,4 @@
-# photoDemo01: an InP transceiver chip demonstrator, from layout to link simulation
+# PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation
 
 A worked, reproducible example of a photonic integrated circuit design flow using only
 free tools: chip layout, layout checks, RF feed design with field solvers, a
@@ -23,7 +23,7 @@ What is finished and what is not:
 | 3D field check of the RF bond path | done for one hop: inside its limits, reflection only just |
 | Controller circuit and schematic | complete, checked against each other |
 | Controller board layout | autorouted, all 892 connections made, rule check at zero, supply paths measured, fabrication files exported; **not reviewed by a person** |
-| Firmware | control logic with tests on a PC; program for the processor built (`firmware/photodemo01-controller.hex`), **never run on a board** |
+| Firmware | control logic with tests on a PC; program for the processor built (`firmware/picdemo01-controller.hex`), **never run on a board** |
 | Bring-up and test procedure | written, never run |
 
 ## The chip

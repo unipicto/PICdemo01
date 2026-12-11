@@ -105,4 +105,5 @@ def resolve(p):
 def uid(*key):
     """The same id for the same thing on every run: the schematic and the board refer to each other by these."""
     import uuid
+    # the seed keeps the project's first name: changing it would give every part a new ID and break the link to the board
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "photodemo01/controller/" + "/".join(str(k) for k in key)))

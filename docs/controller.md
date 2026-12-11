@@ -173,12 +173,12 @@ reads all eight read-out converter inputs (the thermistor is input 5, counting f
 current and the 12 V monitor, runs one control step, and
 writes the 16 set-point outputs, the cooler set-point and the enables, set values before enables. It
 answers the commands on both serial ports: the probe's (115 200 baud) and the board's own USB port.
-Built: `firmware/photodemo01-controller.hex`, 56 kB of the 128 kB flash. Never run on a board.
+Built: `firmware/picdemo01-controller.hex`, 56 kB of the 128 kB flash. Never run on a board.
 
 - Build: `rustup target add thumbv7em-none-eabihf`, then `cargo build --release` in `firmware/board/`.
   `./build.sh controller` also writes the hex file (needs `rustup component add llvm-tools`).
 - Flash through the on-board probe with a tool that speaks its protocol, for example
-  `probe-rs download --chip STM32G431CBTx --binary-format hex firmware/photodemo01-controller.hex`.
+  `probe-rs download --chip STM32G431CBTx --binary-format hex firmware/picdemo01-controller.hex`.
 - From memory, to check against the data sheets at bring-up: the set-point frame in `dac_frame`, the
   read-out converter's channel command (0xC000 + channel x 0x400, result one frame later), SPI mode 1
   for both, and the read-out converter left at its reset range (±10.24 V).
