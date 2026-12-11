@@ -473,4 +473,19 @@ mod tests {
         assert!(line.contains("NTC 1.250 V, MZT2 -4.000 V, "), "{line}");
         assert!(line.ends_with("ITEC 1.000 A"), "{line}");
     }
+
+    #[test]
+    fn the_longest_reading_fits_the_reply_buffer() {
+        // board/src/main.rs keeps 254 bytes for a reply before CR LF; every value at the end of its range
+        let mut longest = 0;
+        for codes in [[0u16; 8], [65535u16; 8]] {
+            for itec in [0.0, 3.3] {
+                let mut line = String::new();
+                write_readings(&mut line, &codes, itec).unwrap();
+                longest = longest.max(line.len());
+            }
+        }
+        println!("longest read reply: {longest} characters");
+        assert!(longest <= 254, "{longest}");
+    }
 }

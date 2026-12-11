@@ -161,7 +161,7 @@ absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are 
 
 ## Firmware (`firmware/`)
 
-`cargo test` runs 12 tests on a PC: everything off after reset and until `start`; the cooler is enabled
+`cargo test` runs 13 tests on a PC: everything off after reset and until `start`; the cooler is enabled
 at zero current, then regulates; no laser current before the temperature has held for the settle time;
 the rails come on one step before any current; currents ramp at a bounded rate; values beyond full scale
 or of the wrong sign are refused; every fault switches everything off, latches, and erases the set
@@ -185,6 +185,11 @@ Built: `firmware/photodemo01-controller.hex`, 56 kB of the 128 kB flash. Never r
 - The thermistor limits in `board/src/main.rs` assume a 10 kΩ thermistor with B about 3950: 25 °C
   target, ±0.1 K window, fault above about 45 °C. The cooler loop gains are not tuned.
 - The USB port uses the pid.codes test IDs (1209:0001), fit for development only.
+- Serial use: the firmware does not echo what is typed, so switch on local echo in the terminal. A line
+  ends with CR, LF or both. The longest `read` reply is 139 characters (a test checks every value at
+  the end of its range). The USB port declares itself as a self-powered serial device with an interface
+  association, which current Windows, Linux and macOS serve with their built-in driver. Not tried
+  with a host: a reply still in flight when the terminal closes is delivered when it opens again.
 - `read` answers one line: the five photodiode currents in mA, the thermistor node and the two bias
   read-backs in V, and the cooler current in A (positive out of TEC+), for example
   `MON 1.000 mA, MONb 0.000 mA, PD2 0.000 mA, PD3 0.000 mA, PD4 0.000 mA, NTC 1.250 V, MZT2 -4.000 V, MZT2b -4.000 V, ITEC 0.050 A`.

@@ -271,6 +271,8 @@ async fn main(_spawner: Spawner) {
     let mut usb_config = embassy_usb::Config::new(0x1209, 0x0001);
     usb_config.manufacturer = Some("photoDemo01");
     usb_config.product = Some("photoDemo01 controller");
+    usb_config.self_powered = true; // VBUS only feeds the protection part
+    usb_config.max_power = 0;
     let (mut config_descriptor, mut bos_descriptor, mut control_buf) = ([0; 256], [0; 256], [0; 64]);
     let mut state = State::new();
     let mut builder = embassy_usb::Builder::new(
