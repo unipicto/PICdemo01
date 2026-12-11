@@ -7,8 +7,8 @@ estimate, not derived from a file here: replace it with your assembly house's ow
 still need checking against the standard's text.
 
 The controller firmware (`firmware/photodemo01-controller.hex`) is built but has never run on a board:
-expect to find faults in it at B8 to B13. It does not yet read the photodiodes back, so in step C2 read
-MON with a meter on its read-out amplifier output instead.
+expect to find faults in it at B8 to B13. `read` gives the photodiode currents
+(MON for step C2), the thermistor node, the bias read-backs and the cooler current.
 
 Safety: the chip emits invisible infrared light near 1550 nm, simulated at up to about 18 mW before
 the facet. It has not been classified: have the set-up classified under the laser safety standard that
@@ -93,6 +93,6 @@ put the measured value into `demo_params.py` and re-run `link_sim.py`.
 - "USB DEBUG": the on-board probe. It gives single-wire debug access and a serial port to the
   controller's processor. It is powered from the board, so the 12 V supply must be on.
 - "USB TARGET": the controller's own USB port (a second serial port to the same command set).
-- Commands, one per line: `start`, `stop`, `clear`, `status`, `set <pad> <value>` with currents in mA
+- Commands, one per line: `start`, `stop`, `clear`, `status`, `read`, `set <pad> <value>` with currents in mA
   and bias in volts (negative), for example `set GAIN 80`, `set MZT1 -3.5`.
 - After any fault the outputs stay off until `clear`; the set values are erased and must be sent again.

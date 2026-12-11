@@ -55,11 +55,43 @@ const CFG: ctl::Config = ctl::Config {
 
 static CONTROLLER: Mutex<CriticalSectionRawMutex, RefCell<ctl::Controller>> = Mutex::new(RefCell::new(ctl::Controller::new(CFG)));
 static HOST_SPOKE: AtomicBool = AtomicBool::new(false);
+/// Latest read-out converter codes, in input order, and the cooler driver's ITEC pin in volts.
+static READINGS: Mutex<CriticalSectionRawMutex, RefCell<([u16; 8], f32)>> = Mutex::new(RefCell::new(([0; 8], 1.5)));
 
-/// One command line in, one reply out.
-fn answer(line: &[u8]) -> &'static str {
+/// The reply to one line, ending in CR LF.
+struct Reply {
+    buf: [u8; 256],
+    len: usize,
+}
+
+impl core::fmt::Write for Reply {
+    fn write_str(&mut self, s: &str) -> core::fmt::Result {
+        let end = self.len + s.len();
+        self.buf.get_mut(self.len..end).ok_or(core::fmt::Error)?.copy_from_slice(s.as_bytes());
+        self.len = end;
+        Ok(())
+    }
+}
+
+/// One command line in, its reply out.
+fn answer(line: &[u8], out: &mut Reply) {
+    use core::fmt::Write as _;
+    out.len = 0;
+    let _ = match core::str::from_utf8(line).ok().and_then(ctl::parse) {
+        Some(ctl::Command::Read) => {
+            HOST_SPOKE.store(true, Ordering::Relaxed);
+            let (codes, itec) = READINGS.lock(|r| *r.borrow());
+            ctl::write_readings(out, &codes, itec)
+        }
+        Some(cmd) => out.write_str(command(cmd)),
+        None => out.write_str("?"),
+    };
+    out.len = out.len.min(out.buf.len() - 2);
+    let _ = out.write_str("\r\n");
+}
+
+fn command(cmd: ctl::Command) -> &'static str {
     use ctl::{Command, Fault, Refused, State};
-    let Some(cmd) = core::str::from_utf8(line).ok().and_then(ctl::parse) else { return "?" };
     HOST_SPOKE.store(true, Ordering::Relaxed);
     CONTROLLER.lock(|c| {
         let mut c = c.borrow_mut();
@@ -67,6 +99,7 @@ fn answer(line: &[u8]) -> &'static str {
             Command::Start => c.start(),
             Command::Stop => c.stop(),
             Command::Clear => c.clear(),
+            Command::Read => {}
             Command::Set(name, value) => match c.set(name, value) {
                 Ok(()) => {}
                 Err(Refused::UnknownChannel) => return "refused: unknown channel",
@@ -100,7 +133,8 @@ impl Lines {
     const fn new() -> Self {
         Lines { buf: [0; 64], len: 0, long: false }
     }
-    fn push(&mut self, b: u8) -> Option<&'static str> {
+    /// True when `b` ended a line and `out` holds its reply.
+    fn push(&mut self, b: u8, out: &mut Reply) -> bool {
         if b != b'\r' && b != b'\n' {
             if self.len < self.buf.len() {
                 self.buf[self.len] = b;
@@ -108,15 +142,16 @@ impl Lines {
             } else {
                 self.long = true;
             }
-            return None;
+            return false;
         }
-        let reply = match (self.len, self.long) {
-            (0, false) => None,
-            (_, true) => Some("?"),
-            (n, false) => Some(answer(&self.buf[..n])),
-        };
+        let done = self.len > 0 || self.long;
+        match (self.len, self.long) {
+            (0, false) => {}
+            (_, true) => answer(b"\xff", out), // not text: answered with "?"
+            (n, false) => answer(&self.buf[..n], out),
+        }
         (self.len, self.long) = (0, false);
-        reply
+        done
     }
 }
 
@@ -167,20 +202,30 @@ async fn main(_spawner: Spawner) {
     let mut adc = Adc::new(p.ADC1, AdcConfig::default());
     let mut vin_mon = p.PA1;
 
-    let ntc_channel = ctl::READ.iter().position(|n| *n == "NTC").unwrap() as u16;
-    // Manual channel select; each frame returns the result of the channel chosen in the frame before.
-    let ntc_command = (0xC000 | ntc_channel << 10).to_be_bytes();
+    let ntc_channel = ctl::READ.iter().position(|n| *n == "NTC").unwrap();
+    let mut itec = p.PA0;
 
     let control = async {
         let mut ticker = Ticker::every(Duration::from_millis(TICK_MS as u64));
         loop {
-            let mut frame = [ntc_command[0], ntc_command[1], 0, 0];
-            cs_adc.set_low();
-            let _ = spi.blocking_transfer_in_place(&mut frame);
-            cs_adc.set_high();
+            // Manual channel select, inputs 0 to 7, then one empty frame: each frame returns the result of
+            // the input chosen in the frame before.
+            let mut codes = [0u16; 8];
+            for k in 0..9u16 {
+                let command = if k < 8 { 0xC000 | k << 10 } else { 0 };
+                let mut frame = [(command >> 8) as u8, command as u8, 0, 0];
+                cs_adc.set_low();
+                let _ = spi.blocking_transfer_in_place(&mut frame);
+                cs_adc.set_high();
+                if k > 0 {
+                    codes[k as usize - 1] = u16::from_be_bytes([frame[2], frame[3]]);
+                }
+            }
+            let itec_volts = adc.blocking_read(&mut itec, SampleTime::CYCLES247_5) as f32 * 3.3 / 4095.0;
+            READINGS.lock(|r| *r.borrow_mut() = (codes, itec_volts));
             let raw = adc.blocking_read(&mut vin_mon, SampleTime::CYCLES247_5) as u32;
             let inputs = ctl::Inputs {
-                ntc: u16::from_be_bytes([frame[2], frame[3]]),
+                ntc: codes[ntc_channel],
                 supply_mv: (raw * 3300 * 11 / 4095) as u16, // 100 k over 10 k
                 host_spoke: HOST_SPOKE.swap(false, Ordering::Relaxed),
             };
@@ -210,13 +255,12 @@ async fn main(_spawner: Spawner) {
     let (mut tx_buf, mut rx_buf) = ([0u8; 128], [0u8; 64]);
     let mut uart = BufferedUart::new(p.USART1, p.PA10, p.PA9, &mut tx_buf, &mut rx_buf, Irqs, uart_config).unwrap();
     let probe_serial = async {
-        let (mut lines, mut buf) = (Lines::new(), [0u8; 32]);
+        let (mut lines, mut buf, mut reply) = (Lines::new(), [0u8; 32], Reply { buf: [0; 256], len: 0 });
         loop {
             let Ok(n) = uart.read(&mut buf).await else { continue };
             for &b in &buf[..n] {
-                if let Some(reply) = lines.push(b) {
-                    let _ = uart.write_all(reply.as_bytes()).await;
-                    let _ = uart.write_all(b"\r\n").await;
+                if lines.push(b, &mut reply) {
+                    let _ = uart.write_all(&reply.buf[..reply.len]).await;
                 }
             }
         }
@@ -240,14 +284,18 @@ async fn main(_spawner: Spawner) {
     let mut class = CdcAcmClass::new(&mut builder, &mut state, 64);
     let mut usb = builder.build();
     let usb_serial = async {
-        let (mut lines, mut buf) = (Lines::new(), [0u8; 64]);
+        let (mut lines, mut buf, mut reply) = (Lines::new(), [0u8; 64], Reply { buf: [0; 256], len: 0 });
         loop {
             class.wait_connection().await;
             while let Ok(n) = class.read_packet(&mut buf).await {
                 for &b in &buf[..n] {
-                    if let Some(reply) = lines.push(b) {
-                        let _ = class.write_packet(reply.as_bytes()).await;
-                        let _ = class.write_packet(b"\r\n").await;
+                    if lines.push(b, &mut reply) {
+                        for packet in reply.buf[..reply.len].chunks(64) {
+                            let _ = class.write_packet(packet).await;
+                        }
+                        if reply.len % 64 == 0 {
+                            let _ = class.write_packet(&[]).await; // a full last packet needs an empty one after it
+                        }
                     }
                 }
             }

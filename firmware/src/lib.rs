@@ -235,6 +235,8 @@ pub enum Command<'a> {
     Stop,
     Clear,
     Status,
+    /// All read-out inputs and the cooler current, in physical units.
+    Read,
     Set(&'a str, f32),
 }
 
@@ -246,10 +248,31 @@ pub fn parse(line: &str) -> Option<Command<'_>> {
         ("stop", None, _) => Command::Stop,
         ("clear", None, _) => Command::Clear,
         ("status", None, _) => Command::Status,
+        ("read", None, _) => Command::Read,
         ("set", Some(name), Some(value)) => Command::Set(name, value.parse().ok().filter(|v: &f32| v.is_finite())?),
         _ => return None,
     };
     if words.next().is_some() { None } else { Some(command) }
+}
+
+/// Read-out converter at its reset range, +/-2.5 x 4.096 V: code 32768 is 0 V.
+pub fn adc_volts(code: u16) -> f32 {
+    (code as f32 - 32768.0) * 0.0003125
+}
+
+/// One line for `read`: photodiode currents in mA (amplifier output = -2.5 V - I x 1 kohm), the thermistor
+/// node and the bias read-backs in V, and the cooler current in A from the driver's ITEC pin
+/// (1.5 V + 8 x 50 mohm x I; positive is current out of TEC+).
+pub fn write_readings(w: &mut impl core::fmt::Write, codes: &[u16; 8], itec_volts: f32) -> core::fmt::Result {
+    for (name, code) in READ.iter().zip(codes) {
+        let v = adc_volts(*code);
+        if *name == "NTC" || name.starts_with("MZT") {
+            write!(w, "{name} {v:.3} V, ")?;
+        } else {
+            write!(w, "{name} {:.3} mA, ", -2.5 - v)?;
+        }
+    }
+    write!(w, "ITEC {:.3} A", (itec_volts - 1.5) / 0.4)
 }
 
 #[cfg(test)]
@@ -429,10 +452,25 @@ mod tests {
     #[test]
     fn commands() {
         assert_eq!(parse("start"), Some(Command::Start));
+        assert_eq!(parse("read"), Some(Command::Read));
         assert_eq!(parse(" set GAIN 80 \r\n"), Some(Command::Set("GAIN", 80.0)));
         assert_eq!(parse("set MZT1 -3.5"), Some(Command::Set("MZT1", -3.5)));
         for bad in ["", "set", "set GAIN", "set GAIN x", "set GAIN nan", "set GAIN 1 2", "start now", "reboot"] {
             assert_eq!(parse(bad), None, "{bad:?}");
         }
+    }
+
+    #[test]
+    fn readings_are_in_physical_units() {
+        let code = |v: f32| (32768.0 + v / 0.0003125) as u16;
+        let mut codes = [code(-2.5); 8];
+        codes[0] = code(-3.5); // MON: 1 mA
+        codes[5] = code(1.25); // NTC
+        codes[6] = code(-4.0); // MZT2
+        let mut line = String::new();
+        write_readings(&mut line, &codes, 1.9).unwrap();
+        assert!(line.starts_with("MON 1.000 mA, MONb 0.000 mA, "), "{line}");
+        assert!(line.contains("NTC 1.250 V, MZT2 -4.000 V, "), "{line}");
+        assert!(line.ends_with("ITEC 1.000 A"), "{line}");
     }
 }

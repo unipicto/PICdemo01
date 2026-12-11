@@ -161,18 +161,19 @@ absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are 
 
 ## Firmware (`firmware/`)
 
-`cargo test` runs 11 tests on a PC: everything off after reset and until `start`; the cooler is enabled
+`cargo test` runs 12 tests on a PC: everything off after reset and until `start`; the cooler is enabled
 at zero current, then regulates; no laser current before the temperature has held for the settle time;
 the rails come on one step before any current; currents ramp at a bounded rate; values beyond full scale
 or of the wrong sign are refused; every fault switches everything off, latches, and erases the set
-values; a silent host trips the watchdog when it is enabled; the converter gain register is never
+values; a silent host trips the watchdog when it is enabled; `read` reports in mA, V and A; the converter gain register is never
 written; a 200 000-step random walk never shows a converter code while the rails are off.
 
 `firmware/board/` is the program for the processor, built on the Embassy libraries. Every 10 ms it
-reads the thermistor (read-out converter input 5, counting from 0) and the 12 V monitor, runs one control step, and
+reads all eight read-out converter inputs (the thermistor is input 5, counting from 0), the cooler
+current and the 12 V monitor, runs one control step, and
 writes the 16 set-point outputs, the cooler set-point and the enables, set values before enables. It
 answers the commands on both serial ports: the probe's (115 200 baud) and the board's own USB port.
-Built: `firmware/photodemo01-controller.hex`, 41 kB of the 128 kB flash. Never run on a board.
+Built: `firmware/photodemo01-controller.hex`, 56 kB of the 128 kB flash. Never run on a board.
 
 - Build: `rustup target add thumbv7em-none-eabihf`, then `cargo build --release` in `firmware/board/`.
   `./build.sh controller` also writes the hex file (needs `rustup component add llvm-tools`).
@@ -184,5 +185,8 @@ Built: `firmware/photodemo01-controller.hex`, 41 kB of the 128 kB flash. Never r
 - The thermistor limits in `board/src/main.rs` assume a 10 kΩ thermistor with B about 3950: 25 °C
   target, ±0.1 K window, fault above about 45 °C. The cooler loop gains are not tuned.
 - The USB port uses the pid.codes test IDs (1209:0001), fit for development only.
-- Not there: no command reads the photodiode currents back (bring-up step C2 reads MON); the
-  cooler current (ITEC) is not read.
+- `read` answers one line: the five photodiode currents in mA, the thermistor node and the two bias
+  read-backs in V, and the cooler current in A (positive out of TEC+), for example
+  `MON 1.000 mA, MONb 0.000 mA, PD2 0.000 mA, PD3 0.000 mA, PD4 0.000 mA, NTC 1.250 V, MZT2 -4.000 V, MZT2b -4.000 V, ITEC 0.050 A`.
+  The values are at most 10 ms old. The bias read-backs pass 10 kΩ into the converter's input
+  (about 1 MΩ), so they read about 1 % low; nothing corrects for that.
