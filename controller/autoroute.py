@@ -201,36 +201,10 @@ elif stage == "finish":
     for v in vias:                                        # the router sometimes puts the wide classes' drill in the small via
         if v.GetWidth(pcbnew.F_Cu) - v.GetDrill() < pcbnew.FromMM(0.2):
             v.SetDrill(pcbnew.FromMM(0.25))
-    bumped = {}
     for t in tracks:                                      # the router sometimes leaves a piece under 1 mm long below the minimum; the rule check judges the result
         if t.GetWidth() < thin:
             assert mm(t.GetLength()) < 1, "a long track below the minimum width"
-            t.SetWidth(thin); bumped[t.m_Uuid.AsString()] = t
-    report = os.path.join(HERE, "bump.json")
-    for _ in range(6 if bumped else 0):                   # a piece brought up to the minimum may now sit too close to a pad: move its ends away, 0.04 mm a round
-        pcbnew.SaveBoard(PCB, board)
-        subprocess.run([os.path.join(os.path.dirname(sys.executable), "kicad-cli"), "pcb", "drc", "--severity-all", "--format", "json", "-o", report, PCB], check=True, stdout=subprocess.DEVNULL)
-        hits = [v for v in json.load(open(report))["violations"] if v["type"] == "clearance" and any(i["uuid"] in bumped for i in v["items"])]
-        if not hits:
-            break
-        moved = set()
-        for v in hits:
-            t = next(bumped[i["uuid"]] for i in v["items"] if i["uuid"] in bumped)
-            o = next(i for i in v["items"] if i["uuid"] not in bumped)["pos"]
-            cx, cy = (t.GetStart().x + t.GetEnd().x) / 2 - pcbnew.FromMM(o["x"]), (t.GetStart().y + t.GetEnd().y) / 2 - pcbnew.FromMM(o["y"])
-            dx, dy = (pcbnew.FromMM(0.04) * (1 if cx > 0 else -1), 0) if abs(cx) > abs(cy) else (0, pcbnew.FromMM(0.04) * (1 if cy > 0 else -1))
-            for e in ((t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)):
-                if e in moved:
-                    continue
-                moved.add((e[0] + dx, e[1] + dy))
-                for u in tracks:
-                    if u.GetNetCode() == t.GetNetCode() and u.GetLayer() == t.GetLayer():
-                        if (u.GetStart().x, u.GetStart().y) == e: u.SetStart(pcbnew.VECTOR2I(e[0] + dx, e[1] + dy))
-                        if (u.GetEnd().x, u.GetEnd().y) == e: u.SetEnd(pcbnew.VECTOR2I(e[0] + dx, e[1] + dy))
-    else:
-        assert not bumped, "pieces brought up to the minimum width still sit too close"
-    if os.path.exists(report):
-        os.remove(report)
+            t.SetWidth(thin)
     classes = {}
     for t in tracks:
         c = classes.setdefault(t.GetNetClassName(), {}); w = round(mm(t.GetWidth()), 2); c[w] = c.get(w, 0) + mm(t.GetLength())

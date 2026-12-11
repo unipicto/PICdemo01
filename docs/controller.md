@@ -78,7 +78,10 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 - After routing, `autoroute.py` widens supply tracks in 2 mm pieces as far as the rule check allows and
   `relay.py` re-lays or pours what is still thin. On the committed run `relay.py` found nothing to do.
 - The router sometimes squeezes a signal track below the minimum width through a gap that is too small
-  (seen in two of four runs). `autoroute.py` stops on that; the answer is another run.
+  (seen in two of four runs). `autoroute.py` brings such pieces (under 1 mm long) up to the minimum;
+  KiCad's rule check then fails on clearance, and the answer is another run.
+- Runs took 95 minutes before the cooler driver's pins were laid by rule and 2 to 3 minutes after. Why
+  is not established: the analogue 5 V and -3.3 V rails left the wide class at the same time.
 - A supply-first run (supply nets routed alone, locked, then the rest) was tried and came out worse.
 
 **Supply paths, measured** by `check_supply.py`: each net's copper (tracks, pads, vias, pours) is drawn
@@ -98,16 +101,36 @@ on a 0.05 mm grid and the widest track that fits all the way from source to load
 | TEC_LX2 | L4.1 | U33.6 | 0.80 |
 | TEC_LX2 | L4.1 | U33.8 | 0.80 |
 | TEC_LX2 | L4.1 | U33.10 | 0.80 |
+| TEC_CS | L3.2 | R168.1 | 0.50 |
+| TEC+ | R168.2 | J6.1 | 0.80 |
+| TEC+ | R168.2 | J6.2 | 0.80 |
+| TEC- | L4.2 | J6.3 | 0.80 |
+| TEC- | L4.2 | J6.4 | 0.80 |
+| VIN_RAW | J1.1 | D1.2 | 0.80 |
+| V5_SW | U1.2 | L1.1 | 0.50 |
+| V6_SW | U2.2 | L2.1 | 0.50 |
 | +12V | D1.1 | U1.3 | 0.80 |
 | +12V | D1.1 | U2.3 | 0.80 |
 | +12V | D1.1 | U8.8 | 0.80 |
 | +12V | D1.1 | U31.4 | 0.80 |
 | +12V | D1.1 | U32.4 | 0.80 |
+| V6 | L2.2 | U3.1 | 0.50 |
+| V6 | L2.2 | U4.1 | 0.50 |
+| V6 | L2.2 | U5.1 | 0.50 |
 | VQA | U3.10 | U20.8 | 0.50 |
 | VQA | U3.10 | U21.8 | 0.50 |
 | VQA | U3.10 | U22.8 | 0.50 |
 | VQA | U3.10 | U23.8 | 0.50 |
 | VQA | U3.10 | U24.8 | 0.50 |
+
+- Width is not the whole story. The 5 V feed to the cooler driver is 0.5 mm wide over a long path (not
+  measured on this board; it was 130 to 155 mm on earlier runs). At 130 mm of 35 µm copper that is about
+  0.13 Ω, so about 0.13 V lost at the roughly 1 A the driver draws at full output (estimate: 1.5 A into
+  the cooler at up to 3 V, from 5 V).
+- Each cooler supply pin reaches the bottom track through one via, 0.25 mm drill; vias are not judged by
+  the check. About 0.2 A per pin.
+- The analogue 5 V and -3.3 V rails are ordinary 0.15 mm tracks: their load was estimated at tens of mA,
+  not read from the data sheets.
 
 **Fit over the chip board** (`fit_check.py`, plan view only): 29 socket pins sit on 5 headers pin for
 pin with matching signals, two screw holes line up, and no chip-board part lies under the controller
