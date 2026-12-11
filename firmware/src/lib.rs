@@ -106,6 +106,27 @@ pub struct Config {
     pub ki_256: i32,
 }
 
+// Read-out converter at its reset range, +/-2.5 x 4.096 V: code 32768 is 0 V, one code is 0.3125 mV.
+// The thermistor node is 2.5 V across 10 k fixed and the 10 k thermistor, so 25 degC reads 1.25 V.
+// Estimates for a thermistor with B about 3950 (about 88 codes per kelvin near 25 degC): check at bring-up.
+/// Read-out converter code for a voltage.
+pub const fn adc_code(v: f32) -> u16 {
+    (32768.0 + v / 0.0003125) as u16
+}
+/// The settings the board runs with (and the digital twin).
+pub const BOARD: Config = Config {
+    ntc_target: adc_code(1.25), // 25 degC
+    ntc_window: 10,          // about +/-0.1 K
+    ntc_hot: adc_code(0.76),    // about 45 degC
+    ntc_short: adc_code(0.1),
+    ntc_open: adc_code(2.45),
+    settle_ms: 2_000,
+    slew_per_ms: 65, // full scale in about 1 s
+    watchdog_ms: 0,  // off: a host that wants it must be in the loop all the time
+    kp_256: 512,     // cooler loop gains: not tuned on hardware
+    ki_256: 256,
+};
+
 pub struct Controller {
     pub cfg: Config,
     state: State,
@@ -187,6 +208,34 @@ impl Controller {
         } else {
             None
         }
+    }
+
+    /// Carries out a command and gives its one-line reply (`read` is answered by the caller, which has the readings).
+    pub fn reply(&mut self, cmd: Command) -> &'static str {
+        match cmd {
+            Command::Start => self.start(),
+            Command::Stop => self.stop(),
+            Command::Clear => self.clear(),
+            Command::Read => {}
+            Command::Set(name, value) => match self.set(name, value) {
+                Ok(()) => {}
+                Err(Refused::UnknownChannel) => return "refused: unknown channel",
+                Err(Refused::AboveFullScale) => return "refused: above full scale",
+                Err(Refused::WrongSign) => return "refused: wrong sign",
+            },
+            Command::Status => {
+                return match self.state() {
+                    State::Off => "Off",
+                    State::Cooling => "Cooling",
+                    State::Running => "Running",
+                    State::Fault(Fault::Thermistor) => "Fault(Thermistor)",
+                    State::Fault(Fault::TooHot) => "Fault(TooHot)",
+                    State::Fault(Fault::Supply) => "Fault(Supply)",
+                    State::Fault(Fault::HostSilent) => "Fault(HostSilent)",
+                }
+            }
+        }
+        "ok"
     }
 
     /// Call at a fixed rate with fresh readings; copy the result to the hardware.

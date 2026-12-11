@@ -24,6 +24,7 @@ What is finished and what is not:
 | Controller circuit and schematic | complete, checked against each other |
 | Controller board layout | autorouted, all 892 connections made, rule check at zero, supply paths measured, fabrication files exported; **not reviewed by a person** |
 | Firmware | control logic with tests on a PC; program for the processor built (`firmware/picdemo01-controller.hex`), **never run on a board** |
+| Digital twin | firmware control logic in the loop with board and chip models: start-up, cooling, lasers on, a fault; board-level model values assumed |
 | Bring-up and test procedure | written, never run |
 
 ## The chip
@@ -54,10 +55,24 @@ nominal parameter set, per lane, against IEEE 802.3 Clause 52 (10GBASE-E) limits
 | RF bond path, to 7.7 GHz (3D field solution, board-to-carrier hop) | loss 0.65 dB, reflection -10.7 dB | 1 dB, -10 dB | at the limit: passes narrowly in a run that did not fully settle |
 
 The clause is used as a familiar reference set. The chip is not a 10GBASE-ER device,
-and several limit values were written from memory of the standard: confirm them in
+and the limit values have not been read from the standard itself: most agree with a summary
+from secondary sources, RIN, the eye mask and the error ratio are from memory. Confirm them in
 IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 
 ![Transmitter eye](results/eye_transmitter.png)
+
+## Digital twin
+
+`twin.py` runs the firmware's own control logic (`firmware/examples/twin.rs`: the same code, settings
+and command replies as the board's processor) in the loop with models of the converters, current
+sources, cooler driver, cooler, thermistor, laser and monitor photodiode. The commands go in as text,
+as from a terminal. In the run below the carrier cools from 30 to 25 °C, the lasers are allowed on
+after 9 s, the temperature then holds within 0.03 K, and when the thermistor comes loose every current
+and rail is off in the same 10 ms step. The operating point it reaches goes to the link model: 3.3 dBm
+average launch power, 10 dB extinction. The board-level values (`TWIN` in `demo_params.py`) are all
+assumed. `results/twin.txt` has the commands, replies and figures.
+
+![Digital twin](results/twin.png)
 
 ## Files
 
@@ -69,7 +84,8 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | `connector_sim.py`, `connector_notes.md` | Gaussian-beam model of the lens-array connector and its source data |
 | `demo_params.py` | Every simulation parameter with range and source, and the reference limits |
 | `link_sim.py` | Device curves, eye diagrams, bit error curves, link budget, tolerance run |
-| `results/` | Plots and `summary.md` |
+| `twin.py` | Digital twin: firmware control logic in the loop with board and chip models |
+| `results/` | Plots, `summary.md`, `twin.txt` |
 | `docs/hardware.md` | Requirements, controller choice, architecture, bills of materials, chip board |
 | `docs/controller.md` | Controller board: blocks, programming and debugging, state of the layout, what is not verified |
 | `docs/bringup.md` | Assembly, bring-up and test steps with pass limits |
@@ -106,6 +122,7 @@ python -m venv .venv
 klayout_app -b -r klayout_check.py -rd gds=<full path>/inp_blocks.gds -rd lyp=<full path>/demofab_klayout_colors.lyp -rd png=<full path>/inp_blocks.png
 .venv/Scripts/python connector_sim.py
 .venv/Scripts/python link_sim.py
+.venv/Scripts/python twin.py                       # needs cargo: builds the firmware's control logic for the PC
 <KiCad>/bin/python pcb/make_board.py                # KiCad's own Python; then kicad-cli pcb drc and the exports
 <FreeCAD>/bin/freecadcmd pcb/assembly.py
 ```

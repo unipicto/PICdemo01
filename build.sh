@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild every generated file of the hardware package, in dependency order.
-#   ./build.sh chip    chip layout, its checks and the link simulation (needs Nazca in .venv, KLayout)
+#   ./build.sh chip    chip layout, its checks, the link simulation and the digital twin (needs Nazca in .venv, KLayout, cargo)
 #   ./build.sh board   board, carrier, bond list, fabrication files, drawings, 3D (needs KiCad 10, KLayout, FreeCAD)
 #   ./build.sh controller   controller schematic and its check, firmware tests (needs KiCad 10, cargo); add ROUTE=1 to place and route the board (about 12 minutes)
 #   ./build.sh fields       3D field check of the bond transition (needs openEMS, see pcb/bond_fieldcheck.py; about 10 minutes)
@@ -20,6 +20,7 @@ if [ "${1:-chip}" = chip ]; then
   "$KLAYOUT" -b -r klayout_check.py -rd gds="$here/inp_blocks.gds" -rd png="$here/inp_blocks.png" \
       -rd lyp="$("$PY" -c "import nazca, os; print(os.path.dirname(nazca.__file__).replace(os.sep, '/'))")/demofab/demofab_klayout_colors.lyp" | tail -1
   "$PY" link_sim.py | tail -1
+  "$PY" twin.py | tail -1
 fi
 if [ "${1:-board}" = board ]; then
   "$KICAD/python" pcb/make_board.py | tail -1

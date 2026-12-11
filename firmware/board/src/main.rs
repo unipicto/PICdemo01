@@ -34,26 +34,7 @@ bind_interrupts!(struct Irqs {
 
 const TICK_MS: u32 = 10;
 
-// Read-out converter at its reset range, +/-2.5 x 4.096 V: code 32768 is 0 V, one code is 0.3125 mV.
-// The thermistor node is 2.5 V across 10 k fixed and the 10 k thermistor, so 25 degC reads 1.25 V.
-// Estimates for a thermistor with B about 3950 (about 88 codes per kelvin near 25 degC): check at bring-up.
-const fn volts(v: f32) -> u16 {
-    (32768.0 + v / 0.0003125) as u16
-}
-const CFG: ctl::Config = ctl::Config {
-    ntc_target: volts(1.25), // 25 degC
-    ntc_window: 10,          // about +/-0.1 K
-    ntc_hot: volts(0.76),    // about 45 degC
-    ntc_short: volts(0.1),
-    ntc_open: volts(2.45),
-    settle_ms: 2_000,
-    slew_per_ms: 65, // full scale in about 1 s
-    watchdog_ms: 0,  // off: a host that wants it must be in the loop all the time
-    kp_256: 512,     // cooler loop gains: not tuned on hardware
-    ki_256: 256,
-};
-
-static CONTROLLER: Mutex<CriticalSectionRawMutex, RefCell<ctl::Controller>> = Mutex::new(RefCell::new(ctl::Controller::new(CFG)));
+static CONTROLLER: Mutex<CriticalSectionRawMutex, RefCell<ctl::Controller>> = Mutex::new(RefCell::new(ctl::Controller::new(ctl::BOARD)));
 static HOST_SPOKE: AtomicBool = AtomicBool::new(false);
 /// Latest read-out converter codes, in input order, and the cooler driver's ITEC pin in volts.
 static READINGS: Mutex<CriticalSectionRawMutex, RefCell<([u16; 8], f32)>> = Mutex::new(RefCell::new(([0; 8], 1.5)));
@@ -83,43 +64,14 @@ fn answer(line: &[u8], out: &mut Reply) {
             let (codes, itec) = READINGS.lock(|r| *r.borrow());
             ctl::write_readings(out, &codes, itec)
         }
-        Some(cmd) => out.write_str(command(cmd)),
+        Some(cmd) => {
+            HOST_SPOKE.store(true, Ordering::Relaxed);
+            out.write_str(CONTROLLER.lock(|c| c.borrow_mut().reply(cmd)))
+        }
         None => out.write_str("?"),
     };
     out.len = out.len.min(out.buf.len() - 2);
     let _ = out.write_str("\r\n");
-}
-
-fn command(cmd: ctl::Command) -> &'static str {
-    use ctl::{Command, Fault, Refused, State};
-    HOST_SPOKE.store(true, Ordering::Relaxed);
-    CONTROLLER.lock(|c| {
-        let mut c = c.borrow_mut();
-        match cmd {
-            Command::Start => c.start(),
-            Command::Stop => c.stop(),
-            Command::Clear => c.clear(),
-            Command::Read => {}
-            Command::Set(name, value) => match c.set(name, value) {
-                Ok(()) => {}
-                Err(Refused::UnknownChannel) => return "refused: unknown channel",
-                Err(Refused::AboveFullScale) => return "refused: above full scale",
-                Err(Refused::WrongSign) => return "refused: wrong sign",
-            },
-            Command::Status => {
-                return match c.state() {
-                    State::Off => "Off",
-                    State::Cooling => "Cooling",
-                    State::Running => "Running",
-                    State::Fault(Fault::Thermistor) => "Fault(Thermistor)",
-                    State::Fault(Fault::TooHot) => "Fault(TooHot)",
-                    State::Fault(Fault::Supply) => "Fault(Supply)",
-                    State::Fault(Fault::HostSilent) => "Fault(HostSilent)",
-                }
-            }
-        }
-        "ok"
-    })
 }
 
 /// Collects bytes into lines; a line longer than the buffer is answered with "?".
