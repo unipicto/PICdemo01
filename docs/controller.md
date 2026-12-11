@@ -169,7 +169,7 @@ values; a silent host trips the watchdog when it is enabled; the converter gain 
 written; a 200 000-step random walk never shows a converter code while the rails are off.
 
 `firmware/board/` is the program for the processor, built on the Embassy libraries. Every 10 ms it
-reads the thermistor (read-out converter, channel 6) and the 12 V monitor, runs one control step, and
+reads the thermistor (read-out converter input 5, counting from 0) and the 12 V monitor, runs one control step, and
 writes the 16 set-point outputs, the cooler set-point and the enables, set values before enables. It
 answers the commands on both serial ports: the probe's (115 200 baud) and the board's own USB port.
 Built: `firmware/photodemo01-controller.hex`, 41 kB of the 128 kB flash. Never run on a board.
