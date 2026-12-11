@@ -1,17 +1,14 @@
-"""Place and route the controller board from circuit.py, then let KiCad check it.
+"""Place the controller board from circuit.py, then let KiCad check it.
 
     <KiCad>/bin/python.exe controller/make_board.py
 
-Placement: block by block as the schematic pages, parts in the order circuit.py lists them. Routing: a small
-grid router written here (no autorouter is installed): ground and 3.3 V are inner planes reached by a via per
-pad, everything else is searched on the two outer layers. Rev A, never built: review before ordering.
+Placement only: block by block as the schematic pages, parts in the order circuit.py lists them. Ground and
+3.3 V are inner planes. Routing is done by autoroute.py (Freerouting). Rev A, never built: review before ordering.
 """
-import heapq
 import json
 import os
 import subprocess
 import sys
-import time
 
 import numpy as np
 import pcbnew
@@ -28,11 +25,11 @@ F, B, IN1, IN2 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu
 
 # --- rules (mm) -----------------------------------------------------------------------------------
 TRACK, FAT, CLEAR, EDGE, VIA, DRILL = 0.15, 0.5, 0.15, 0.3, 0.5, 0.25
-G = 0.1                                                   # routing grid
-SLACK = 0.04                                              # a diagonal step passes this far from the nearest grid point
+G = 0.1                                                   # placement grid
 CHANNEL = 1.6                                             # between blocks: room for the supply tracks
 GAP = 0.8                                                 # between part outlines: room for a via beside a pad
 PLANES = {"GND": IN1, "+3V3": IN2}
+HEAVY, HEAVY_NETS = 0.8, ["+12V", "VIN_RAW", "TEC+", "TEC-", "TEC_LX1", "TEC_LX2"]      # the 12 V input and the cooler, up to 1.5 A
 FAT_NETS = ["+12V", "VIN_RAW", "V5", "V6", "V5_SW", "V6_SW", "+5VA", "VQA", "VQB", "VQC", "VNEG", "VEE", "TEC+", "TEC-", "TEC_CS", "TEC_LX1", "TEC_LX2"]
 
 # --- outline: page coordinates shared with the chip board, so the sockets land on its headers --------
@@ -208,248 +205,7 @@ for ref, (p, fp) in parts.items():
     assert ref in circuit.SOCKETS or bb[2] <= BODY[2], ref + " is on the tongue, over the chip board"
     assert p["value"] not in FIXED or "USB" not in p["value"] and "12 V" not in p["value"] or bb[0] <= X0 + 0.05, ref + " is not at the west edge"
 
-# --- router ------------------------------------------------------------------------------------------------
-W, H = int(round((X1 - X0) / G)) + 1, int(round((Y1 - Y0) / G)) + 1
-R_N, R_W, R_WPAD = CLEAR + TRACK / 2 + SLACK, CLEAR + VIA / 2 + SLACK, 0.8      # vias and wide tracks stay 0.8 mm off the pads of parts with many pins: one track still fits between
-nar = [np.zeros((H, W), np.int16) for _ in (0, 1)]        # 0 free, n: only net n may put a thin track here, -1 nobody
-wid = [np.zeros((H, W), np.int16) for _ in (0, 1)]        # the same for a via or a wide track
-novia = np.zeros((H, W), bool)
-lo = lambda v, o: int(np.ceil((v - o) / G - 1e-6))
-hi = lambda v, o: int(np.floor((v - o) / G + 1e-6))
-
-
-def box(x0, y0, x1, y1):
-    return slice(max(0, lo(y0, Y0)), max(0, hi(y1, Y0) + 1)), slice(max(0, lo(x0, X0)), max(0, hi(x1, X0) + 1))
-
-
-def mark(a, sl, n):
-    v = a[sl]
-    v[(v != 0) & (v != n)] = -1
-    v[v == 0] = n
-
-
-def copper(layer, x0, y0, x1, y1, n, wide=R_W):
-    mark(nar[layer], box(x0 - R_N, y0 - R_N, x1 + R_N, y1 + R_N), n)
-    mark(wid[layer], box(x0 - wide, y0 - wide, x1 + wide, y1 + wide), n)
-
-
-inside = np.zeros((H + 2, W + 2), bool)
-for x0, y0, x1, y1 in (BODY, TONGUE):
-    inside[1:-1, 1:-1][box(x0, y0, x1, y1)] = True
-for x0, y0, x1, y1 in (WINDOW, CABLE):
-    inside[1:-1, 1:-1][box(x0 + 0.01, y0 + 0.01, x1 + (1 if x1 >= X1 else -0.01), y1 - 0.01)] = False
-for maps, cells in ((nar, 5), (wid, 6)):                  # edge clearance plus half the copper, in grid cells
-    a = inside.copy()
-    for _ in range(cells):
-        a[1:-1] &= a[:-2] & a[2:]
-        a[:, 1:-1] &= a[:, :-2] & a[:, 2:]
-    for m in maps:
-        m[~a[1:-1, 1:-1]] = -1
-for x, y in HOLES:                                        # room for a screw head and a spacer
-    for m in nar + wid:
-        m[box(x - 3.3, y - 3.3, x + 3.3, y + 3.3)] = -1
-
-ids = {name: i + 1 for i, name in enumerate(sorted(nets))}
-pads = {}                                                 # net id -> [(layers, x0, y0, x1, y1)]
-fine = []                                                 # (net id, layer, cell, step): narrow pads of parts with many pins, and the way out
-for fp in board.GetFootprints():
-    centre = fp.GetBoundingBox(False).GetCenter()
-    for q in fp.Pads():
-        if not (q.IsOnLayer(F) or q.IsOnLayer(B)):
-            continue                                      # paste-only apertures
-        bb = q.GetBoundingBox()
-        r = (ToMM(bb.GetLeft()), ToMM(bb.GetTop()), ToMM(bb.GetRight()), ToMM(bb.GetBottom()))
-        n = ids.get(q.GetNetname(), -1)
-        layers = (0, 1) if q.HasHole() else (1,) if fp.IsFlipped() else (0,)
-        for l in layers:
-            copper(l, *r, n, R_WPAD if fp.GetPadCount() > 6 else R_W + 0.05)
-        novia[box(r[0] - 0.3, r[1] - 0.3, r[2] + 0.3, r[3] + 0.3) if q.HasHole() else box(*r)] = True
-        if n > 0:
-            pads.setdefault(n, []).append((layers, r))
-            w, h = r[2] - r[0], r[3] - r[1]
-            if fp.GetPadCount() > 6 and min(w, h) <= 0.45 and max(w, h) > 1.5 * min(w, h) and not q.HasHole():
-                along_x = w > h
-                out = (1 if q.GetPosition().x > centre.x else -1) if along_x else (1 if q.GetPosition().y > centre.y else -1)
-                fine.append((n, layers[0], hi((r[1] + r[3]) / 2 + 0.049, Y0) * W + hi((r[0] + r[2]) / 2 + 0.049, X0), out * (1 if along_x else W), (w if along_x else h) / 2))
-
-MOVES = [(1, 0, 10), (-1, 0, 10), (0, 1, 10), (0, -1, 10), (1, 1, 14), (1, -1, 14), (-1, 1, 14), (-1, -1, 14)]
-VIA_COST, LIMIT = 120, 700000
-tracks, vias, failed = [], [], []
-
-
-def nodes(r, layers, ok):
-    d = 0.25 * min(r[2] - r[0], r[3] - r[1])               # pads have round corners: stay off the corners of the box
-    ys, xs = box(r[0] + d, r[1] + d, r[2] - d, r[3] - d)
-    found = [(y * W + x, l) for l in layers for y in range(ys.start, ys.stop) for x in range(xs.start, xs.stop) if ok[l][y * W + x]]
-    return found
-
-
-def search(starts, goal, ok, viaok, thru, aims, limit=LIMIT):
-    """Cheapest path from any start to any cell where goal[layer][cell] is set. Cells are y * W + x."""
-    def far(i):
-        x, y = i % W, i // W
-        return min(13 * max(abs(x - ax), abs(y - ay)) + 5 * min(abs(x - ax), abs(y - ay)) for ax, ay in aims) if aims else 0     # 1.3 x the distance: faster, paths up to 30 % longer
-    best, back, heap = {}, {}, []
-    for i, l in starts:
-        best[(i, l)] = 0
-        heapq.heappush(heap, (far(i), 0, i, l))
-    while heap and len(best) < limit:
-        f, ng, i, l = heapq.heappop(heap)
-        g = -ng
-        if g > best[(i, l)]:
-            continue
-        if goal[l][i]:
-            path = [(i, l)]
-            while path[-1] in back:
-                path.append(back[path[-1]])
-            return path, None
-        okl = ok[l]
-        steps = [(i + dy * W + dx, l, c) for dx, dy, c in MOVES if okl[i + dy * W + dx]]
-        if (viaok[i] or thru[i]) and ok[1 - l][i]:
-            steps.append((i, 1 - l, 0 if thru[i] else VIA_COST))
-        for j, m, c in steps:
-            if g + c < best.get((j, m), 1 << 60):
-                best[(j, m)] = g + c
-                back[(j, m)] = (i, l)
-                heapq.heappush(heap, (g + c + far(j), -(g + c), j, m))     # among equals the deepest first
-    if best and not heap:
-        xs, ys = [i % W for i, _ in best], [i // W for i, _ in best]
-        return None, "walled in: %d cells reached, x %.1f to %.1f, y %.1f to %.1f" % (len(best), X0 + min(xs) * G, X0 + max(xs) * G, Y0 + min(ys) * G, Y0 + max(ys) * G)
-    return None, "search limit" if heap else "no start cell"
-
-
-def lay(path, n, fat, thru):
-    """Turn a path into tracks and vias, and close the cells around them to other nets."""
-    xy = lambda i: (X0 + (i % W) * G, Y0 + (i // W) * G)
-    width = lambda i, l: FAT if fat is not None and fat[l][i] else TRACK
-    run = [path[0]]
-    for a, b in zip(path, path[1:]):
-        if a[1] != b[1]:
-            if not thru[a[0]]:
-                x, y = xy(a[0]); vias.append((x, y, n))
-                for l in (0, 1):
-                    copper(l, x - VIA / 2, y - VIA / 2, x + VIA / 2, y + VIA / 2, n)
-                novia[box(x - 0.55, y - 0.55, x + 0.55, y + 0.55)] = True
-            run = [b]
-            continue
-        w = min(width(*a), width(*b))
-        straight = len(run) > 1 and b[0] - a[0] == a[0] - run[-2][0] and tracks[-1][5] == w
-        if straight:
-            tracks[-1] = tracks[-1][:2] + xy(b[0]) + tracks[-1][4:]
-        else:
-            tracks.append(xy(a[0]) + xy(b[0]) + (a[1], w, n))
-        run.append(b)
-    for i, l in path:
-        x, y = xy(i); h = width(i, l) / 2
-        copper(l, x - h, y - h, x + h, y + h, n)
-
-
-def usable(n, layer_maps):
-    return [((m == 0) | (m == n)) for m in layer_maps]
-
-
-def route(name, plane=False, fat=False):
-    n = ids[kicad_name.get(name, name)]
-    mine = sorted(pads.get(n, []), key=lambda p: (p[1][0], p[1][1]))
-    if len(mine) < 2 and not plane:
-        return
-    thru_np = np.zeros((H, W), bool)
-    near = np.zeros((H, W), bool)
-    for layers, r in mine:
-        if len(layers) == 2:
-            thru_np[box(*r)] = True
-        near[box(r[0] - 4.0, r[1] - 4.0, r[2] + 4.0, r[3] + 4.0)] = True
-    thru = thru_np.tobytes()
-    centre = lambda r: (hi((r[0] + r[2]) / 2, X0), hi((r[1] + r[3]) / 2, Y0))
-    done, todo = ([], list(mine)) if plane else ([mine[0]], mine[1:])
-    goal = [bytearray(W * H), bytearray(W * H)]
-    while todo:
-        thin, broad = usable(n, nar), usable(n, wid)
-        ok_np = [b | (t & near) for t, b in zip(thin, broad)] if fat else thin
-        ok = [a.tobytes() for a in ok_np]
-        viaok = (broad[0] & broad[1] & ~novia).tobytes()
-        fatmap = [b.tobytes() for b in broad] if fat else None
-        if plane:                                         # a short stub to the nearest place for a via; pads with a hole are on the plane already
-            layers, r = todo.pop(0)
-            if len(layers) == 2:
-                continue
-            g0 = bytearray(viaok)
-            for x, y, m in vias:
-                if m == n:
-                    g0[hi(y, Y0) * W + hi(x, X0)] = 1
-            path, why = search(nodes(r, layers, ok), [g0, bytes(W * H)], ok, bytes(W * H), thru, None, 60000)
-            if path:
-                end = path[0][0]
-                lay(path[::-1], n, None, thru)
-                x, y = X0 + (end % W) * G, Y0 + (end // W) * G
-                if (x, y, n) not in vias:
-                    vias.append((x, y, n))
-                    for l in (0, 1):
-                        copper(l, x - VIA / 2, y - VIA / 2, x + VIA / 2, y + VIA / 2, n)
-                    novia[box(x - 0.55, y - 0.55, x + 0.55, y + 0.55)] = True
-            else:
-                failed.append((name, r, why))
-            continue
-        if not any(goal[0]) and not any(goal[1]):
-            for i, l in nodes(done[0][1], done[0][0], ok):
-                goal[l][i] = 1
-        aims = [centre(p[1]) for p in done]
-        k = min(range(len(todo)), key=lambda k: min(abs(centre(todo[k][1])[0] - ax) + abs(centre(todo[k][1])[1] - ay) for ax, ay in aims))
-        layers, r = todo.pop(k)
-        cx, cy = centre(r)
-        aims = sorted(aims, key=lambda a: abs(a[0] - cx) + abs(a[1] - cy))[:6]
-        path, why = search(nodes(r, layers, ok), goal, ok, viaok, thru, aims)
-        if path:
-            lay(path, n, fatmap, thru)
-            for i, l in path + nodes(r, layers, ok):
-                goal[l][i] = 1
-            done.append((layers, r))
-        else:
-            failed.append((name, r, why))
-
-
-started = time.time()
-for n, layer, cell, step, half in fine:                  # fan-out: a straight track 0.9 mm beyond each narrow pad, before anything can fence it in
-    run = [(cell + k * step, layer) for k in range(int(round((half + 0.9) / G)) + 1)]
-    if all(nar[layer].flat[i] in (0, n) for i, _ in run):
-        lay(run, n, None, bytes(W * H))
-if os.environ.get("ROUTE_LOOK"):                              # print the thin-track map around a point: x,y
-    lx, ly = (float(v) for v in os.environ["ROUTE_LOOK"].split(","))
-    cx, cy = hi(lx, X0), hi(ly, Y0)
-    for yy in range(cy - 9, cy + 10):
-        print(" ".join("%4d" % nar[0][yy, xx] for xx in range(cx - 9, cx + 10)))
-span = lambda name: max(max(r[2] for _, r in pads[ids[name]]) - min(r[0] for _, r in pads[ids[name]]), max(r[3] for _, r in pads[ids[name]]) - min(r[1] for _, r in pads[ids[name]]))
-fat_names = [kicad_name[n] for n in FAT_NETS]
-plane_names = [kicad_name[n] for n in PLANES]
-signal = sorted((n for n in ids if n not in fat_names and n not in plane_names and len(pads.get(ids[n], [])) > 1), key=span)
-only = os.environ.get("ROUTE_ONLY", "").split(",") if os.environ.get("ROUTE_ONLY") else None      # for a quick look at a few nets
-for name in plane_names:
-    route(name, plane=True)
-print("planes: %d vias, %d pads without one, %.0f s" % (len(vias), len(failed), time.time() - started), flush=True)
-fine_nets = {n for n, _, _, _, _ in fine}
-local = [name for name in signal if ids[name] in fine_nets and span(name) < 12.0]      # short nets at the many-pin parts go first: nothing can fence their pins in yet
-for name in local:
-    if not only or any(o in name for o in only):
-        route(name)
-print("nets at many-pin parts: %d, %d open, %.0f s" % (len(local), len(failed), time.time() - started), flush=True)
-for name in fat_names:
-    if not only or any(o in name for o in only):
-        route(name, fat=True)
-print("supply nets: %d open, %.0f s" % (len(failed), time.time() - started), flush=True)
-for k, name in enumerate(signal):
-    if name not in local and (not only or any(o in name for o in only)):
-        route(name)
-print("signals: %d nets, %d connections open, %.0f s" % (len(signal), len(failed), time.time() - started), flush=True)
-
-for x0, y0, x1, y1, layer, w, n in tracks:
-    t = pcbnew.PCB_TRACK(board)
-    t.SetStart(pt(x0, y0)); t.SetEnd(pt(x1, y1)); t.SetLayer((F, B)[layer]); t.SetWidth(mm(w)); t.SetNetCode(nets[next(k for k, v in ids.items() if v == n)].GetNetCode())
-    board.Add(t)
-name_of = {v: k for k, v in ids.items()}
-for x, y, n in vias:
-    v = pcbnew.PCB_VIA(board)
-    v.SetPosition(pt(x, y)); v.SetWidth(F, mm(VIA)); v.SetDrill(mm(DRILL)); v.SetNet(nets[name_of[n]]); v.SetLayerPair(F, B)
-    board.Add(v)
+# --- planes, keep-outs, labels ----------------------------------------------------------------------------
 for name, layer in PLANES.items():
     z = pcbnew.ZONE(board)
     z.SetLayer(layer); z.SetNet(nets[kicad_name[name]]); z.SetLocalClearance(mm(0.2)); z.SetMinThickness(mm(0.2)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
@@ -457,6 +213,22 @@ for name, layer in PLANES.items():
     for x, y in ((X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)):
         poly.Append(pt(x, y))
     board.Add(z)
+
+def keepout(x0, y0, x1, y1):                               # no track or via here: the router's own edge distance is smaller than the rule
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True); z.SetLayerSet(pcbnew.LSET.AllCuMask()); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True)
+    z.SetDoNotAllowZoneFills(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    poly = z.Outline(); poly.NewOutline()
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        poly.Append(pt(x, y))
+    board.Add(z)
+BAND = EDGE + 0.1
+for (xa, ya), (xb, yb) in zip(OUTLINE, OUTLINE[1:] + OUTLINE[:1]):
+    keepout(min(xa, xb) - BAND, min(ya, yb) - BAND, max(xa, xb) + BAND, max(ya, yb) + BAND)
+keepout(CABLE[0] - BAND, CABLE[1] - BAND, CABLE[2] + BAND, CABLE[3] + BAND)
+for ref, (p, fp) in parts.items():                        # the USB sockets stand proud of the edge: their outline is not printed beyond it
+    for g in [g for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS and ToMM(g.GetBoundingBox().GetLeft()) < X0 + 0.3]:
+        fp.Remove(g)
 
 text("photoDemo01 controller rev A", (75.5, 59.0), 1.1)
 for label, (x, y) in LABELS:
@@ -478,9 +250,9 @@ pro = os.path.join(HERE, "controller.kicad_pro")
 project = json.load(open(pro)) if os.path.exists(pro) else {}
 project.setdefault("meta", {"filename": "controller.kicad_pro", "version": 3})
 project["board"] = {"design_settings": {"rules": rules, "rule_severities": {"lib_footprint_issues": "ignore", "lib_footprint_mismatch": "ignore"}}}
-project["net_settings"] = {"classes": [{"name": "Default", "clearance": CLEAR, "track_width": TRACK, "via_diameter": VIA, "via_drill": DRILL}]}
+wide = lambda w: {"clearance": CLEAR, "track_width": w, "via_diameter": 0.8, "via_drill": 0.4}
+project["net_settings"] = {"classes": [{"name": "Default", "clearance": CLEAR, "track_width": TRACK, "via_diameter": VIA, "via_drill": DRILL},
+                                       dict(wide(FAT), name="Supply"), dict(wide(HEAVY), name="Heavy")],
+                           "netclass_patterns": [{"netclass": "Heavy" if n in HEAVY_NETS else "Supply", "pattern": kicad_name[n]} for n in FAT_NETS]}
 json.dump(project, open(pro, "w"), indent=1)
-with open(os.path.join(HERE, "unrouted.txt"), "w") as f:
-    f.writelines("%s at %.2f, %.2f: %s\n" % (name, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, why) for name, r, why in failed)
-print("%s: %s - %d parts, %d tracks, %d vias, %d connections not routed (unrouted.txt), %.0f s"
-      % ("OK" if not failed else "INCOMPLETE", OUT, len(parts), len(tracks), len(vias), len(failed), time.time() - started))
+print("OK placed, not routed (run autoroute.py): %s - %d parts" % (OUT, len(parts)))

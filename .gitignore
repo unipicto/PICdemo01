@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 docs/IEEE/
 *.kicad_prl
+controller/autoroute.log
+controller/controller.dsn
+controller/controller.ses
