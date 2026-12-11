@@ -1,0 +1,141 @@
+"""Measure the copper of the high-current paths: for each source and load, the widest track that fits all the way.
+
+The net's copper on both outer layers (tracks, pads, vias, filled pours) is drawn on a 0.05 mm grid. For a width w the
+drawing is shrunk by w/2; if source and load are still joined, copper at least w wide runs between them. Within
+REACH of a source or load pad the width is not judged (a pin narrower than the track needs a neck there), and a via
+joins the layers wherever shrunk copper lies within REACH_VIA of it. Prints a table; exits 1 if a path in MUST is
+below its width.
+"""
+import math
+import os
+import sys
+
+import numpy as np
+import pcbnew
+
+G, REACH, REACH_VIA = 0.05, 1.5, 0.6
+WIDTHS = (0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8)
+PATHS = [   # net, source pad, load pads, required width (None: report only)
+    ("V5", "L1.2", ("U33.9", "U33.11", "U33.18", "U33.20", "U33.1"), 0.5),
+    ("TEC_LX1", "L3.1", ("U33.19", "U33.21", "U33.23"), 0.5),
+    ("TEC_LX2", "L4.1", ("U33.6", "U33.8", "U33.10"), 0.5),
+    ("+12V", "D1.1", ("U1.3", "U2.3", "U8.8", "U31.4", "U32.4"), None),
+    ("VQA", "U3.10", ("U20.8", "U21.8", "U22.8", "U23.8", "U24.8"), None),
+]
+mm = pcbnew.ToMM
+board = pcbnew.LoadBoard(os.path.join(os.path.dirname(os.path.abspath(__file__)), "controller.kicad_pcb"))
+LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
+pad_of = {"%s.%s" % (p.GetParentFootprint().GetReference(), p.GetNumber()): p for p in board.GetPads()}
+
+
+def disc(r):
+    k = int(math.ceil(r / G))
+    y, x = np.ogrid[-k:k + 1, -k:k + 1]
+    return (x * x + y * y) * G * G <= r * r + 1e-9
+
+
+def shrink(a, r):
+    """Cells whose whole disc of radius r is copper."""
+    d, out = disc(r), np.ones_like(a)
+    k = d.shape[0] // 2
+    p = np.pad(a, k)
+    for dy, dx in zip(*np.nonzero(d)):
+        out &= p[dy:dy + a.shape[0], dx:dx + a.shape[1]]
+    return out
+
+
+def measure(short, source, loads):
+    net = next(n for n in {p.GetNetname() for p in board.GetPads()} if n.split("/")[-1] == short)
+    tracks = [t for t in board.GetTracks() if t.GetNetname() == net]
+    pads = [p for p in board.GetPads() if p.GetNetname() == net]
+    zones = [z for z in board.Zones() if z.GetNetname() == net and not z.GetIsRuleArea()]
+    box = pads[0].GetBoundingBox()
+    for o in tracks + pads + zones:
+        box.Merge(o.GetBoundingBox())
+    x0, y0 = mm(box.GetLeft()) - 1, mm(box.GetTop()) - 1
+    w, h = int((mm(box.GetWidth()) + 2) / G) + 1, int((mm(box.GetHeight()) + 2) / G) + 1
+    cu = {l: np.zeros((h, w), bool) for l in LAYERS}
+    ij = lambda x, y: (int(round((y - y0) / G)), int(round((x - x0) / G)))
+
+    def dot(l, x, y, r):
+        d = disc(r); k = d.shape[0] // 2; i, j = ij(x, y)
+        cu[l][i - k:i + k + 1, j - k:j + k + 1] |= d
+
+    links = []                                            # places where the two layers are joined
+    for t in tracks:
+        if t.Type() == pcbnew.PCB_VIA_T:
+            x, y = mm(t.GetPosition().x), mm(t.GetPosition().y)
+            for l in LAYERS:
+                dot(l, x, y, mm(t.GetWidth(l)) / 2)
+            links.append((x, y))
+        elif t.GetLayer() in cu:
+            ax, ay, ex, ey = mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y)
+            n = int(math.hypot(ex - ax, ey - ay) / (G / 2)) + 1
+            for i in range(n + 1):
+                dot(t.GetLayer(), ax + (ex - ax) * i / n, ay + (ey - ay) * i / n, mm(t.GetWidth()) / 2)
+    for p in pads:
+        q = p.GetBoundingBox(); (i0, j0), (i1, j1) = ij(mm(q.GetLeft()), mm(q.GetTop())), ij(mm(q.GetRight()), mm(q.GetBottom()))
+        for l in LAYERS:
+            if p.HasHole() or p.IsOnLayer(l):
+                cu[l][i0:i1 + 1, j0:j1 + 1] = True
+        if p.HasHole():
+            links.append((mm(p.GetPosition().x), mm(p.GetPosition().y)))
+    for z in zones:
+        for l in LAYERS:
+            if not z.IsOnLayer(l):
+                continue
+            poly = z.GetFilledPolysList(l); q = poly.BBox()
+            (i0, j0), (i1, j1) = ij(mm(q.GetLeft()), mm(q.GetTop())), ij(mm(q.GetRight()), mm(q.GetBottom()))
+            for i in range(max(i0, 0), min(i1, h - 1) + 1):
+                for j in range(max(j0, 0), min(j1, w - 1) + 1):
+                    if not cu[l][i, j] and poly.Contains(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + j * G), pcbnew.FromMM(y0 + i * G))):
+                        cu[l][i, j] = True
+
+    def near(pad, reach):
+        q = pad.GetBoundingBox(); (i0, j0), (i1, j1) = ij(mm(q.GetLeft()) - reach, mm(q.GetTop()) - reach), ij(mm(q.GetRight()) + reach, mm(q.GetBottom()) + reach)
+        return [l for l in LAYERS if pad.HasHole() or pad.IsOnLayer(l)], max(i0, 0), max(j0, 0), i1, j1
+
+    result = {name: 0.0 for name in loads}
+    for width in WIDTHS:
+        ok = {l: shrink(cu[l], width / 2 - G / 2) for l in LAYERS}       # half a cell of grace for the drawing
+        seen = {l: np.zeros((h, w), bool) for l in LAYERS}
+        ls, i0, j0, i1, j1 = near(pad_of[source], REACH)
+        stack = [(l, i, j) for l in ls for i, j in zip(*np.nonzero(ok[l][i0:i1 + 1, j0:j1 + 1]))]
+        stack = [(l, i + i0, j + j0) for l, i, j in stack]
+        for s in stack:
+            seen[s[0]][s[1], s[2]] = True
+        k = int(REACH_VIA / G)
+        hops = {}                                         # cell near a via -> cells near it on the other layer
+        while stack:
+            l, i, j = stack.pop()
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    a, b = i + di, j + dj
+                    if 0 <= a < h and 0 <= b < w and ok[l][a, b] and not seen[l][a, b]:
+                        seen[l][a, b] = True; stack.append((l, a, b))
+            for x, y in links:
+                vi, vj = ij(x, y)
+                if abs(vi - i) <= k and abs(vj - j) <= k and (x, y, l) not in hops:
+                    hops[(x, y, l)] = True
+                    o = LAYERS[1 - LAYERS.index(l)]
+                    for a, b in zip(*np.nonzero(ok[o][vi - k:vi + k + 1, vj - k:vj + k + 1])):
+                        a, b = a + vi - k, b + vj - k
+                        if not seen[o][a, b]:
+                            seen[o][a, b] = True; stack.append((o, a, b))
+        for name in loads:
+            ls, i0, j0, i1, j1 = near(pad_of[name], REACH)
+            if any(seen[l][i0:i1 + 1, j0:j1 + 1].any() for l in ls):
+                result[name] = width
+    return result
+
+
+bad = []
+print("| Net | From | To | Copper at least this wide all the way, mm |\n|---|---|---|---|")
+for short, source, loads, need in PATHS:
+    for name, width in measure(short, source, loads).items():
+        print("| %s | %s | %s | %s |" % (short, source, name, "%.2f" % width if width else "below 0.15 or not joined on the outer layers"))
+        if need and width < need:
+            bad.append("%s to %s: %.2f mm, needs %.1f" % (source, name, width, need))
+if bad:
+    sys.exit("supply paths too thin: " + "; ".join(bad))
+print("OK supply paths")

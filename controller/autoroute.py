@@ -30,6 +30,7 @@ if stage == "all":
             subprocess.run([JAVA, "-jar", JAR, "-de", DSN, "-do", SES, "-mp", "100", "-l", "en"], check=True, stdout=open(os.path.join(HERE, "autoroute.log"), "w"), stderr=subprocess.STDOUT)
         else:
             subprocess.run([sys.executable, __file__, s], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "relay.py")], check=True)       # re-lay and pour the thin supply stretches
     os.remove(DSN); os.remove(SES)
     sys.exit(0)
 

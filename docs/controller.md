@@ -52,6 +52,7 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 | `kisym.py`, `make_schematic.py` | writes the 22-page KiCad schematic and asserts that KiCad's netlist equals `circuit.py` |
 | `make_board.py` | places every part and writes the rules: outline keep-outs, track widths per net |
 | `autoroute.py` | routes with Freerouting, imports the result, widens supply tracks, checks widths and plane connections |
+| `relay.py`, `check_supply.py` | re-lays and pours the thin stretches of the high-current nets; measures the copper from each source to each load |
 | `controller.kicad_sch`, `sheets/`, `drawings/schematic.pdf`, `erc.rpt` | schematic, 0 electrical rule violations |
 | `controller.kicad_pcb`, `drc.rpt` | the routed board and KiCad's rule check report |
 | `drawings/placement.pdf`, `drawings/render_top.png`, `drawings/render_bottom.png` | placement drawing and renders, for review only |
@@ -66,33 +67,37 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 - Inner layers are a ground plane and a 3.3 V plane. Every surface pad on those nets has its own via or
   hole within 2.2 mm of track (script check, limit 3 mm).
 - Track widths asked for: 0.5 mm on supply rails, 0.8 mm on the 12 V input and the cooler path, 0.15 mm
-  elsewhere. Reached: 978 of 1100 mm of supply track at 0.5 mm, 383 of 448 mm of heavy track at 0.8 mm.
-  The router keeps a connection at the width of the narrowest pin it starts from; a pass after routing
-  cuts supply tracks into 2 mm pieces and widens each as far as the rule check allows.
+  elsewhere. The router keeps a connection at the width of the narrowest pin it starts from, so three
+  passes follow it: `autoroute.py` cuts supply tracks into 2 mm pieces and widens each as far as the rule
+  check allows; `relay.py` replaces thin stretches by a wide track where a free path exists (39 mm), and
+  lays 25 small copper pours over the thin stretches of the five high-current nets.
 - A supply-first run (supply nets routed alone, locked, then the rest) was tried and came out worse:
   5 connections open and one short. It was discarded.
 - The committed board was routed with the analogue 5 V and the -3.3 V rail in the 0.5 mm class.
   `make_board.py` now gives them ordinary tracks (their load was estimated at tens of mA, not read from
   the data sheets); a new run would differ in that as well.
 
-**Supply paths that are still too thin.** For each load, the widest copper path from its source was
-traced; the table gives that path's narrowest width and how much of it is narrower than 0.3 mm. These
-must be widened by hand in KiCad before the board is ordered:
+**Supply paths, measured.** `check_supply.py` draws each net's copper (tracks, pads, vias, pours) on a
+0.05 mm grid and finds the widest track that fits all the way from source to load. The last 1.5 mm at a
+pin is not judged. "Before" is after widening in place only:
 
-| Net | From, to | Narrowest mm | Path mm | Of it below 0.3 mm |
-|---|---|---|---|---|
-| 5 V | inductor L1 to cooler driver power pins U33.9, U33.11 | 0.15 | 133 | 23 mm |
-| 5 V | L1 to cooler driver power pins U33.18, U33.20 | 0.15 | 155 | 38 mm |
-| cooler switch node 2 | U33 pins 6, 8, 10 to inductor L4 | 0.15 | 12 to 14 | 10 to 12 mm |
-| cooler switch node 1 | U33 pins 19, 21 to inductor L3 (pin 23: 0.5 mm) | 0.15 | 7 to 9 | 2 to 3 mm |
-| 12 V | input diode D1 to U31, U32 | 0.15 | 111, 125 | 17 mm |
-| quiet rail A | regulator U3 to the op-amps U20 to U24 and the sense resistors | 0.15 | 68 to 183 | 33 to 41 mm |
+| Path | Before, mm | Now, mm | Wanted |
+|---|---|---|---|
+| 5 V, inductor L1 to cooler driver pins U33.9, U33.11, U33.1 | 0.20 | 0.40 | 0.5 |
+| 5 V, L1 to cooler driver pins U33.18, U33.20 | 0.20 | **0.20** | 0.5 |
+| cooler switch node 1, L3 to U33.19 | 0.20 | 0.40 | 0.5 |
+| cooler switch node 1, L3 to U33.21, U33.23 | 0.60 | 0.60 | 0.5 |
+| cooler switch node 2, L4 to U33.6, U33.8, U33.10 | 0.20 | **0.20** | 0.5 |
+| 12 V, input diode to U1, U2, U8 | 0.80 | 0.80 | |
+| 12 V, input diode to U31, U32 | 0.20 | 0.30 | |
+| quiet rail A, regulator U3 to op-amps U20 to U24 | 0.20 | 0.40 | |
 
-- The first three rows carry the cooler current, up to 1.5 A. About 0.5 A is what a 0.15 mm outer
-  track carries for a 10 K rise, so these would overheat and drop voltage. This alone rules out ordering.
-- 12 V to both switching regulators and to U8 is 0.8 mm throughout. The cooler's two output tracks and
-  its sense track are 0.8 mm throughout.
-- Quiet rail A feeds five current sources (up to 150 mA each); its thin length is spread along the rail.
+- Still not orderable: two cooler paths, up to 1.5 A, are 0.2 mm at their narrowest. The cooler
+  driver's supply pins and switch pins alternate along the same sides of the package, with ground vias
+  between them, and both nets fan out on the top face. Fixing it means moving parts: the supply should
+  come up from the bottom face at the pins, or the inductors and capacitors move. That is a placement
+  change in `make_board.py` and a new routing run, or an hour of hand work in KiCad.
+- How long the 0.2 mm necks are was not measured; only that they exist.
 - Not done: Gerber and drill files (held back for the reason above); the fit check of this board over
   the chip board in `pcb/assembly.py` (does not depend on the tracks; simply not done yet); test points.
 - Parts are placed block by block in schematic order, not by a layout engineer: decoupling capacitors
