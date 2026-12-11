@@ -6,9 +6,9 @@ estimate, not derived from a file here: replace it with your assembly house's ow
 "802.3" are the 10GBASE-ER figures held in `demo_params.py`; several of those are recalled values that
 still need checking against the standard's text.
 
-The controller firmware in `firmware/` is, so far, the control logic with its tests on a PC. The part
-that drives the processor's pins is not written, so steps B8 to B13 and all of section 3 cannot be run
-as written yet; until then the currents can be set by hand through the debug probe.
+The controller firmware (`firmware/photodemo01-controller.hex`) is built but has never run on a board:
+expect to find faults in it at B8 to B13. It does not yet read the photodiodes back, so in step C2 read
+MON with a meter on its read-out amplifier output instead.
 
 Safety: the chip emits invisible infrared light near 1550 nm, simulated at up to about 18 mW before
 the facet. It has not been classified: have the set-up classified under the laser safety standard that
@@ -54,7 +54,7 @@ Supply: 12 V, current limit 0.5 A for these steps. All voltages against GND.
 | B5 | VQA, VQB, VQC with nothing enabled. | Each below 0.1 V (the rails are off until the firmware enables them). | `controller/circuit.py` (`EN_VQ` pulled down) |
 | B6 | Cooler output pins with nothing enabled. | Below 10 mV between TEC+ and TEC−. | `controller/circuit.py` (`TEC_ON` pulled down) |
 | B7 | Load the debug probe: hold BOOTSEL, press and release PROBE RESET, release BOOTSEL; a storage drive appears on the "USB DEBUG" port; copy the probe firmware file onto it. | The probe's blue LED lights; the PC lists a debug probe and a serial port. | `docs/controller.md` |
-| B8 | Flash the controller firmware through the probe; open the serial port. | `status` answers `Off`. | `firmware/` |
+| B8 | Flash `firmware/photodemo01-controller.hex` through the probe; open the serial port at 115 200 baud. | `status` answers `Off`. | `firmware/` |
 | B9 | With a 10 kΩ resistor in place of the thermistor and a 2.2 Ω, 5 W resistor in place of the cooler on the J13 cable: `start`. | State goes to `Cooling`, then `Running` after 2 s; resistor current below 0.2 A; VQA, VQB, VQC rise to 4.9 to 5.1 V. | `firmware/src/lib.rs` |
 | B10 | Each current source into a dummy load (a silicon diode in series with 10 Ω from the source pin to GND): set 10 %, 50 % and 100 % of full scale. | Measured current within ±2 % of the set value ±0.2 mA. | `controller/channels.csv`; tolerance: judgement (1 % resistors) |
 | B11 | Hardware current bound: set full scale, then short the 10 Ω of the dummy load. | Current never above 135 % of full scale (203 mA, 68 mA, 27 mA). | `controller/circuit.py` |

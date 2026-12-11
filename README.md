@@ -23,7 +23,7 @@ What is finished and what is not:
 | 3D field check of the RF bond path | done for one hop: inside its limits, reflection only just |
 | Controller circuit and schematic | complete, checked against each other |
 | Controller board layout | autorouted, all 892 connections made, rule check at zero, supply paths measured, fabrication files exported; **not reviewed by a person** |
-| Firmware | control logic with tests on a PC; the pin-level part and a flashable file are not written |
+| Firmware | control logic with tests on a PC; program for the processor built (`firmware/photodemo01-controller.hex`), **never run on a board** |
 | Bring-up and test procedure | written, never run |
 
 ## The chip
@@ -78,7 +78,7 @@ IEEE Std 802.3 before relying on a margin (`demo_params.py` marks which).
 | `pcb/bond_diagram.py` | Bond diagram for the wire bonder |
 | `pcb/bond_fieldcheck.py` | 3D field solution of board line, bond wires and carrier line |
 | `controller/` | Controller board: circuit as data, generated schematic, placement and routing script |
-| `firmware/` | Control logic and its tests |
+| `firmware/` | Control logic and its tests; `board/`: the program for the controller's processor |
 | `build.sh` | Rebuilds everything in order |
 | `pcb/assembly.py` | Adds chip, carrier, cooler, ferrule and base plate to the board's STEP file in FreeCAD |
 | `pcb/fab/`, `pcb/drawings/` | Gerber, drill and placement files; fabrication and assembly drawings; renders |

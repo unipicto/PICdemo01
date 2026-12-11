@@ -168,7 +168,21 @@ or of the wrong sign are refused; every fault switches everything off, latches, 
 values; a silent host trips the watchdog when it is enabled; the converter gain register is never
 written; a 200 000-step random walk never shows a converter code while the rails are off.
 
-Not written: the part that drives the processor's pins (SPI to the converters, the on-chip converter
-for the cooler set-point, USB serial), and so no file that can be flashed. The control logic does
-compile for the controller's processor (`rustup target add thumbv7em-none-eabihf`, then
-`cargo build --release --target thumbv7em-none-eabihf`), with no operating system underneath. The frame format for the set-point converters in `dac_frame` is from memory.
+`firmware/board/` is the program for the processor, built on the Embassy libraries. Every 10 ms it
+reads the thermistor (read-out converter, channel 6) and the 12 V monitor, runs one control step, and
+writes the 16 set-point outputs, the cooler set-point and the enables, set values before enables. It
+answers the commands on both serial ports: the probe's (115 200 baud) and the board's own USB port.
+Built: `firmware/photodemo01-controller.hex`, 41 kB of the 128 kB flash. Never run on a board.
+
+- Build: `rustup target add thumbv7em-none-eabihf`, then `cargo build --release` in `firmware/board/`.
+  `./build.sh controller` also writes the hex file (needs `rustup component add llvm-tools`).
+- Flash through the on-board probe with a tool that speaks its protocol, for example
+  `probe-rs download --chip STM32G431CBTx --binary-format hex firmware/photodemo01-controller.hex`.
+- From memory, to check against the data sheets at bring-up: the set-point frame in `dac_frame`, the
+  read-out converter's channel command (0xC000 + channel x 0x400, result one frame later), SPI mode 1
+  for both, and the read-out converter left at its reset range (±10.24 V).
+- The thermistor limits in `board/src/main.rs` assume a 10 kΩ thermistor with B about 3950: 25 °C
+  target, ±0.1 K window, fault above about 45 °C. The cooler loop gains are not tuned.
+- The USB port uses the pid.codes test IDs (1209:0001), fit for development only.
+- Not there: no command reads the photodiode currents back (bring-up step C2 reads MON); the
+  cooler current (ITEC) is not read.

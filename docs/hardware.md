@@ -6,7 +6,7 @@ Status, stated plainly. Nothing has been built.
 - **Carrier** (`pcb/carrier/`): thin-film layout and bond list (`pcb/bonds.csv`, `pcb/drawings/bond_diagram.pdf`).
 - **Controller board rev A** (`controller/`): circuit as data, generated 22-page schematic whose netlist KiCad
   confirms pin by pin, electrical rule check at zero. Layout: see `docs/controller.md` for how far the routing got.
-- **Firmware** (`firmware/`): the control logic with tests that run on a PC. The pin-level part is not written.
+- **Firmware** (`firmware/`): the control logic with tests that run on a PC, and the program for the controller's processor (`firmware/board/`, built, never run on a board).
 - **Procedures**: `docs/bringup.md`.
 
 All electrical requirements below are derived from `demo_params.py` and

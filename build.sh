@@ -43,6 +43,7 @@ if [ "${1:-}" = controller ]; then
   (cd controller && "$KICAD/kicad-cli" sch export pdf -o drawings/schematic.pdf controller.kicad_sch > /dev/null)
   (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY}' --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
   (cd firmware && cargo test --quiet)
+  (cd firmware/board && cargo build --release --quiet && "$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n "s/host: //p")/bin/rust-objcopy" -O ihex target/thumbv7em-none-eabihf/release/photodemo01-board ../photodemo01-controller.hex)
   if [ "${ROUTE:-}" = 1 ]; then      # minutes to an hour, a different board every run; if the rule check below fails, run it again; needs FREEROUTING_JAR and JAVA (25) or the copies in _dl/freerouting
     "$KICAD/python" controller/make_board.py | tail -1
     "$KICAD/python" controller/autoroute.py | tail -8

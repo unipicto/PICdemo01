@@ -1,0 +1,258 @@
+//! photoDemo01 controller firmware for the board's STM32G431CBT6.
+//!
+//! Everything that decides what may switch on lives in `photodemo01-control` and is tested on a PC.
+//! This file only moves numbers: thermistor and supply readings in, converter codes and enable pins out,
+//! and text commands from two serial ports (the board's own USB port and the debug probe's serial
+//! port) to the controller. Pin names follow `controller/circuit.py`.
+#![no_std]
+#![no_main]
+
+use core::cell::RefCell;
+use core::sync::atomic::{AtomicBool, Ordering};
+
+use embassy_executor::Spawner;
+use embassy_futures::join::join3;
+use embassy_stm32::adc::{Adc, AdcConfig, SampleTime};
+use embassy_stm32::dac::{DacChannel, Value};
+use embassy_stm32::gpio::{Level, Output, Speed};
+use embassy_stm32::spi::{self, Spi};
+use embassy_stm32::time::Hertz;
+use embassy_stm32::usart::{self, BufferedUart};
+use embassy_stm32::usb::{self, Driver};
+use embassy_stm32::{bind_interrupts, peripherals, Config};
+use embassy_sync::blocking_mutex::{raw::CriticalSectionRawMutex, Mutex};
+use embassy_time::{Duration, Ticker};
+use embassy_usb::class::cdc_acm::{CdcAcmClass, State};
+use embedded_io_async::{Read, Write};
+use panic_halt as _;
+use photodemo01_control as ctl;
+
+bind_interrupts!(struct Irqs {
+    USB_LP => usb::InterruptHandler<peripherals::USB>;
+    USART1 => usart::BufferedInterruptHandler<peripherals::USART1>;
+});
+
+const TICK_MS: u32 = 10;
+
+// Read-out converter at its reset range, +/-2.5 x 4.096 V: code 32768 is 0 V, one code is 0.3125 mV.
+// The thermistor node is 2.5 V across 10 k fixed and the 10 k thermistor, so 25 degC reads 1.25 V.
+// Estimates for a thermistor with B about 3950 (about 88 codes per kelvin near 25 degC): check at bring-up.
+const fn volts(v: f32) -> u16 {
+    (32768.0 + v / 0.0003125) as u16
+}
+const CFG: ctl::Config = ctl::Config {
+    ntc_target: volts(1.25), // 25 degC
+    ntc_window: 10,          // about +/-0.1 K
+    ntc_hot: volts(0.76),    // about 45 degC
+    ntc_short: volts(0.1),
+    ntc_open: volts(2.45),
+    settle_ms: 2_000,
+    slew_per_ms: 65, // full scale in about 1 s
+    watchdog_ms: 0,  // off: a host that wants it must be in the loop all the time
+    kp_256: 512,     // cooler loop gains: not tuned on hardware
+    ki_256: 256,
+};
+
+static CONTROLLER: Mutex<CriticalSectionRawMutex, RefCell<ctl::Controller>> = Mutex::new(RefCell::new(ctl::Controller::new(CFG)));
+static HOST_SPOKE: AtomicBool = AtomicBool::new(false);
+
+/// One command line in, one reply out.
+fn answer(line: &[u8]) -> &'static str {
+    use ctl::{Command, Fault, Refused, State};
+    let Some(cmd) = core::str::from_utf8(line).ok().and_then(ctl::parse) else { return "?" };
+    HOST_SPOKE.store(true, Ordering::Relaxed);
+    CONTROLLER.lock(|c| {
+        let mut c = c.borrow_mut();
+        match cmd {
+            Command::Start => c.start(),
+            Command::Stop => c.stop(),
+            Command::Clear => c.clear(),
+            Command::Set(name, value) => match c.set(name, value) {
+                Ok(()) => {}
+                Err(Refused::UnknownChannel) => return "refused: unknown channel",
+                Err(Refused::AboveFullScale) => return "refused: above full scale",
+                Err(Refused::WrongSign) => return "refused: wrong sign",
+            },
+            Command::Status => {
+                return match c.state() {
+                    State::Off => "Off",
+                    State::Cooling => "Cooling",
+                    State::Running => "Running",
+                    State::Fault(Fault::Thermistor) => "Fault(Thermistor)",
+                    State::Fault(Fault::TooHot) => "Fault(TooHot)",
+                    State::Fault(Fault::Supply) => "Fault(Supply)",
+                    State::Fault(Fault::HostSilent) => "Fault(HostSilent)",
+                }
+            }
+        }
+        "ok"
+    })
+}
+
+/// Collects bytes into lines; a line longer than the buffer is answered with "?".
+struct Lines {
+    buf: [u8; 64],
+    len: usize,
+    long: bool,
+}
+
+impl Lines {
+    const fn new() -> Self {
+        Lines { buf: [0; 64], len: 0, long: false }
+    }
+    fn push(&mut self, b: u8) -> Option<&'static str> {
+        if b != b'\r' && b != b'\n' {
+            if self.len < self.buf.len() {
+                self.buf[self.len] = b;
+                self.len += 1;
+            } else {
+                self.long = true;
+            }
+            return None;
+        }
+        let reply = match (self.len, self.long) {
+            (0, false) => None,
+            (_, true) => Some("?"),
+            (n, false) => Some(answer(&self.buf[..n])),
+        };
+        (self.len, self.long) = (0, false);
+        reply
+    }
+}
+
+#[embassy_executor::main]
+async fn main(_spawner: Spawner) {
+    let mut config = Config::default();
+    {
+        use embassy_stm32::rcc::*;
+        // No crystal on this board: 170 MHz from the internal 16 MHz oscillator; USB from the internal
+        // 48 MHz oscillator, trimmed to the host's start-of-frame packets.
+        config.rcc.pll = Some(Pll {
+            source: PllSource::HSI,
+            prediv: PllPreDiv::DIV4,
+            mul: PllMul::MUL85,
+            divp: None,
+            divq: None,
+            divr: Some(PllRDiv::DIV2),
+        });
+        config.rcc.sys = Sysclk::PLL1_R;
+        config.rcc.boost = true;
+        config.rcc.hsi48 = Some(Hsi48Config { sync_from_usb: true });
+        config.rcc.mux.clk48sel = mux::Clk48sel::HSI48;
+        config.rcc.mux.adc12sel = mux::Adcsel::SYS;
+    }
+    let p = embassy_stm32::init(config);
+
+    // Enables first, held off; the board's pull resistors already hold them off while the chip starts.
+    let mut en_vq = Output::new(p.PB12, Level::Low, Speed::Low);
+    let mut tec_on = Output::new(p.PB13, Level::Low, Speed::Low);
+    let mut led_ok = Output::new(p.PB14, Level::Low, Speed::Low);
+    let mut led_fault = Output::new(p.PB15, Level::Low, Speed::Low);
+    let mut cs_dac = [
+        Output::new(p.PB0, Level::High, Speed::High),
+        Output::new(p.PB1, Level::High, Speed::High),
+        Output::new(p.PB2, Level::High, Speed::High),
+        Output::new(p.PB10, Level::High, Speed::High),
+    ];
+    let mut cs_adc = Output::new(p.PB11, Level::High, Speed::High);
+
+    // Both converters take SPI mode 1 (from memory: check against their data sheets at bring-up).
+    let mut spi_config = spi::Config::default();
+    spi_config.mode = spi::MODE_1;
+    spi_config.frequency = Hertz(10_000_000);
+    let mut spi = Spi::new_blocking(p.SPI1, p.PA5, p.PA7, p.PA6, spi_config);
+
+    let mut tec_set = DacChannel::new_blocking(p.DAC1, p.PA4);
+    tec_set.set(Value::Bit12Right(ctl::TEC_CENTRE));
+    let mut adc = Adc::new(p.ADC1, AdcConfig::default());
+    let mut vin_mon = p.PA1;
+
+    let ntc_channel = ctl::READ.iter().position(|n| *n == "NTC").unwrap() as u16;
+    // Manual channel select; each frame returns the result of the channel chosen in the frame before.
+    let ntc_command = (0xC000 | ntc_channel << 10).to_be_bytes();
+
+    let control = async {
+        let mut ticker = Ticker::every(Duration::from_millis(TICK_MS as u64));
+        loop {
+            let mut frame = [ntc_command[0], ntc_command[1], 0, 0];
+            cs_adc.set_low();
+            let _ = spi.blocking_transfer_in_place(&mut frame);
+            cs_adc.set_high();
+            let raw = adc.blocking_read(&mut vin_mon, SampleTime::CYCLES247_5) as u32;
+            let inputs = ctl::Inputs {
+                ntc: u16::from_be_bytes([frame[2], frame[3]]),
+                supply_mv: (raw * 3300 * 11 / 4095) as u16, // 100 k over 10 k
+                host_spoke: HOST_SPOKE.swap(false, Ordering::Relaxed),
+            };
+            let (out, state) = CONTROLLER.lock(|c| {
+                let mut c = c.borrow_mut();
+                (*c.tick(&inputs, TICK_MS), c.state())
+            });
+            // Set values before enables, so that nothing switches on with a stale value behind it.
+            for (i, code) in out.dac.iter().enumerate() {
+                let mut frame = ctl::dac_frame((i % 4) as u8, *code);
+                cs_dac[i / 4].set_low();
+                let _ = spi.blocking_transfer_in_place(&mut frame);
+                cs_dac[i / 4].set_high();
+            }
+            tec_set.set(Value::Bit12Right(out.tec_set));
+            tec_on.set_level(out.tec_on.into());
+            en_vq.set_level(out.en_vq.into());
+            led_ok.set_level((state == ctl::State::Running).into());
+            led_fault.set_level(matches!(state, ctl::State::Fault(_)).into());
+            ticker.next().await;
+        }
+    };
+
+    // The debug probe's serial port: pins 9 and 10.
+    let mut uart_config = usart::Config::default();
+    uart_config.baudrate = 115_200;
+    let (mut tx_buf, mut rx_buf) = ([0u8; 128], [0u8; 64]);
+    let mut uart = BufferedUart::new(p.USART1, p.PA10, p.PA9, &mut tx_buf, &mut rx_buf, Irqs, uart_config).unwrap();
+    let probe_serial = async {
+        let (mut lines, mut buf) = (Lines::new(), [0u8; 32]);
+        loop {
+            let Ok(n) = uart.read(&mut buf).await else { continue };
+            for &b in &buf[..n] {
+                if let Some(reply) = lines.push(b) {
+                    let _ = uart.write_all(reply.as_bytes()).await;
+                    let _ = uart.write_all(b"\r\n").await;
+                }
+            }
+        }
+    };
+
+    // The board's own USB port, a serial port with the same commands.
+    // shortcut: pid.codes test IDs, for development only; a board that is handed out needs its own IDs.
+    let mut usb_config = embassy_usb::Config::new(0x1209, 0x0001);
+    usb_config.manufacturer = Some("photoDemo01");
+    usb_config.product = Some("photoDemo01 controller");
+    let (mut config_descriptor, mut bos_descriptor, mut control_buf) = ([0; 256], [0; 256], [0; 64]);
+    let mut state = State::new();
+    let mut builder = embassy_usb::Builder::new(
+        Driver::new(p.USB, Irqs, p.PA12, p.PA11),
+        usb_config,
+        &mut config_descriptor,
+        &mut bos_descriptor,
+        &mut [],
+        &mut control_buf,
+    );
+    let mut class = CdcAcmClass::new(&mut builder, &mut state, 64);
+    let mut usb = builder.build();
+    let usb_serial = async {
+        let (mut lines, mut buf) = (Lines::new(), [0u8; 64]);
+        loop {
+            class.wait_connection().await;
+            while let Ok(n) = class.read_packet(&mut buf).await {
+                for &b in &buf[..n] {
+                    if let Some(reply) = lines.push(b) {
+                        let _ = class.write_packet(reply.as_bytes()).await;
+                        let _ = class.write_packet(b"\r\n").await;
+                    }
+                }
+            }
+        }
+    };
+
+    join3(control, probe_serial, embassy_futures::join::join(usb.run(), usb_serial)).await;
+}
