@@ -169,5 +169,6 @@ values; a silent host trips the watchdog when it is enabled; the converter gain 
 written; a 200 000-step random walk never shows a converter code while the rails are off.
 
 Not written: the part that drives the processor's pins (SPI to the converters, the on-chip converter
-for the cooler set-point, USB serial), and so no file that can be flashed. It needs the embedded
-compiler target installed. The frame format for the set-point converters in `dac_frame` is from memory.
+for the cooler set-point, USB serial), and so no file that can be flashed. The control logic does
+compile for the controller's processor (`rustup target add thumbv7em-none-eabihf`, then
+`cargo build --release --target thumbv7em-none-eabihf`), with no operating system underneath. The frame format for the set-point converters in `dac_frame` is from memory.
