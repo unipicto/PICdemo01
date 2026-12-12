@@ -1,0 +1,29 @@
+name: Measurement report
+description: You built or measured part of the design. Measured data are the most valuable contribution.
+labels: [measurement]
+body:
+  - type: markdown
+    attributes:
+      value: "Nothing in this repository has been measured yet. Report what you measured and how, so it can sit next to the assumed value it replaces."
+  - type: input
+    id: what
+    attributes: {label: What you measured, placeholder: "e.g. cooler current at 25 °C, controller supply ripple, laser threshold"}
+    validations: {required: true}
+  - type: input
+    id: param
+    attributes: {label: Matching model value, description: "The parameter in demo_params.py or the result in results/ it compares with, if any."}
+  - type: textarea
+    id: setup
+    attributes: {label: Set-up and conditions, description: "Hardware revision, temperature, currents and voltages, instrument with its bandwidth or resolution, number of samples, calibration."}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes: {label: Result, description: "Values with uncertainty. Attach the raw data (CSV) as well as any plot."}
+    validations: {required: true}
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that the data I attach may be published under CC BY 4.0 with credit to me.
+          required: true

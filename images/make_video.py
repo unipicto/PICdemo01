@@ -125,7 +125,7 @@ def main():
          load("results/twin.png"), 5),
         ("A simulated 10 Gb/s link", "Sensitivity %.1f dBm modulation amplitude; %.1f dB margin over a 10.9 dB channel. Simulated, on assumed device values." % (sens, margin),
          load("results/eye_transmitter.png", crop=(0.5, 0, 1, 1)), 5),
-        ("Open on GitHub", "github.com/unipicto/PICdemo01. Code MIT, documents CC BY 4.0. A simulated design: not yet fabricated or measured.",
+        ("Open on GitHub", "github.com/unipicto/PICdemo01. Code MIT, hardware CERN-OHL-P-2.0, documents CC BY 4.0. A simulated design: not yet fabricated or measured.",
          load("images/chip_3d.png", False, (0, 0.2, 1, 0.9)), 4),
     ]
     out = os.path.join(BUILD, "picdemo01_video.mp4")

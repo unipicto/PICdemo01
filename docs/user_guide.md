@@ -4,7 +4,7 @@ For the evaluation set: the chip board with the chip mounted and bonded, and the
 on top. Nothing here has been run on hardware yet (see `docs/bringup.md`, which comes first on a new set).
 
 **Evaluation board notice.** This is a demonstrator for engineering evaluation, not a product. It has no
-EMC or safety conformity assessment and comes with no warranty (`LICENSE`, `LICENSE-docs.md`).
+EMC or safety conformity assessment and comes with no warranty (`LICENSES.md`).
 **Laser:** the chip emits invisible infrared light near 1550 nm, simulated at up to about 18 mW before the
 facet, and has not been classified. Keep the fibre connected or the facet covered whenever a laser current
 is on; never look into the facet or a fibre end. **Static:** the chip and the amplifier die are damaged by

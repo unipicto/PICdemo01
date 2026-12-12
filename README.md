@@ -1,5 +1,11 @@
 # PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation
 
+[![check](https://github.com/unipicto/PICdemo01/actions/workflows/check.yml/badge.svg)](https://github.com/unipicto/PICdemo01/actions/workflows/check.yml)
+![status: simulated, not fabricated](https://img.shields.io/badge/status-simulated%2C%20not%20fabricated-orange)
+![code: MIT](https://img.shields.io/badge/code-MIT-blue)
+![hardware: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue)
+![documents: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-blue)
+
 A worked, reproducible example of a photonic integrated circuit design flow using only
 free tools: chip layout, layout checks, RF feed design with field solvers, a
 chip-to-fibre connector model, a 10 Gb/s link simulation with eye diagrams and bit
@@ -192,6 +198,41 @@ The layer file `demofab_klayout_colors.lyp` ships inside Nazca's `demofab` folde
 Or, with the tools in their default places: `./build.sh chip`, `./build.sh board`,
 `./build.sh controller`, `./build.sh fields` (see the comments at the top of `build.sh`).
 
+## Reproducing the results
+
+Every figure and table is written by a script in this repository; none is drawn by hand.
+
+| Output | Script | Build target |
+|---|---|---|
+| `inp_blocks.gds`, `pads.csv`, `inp_blocks.png` | `inp_blocks.py`, `klayout_check.py` | `./build.sh chip` |
+| `connector_sim.png` | `connector_sim.py` | `chip` |
+| `results/summary.md`, `laser.png`, `modulator.png`, `amplifier.png`, `demultiplexer.png`, `eye_transmitter.png`, `ber.png`, `link_budget.png`, `tolerance.png` | `link_sim.py` | `chip` |
+| `results/twin.*` | `twin.py` | `chip` |
+| `results/thermal.*`, `waveguides.*`, `electrode.*` | `thermal_sim.py`, `waveguide_sim.py`, `electrode_sim.py` | `fem` |
+| `results/bond_transition.*` | `pcb/bond_fieldcheck.py` | `fields` |
+| `results/current_source.png`, `spice.txt` | `controller/spice_check.py` | `controller` |
+| `pcb/` board, carrier, bond list, drawings, fabrication files | `pcb/make_board.py`, `make_carrier.py`, `bond_diagram.py`, `make_bom.py` | `board` |
+| `controller/` schematic, board, fabrication files | `controller/make_schematic.py`, `make_board.py`, `autoroute.py` | `controller` (board with `ROUTE=1`) |
+| `images/stack_*.png`, `chip_3d.png`, `block_diagram.png`, `hero.png`, `social_preview.png`, video | `images/render_stack.py`, `render_chip.py`, `chip_post.py`, `make_figures.py`, `make_video.py` | `images` |
+
+The committed results were produced on Windows 11 with Python 3.13.5, Nazca 0.6.1, KiCad 10.0.8,
+KLayout 0.30, openEMS 0.37, FreeCAD 1.1, Blender 5.3 and Rust 1.99. `requirements-lock.txt` records
+every Python package version; install from `requirements.txt`. The tolerance run uses a fixed random
+seed, so a rerun gives the same yields; finite-element numbers can move in the last digit with
+other mesher versions.
+
+### How far each result is verified
+
+| Kind | Meaning here | Examples |
+|---|---|---|
+| Checked | A rule or consistency check on the design itself, run by a tool | KLayout short and crossing check; KiCad rule, electrical and parity checks at zero; firmware tests |
+| Simulated | A model of the design, on assumed values | link budget, eyes and error curves; field solutions; heat, waveguide and electrode checks; circuit checks; digital twin |
+| Assumed | A value taken from textbooks or data sheets, not this design | every device value in `demo_params.py`, chip and metal thickness, the cross-sections |
+| Measured | Nothing yet | measurement reports are welcome (`CONTRIBUTING.md`) |
+
+None of the simulations has been compared with a measurement, and the meshes of the finite-element
+checks have not been refined to convergence.
+
 ## Limits worth knowing
 
 - Assumed, not known: chip thickness 350 µm, metal thickness 1 µm, and every device value.
@@ -202,6 +243,27 @@ Or, with the tools in their default places: `./build.sh chip`, `./build.sh board
 - The connector model is paraxial with ideal lenses.
 - The eye diagrams contain no noise or jitter, so mask margins are upper bounds.
 
+## How to cite
+
+Use the "Cite this repository" button on the GitHub page, which reads `CITATION.cff`, or:
+
+> UniPicto (2026). *PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation*,
+> version 0.1.0. https://github.com/unipicto/PICdemo01
+
+Please say which version you used: results change between versions (`CHANGELOG.md`).
+
+## Contributing
+
+Corrections, measurements and questions are welcome: see `CONTRIBUTING.md`. A measurement on real
+hardware is the most valuable contribution, because nothing here has been measured yet.
+
 ## Licence
 
-Code: MIT (`LICENSE`). Documents, drawings and images: CC BY 4.0 (`LICENSE-docs.md`).
+| Files | Licence |
+|---|---|
+| Code: Python, `build.sh`, firmware | MIT (`LICENSE`) |
+| Hardware: layouts (`.gds`), KiCad projects, fabrication files, 3D models, bills of materials and bond lists | CERN-OHL-P-2.0 (`LICENSE-hardware.txt`) |
+| Documents, drawings, images and results | CC BY 4.0 |
+
+`LICENSES.md` lists exactly which files fall under which licence. Nazca, its demo PDK and femwell are installed
+separately under their own licences (AGPL-3.0, GPL-3.0) and are not included.

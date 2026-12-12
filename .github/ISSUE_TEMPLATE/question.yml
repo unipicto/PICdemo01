@@ -1,0 +1,11 @@
+name: Design question
+description: Ask why something is designed or modelled the way it is.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes: {label: Your question, description: "Name the part of the design (chip, chip board, controller, firmware, a model)."}
+    validations: {required: true}
+  - type: textarea
+    id: tried
+    attributes: {label: What you already read or tried, description: "README section, document or script."}

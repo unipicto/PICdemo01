@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use or adapt this demonstrator, please cite it as below."
+title: "PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation"
+version: 0.1.0
+authors:
+  - name: UniPicto
+repository-code: "https://github.com/unipicto/PICdemo01"
+url: "https://github.com/unipicto/PICdemo01"
+license:
+  - MIT
+  - CERN-OHL-P-2.0
+  - CC-BY-4.0
+type: software
+abstract: >-
+  A reproducible photonic integrated circuit design flow built with free tools:
+  an indium phosphide transceiver chip layout (two DBR-laser transmitters with
+  Mach-Zehnder modulators and a four-channel receiver), layout checks, RF feed
+  and bond-path field solutions, a chip-to-fibre connector model, a 10 Gb/s link
+  simulation, finite-element thermal, waveguide and electrode checks, a chip
+  board and a controller board in KiCad, Rust firmware and a digital twin.
+  All device values are assumed; nothing has been fabricated or measured.
+keywords:
+  - photonic integrated circuit
+  - indium phosphide
+  - optical transceiver
+  - open hardware
+  - link simulation
+  - finite element analysis
+  - KiCad
+  - Nazca Design
+  - digital twin

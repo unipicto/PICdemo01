@@ -22,6 +22,7 @@ if [ "${1:-chip}" = chip ]; then
   "$PY" inp_blocks.py | tail -1
   "$KLAYOUT" -b -r klayout_check.py -rd gds="$here/inp_blocks.gds" -rd png="$here/inp_blocks.png" \
       -rd lyp="$("$PY" -c "import nazca, os; print(os.path.dirname(nazca.__file__).replace(os.sep, '/'))")/demofab/demofab_klayout_colors.lyp" | tail -1
+  "$PY" connector_sim.py | tail -1
   "$PY" link_sim.py | tail -1
   "$PY" twin.py | tail -1
 fi

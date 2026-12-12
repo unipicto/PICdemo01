@@ -1,0 +1,42 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
+[Semantic Versioning](https://semver.org/): a change to a result in `results/` or to a
+board's copper is at least a minor version.
+
+## [Unreleased]
+
+## [0.1.0] - first public version
+
+Simulated design only: nothing has been fabricated or measured.
+
+### Chip
+- InP transceiver layout in Nazca with the demo PDK: two tunable DBR-laser transmitters
+  (booster amplifier, Mach-Zehnder modulator, monitor photodiode) and a receiver with an
+  amplifier before a four-channel demultiplexer (rev B). KLayout checks for shorts and
+  waveguide crossings.
+
+### Simulations
+- RF feed: 2D field solution of the coplanar lines; 3D field solution (openEMS) of one
+  board-to-carrier bond hop.
+- Chip-to-fibre connector model; 10 Gb/s link model with eye diagrams, bit-error curves,
+  link budget and a tolerance (Monte Carlo) run, checked against IEEE 802.3 Clause 52 limits.
+- Finite-element checks: heat in chip, die and carrier; waveguide modes, bend loss and the
+  facet mode mismatch (now in the link budget); junction capacitance of the modulator electrode.
+- Circuit checks with ngspice: one current source and the cooler set-point.
+- Digital twin: the firmware control logic in the loop with board and chip models.
+
+### Boards
+- Chip board rev B with a thin-film carrier and bond list (63 bonds); rule check at zero.
+- Controller board rev A: generated 22-page schematic, on-board USB-C programmer and debugger,
+  autorouted layout with rule and parity checks at zero, fabrication files. Not reviewed by a
+  person.
+- 3D assembly of both boards; parts lists with part numbers.
+
+### Firmware
+- Embassy (Rust) firmware for the controller's processor: current sources, cooler loop,
+  readings, fault shut-off, serial commands. Tests run on a PC; never run on a board.
+
+### Documents
+- User guide, requirements with traceability, hardware notes, bring-up procedure,
+  application notes; 3D chip view, board renders and a portrait video.
