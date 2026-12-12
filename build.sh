@@ -3,7 +3,7 @@
 #   ./build.sh chip    chip layout, its checks, the link simulation and the digital twin (needs Nazca in .venv, KLayout, cargo)
 #   ./build.sh board   board, carrier, bond list, fabrication files, drawings, 3D (needs KiCad 10, KLayout, FreeCAD)
 #   ./build.sh controller   controller schematic and its check, firmware tests (needs KiCad 10, cargo); add ROUTE=1 to place and route the board (about 12 minutes)
-#   ./build.sh images       stacked-board renders, block diagram, hero and social preview (needs KiCad, FreeCAD, Blender; about 4 minutes)
+#   ./build.sh images       stacked-board renders, 3D chip view, block diagram, hero, social preview and the portrait video (needs KiCad, FreeCAD, Blender, ffmpeg; about 7 minutes)
 #   ./build.sh fem          heat in chip and carrier, waveguide modes and bends, modulator capacitance (femwell, scikit-fem, gmsh in .venv; about 15 minutes)
 #   ./build.sh fields       3D field check of the bond transition (needs openEMS, see pcb/bond_fieldcheck.py; about 10 minutes)
 #   ./build.sh         chip and board
@@ -83,6 +83,9 @@ if [ "${1:-}" = images ]; then
   "$KLAYOUT" -b -r images/export_chip.py -rd gds="$here/inp_blocks.gds" -rd dest="$here/images/_build/chip_layers.json" > /dev/null
   "$BLENDER" -b --factory-startup -P images/render_chip.py -- "$here/images/_build/chip" still 1920 1080 | grep "OK:"
   "$PY" images/chip_post.py images/_build/chip.png images/_build/chip_labels.json images/chip_3d.png
+  mkdir -p images/_build/chipframes
+  "$BLENDER" -b --factory-startup -P images/render_chip.py -- "$here/images/_build/chipframes/f" frames 1080 720 96 | grep "OK:"
+  "$PY" images/make_video.py
   "$PY" images/make_figures.py
 fi
 if [ "${1:-}" = fields ]; then
