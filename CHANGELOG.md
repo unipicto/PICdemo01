@@ -6,6 +6,8 @@ board's copper is at least a minor version.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
 ### Fixed
 - Zenodo archiving: `.zenodo.json` gives Zenodo one licence for the record (it rejected the
   three-licence list in `CITATION.cff`, so v0.1.0 got no DOI). No design or result changed.

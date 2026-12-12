@@ -248,7 +248,7 @@ checks have not been refined to convergence.
 Use the "Cite this repository" button on the GitHub page, which reads `CITATION.cff`, or:
 
 > UniPicto (2026). *PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation*,
-> version 0.1.0. https://github.com/unipicto/PICdemo01
+> version 0.1.1. https://github.com/unipicto/PICdemo01
 
 Please say which version you used: results change between versions (`CHANGELOG.md`).
 
