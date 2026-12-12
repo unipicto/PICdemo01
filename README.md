@@ -113,6 +113,8 @@ The USB-C sockets in the 3D views are plain stand-in shells: KiCad's library has
 | `link_sim.py` | Device curves, eye diagrams, bit error curves, link budget, tolerance run |
 | `twin.py` | Digital twin: firmware control logic in the loop with board and chip models |
 | `docs/user_guide.md` | Quick start, command reference, faults, board facts |
+| `docs/requirements.md` | Every requirement, where the design meets it and what verifies it, with the open ones |
+| `docs/app_notes.md` | Laser power curve and tuning; error ratio over a fibre link; testing firmware in the twin |
 | `tools/picdemo.py` | Python access to the board: any command, or a current sweep logged to CSV |
 | `images/` | Scripts for the stacked-board renders, block diagram, hero and social preview, and their output |
 | `results/` | Plots, `summary.md`, `twin.txt` |

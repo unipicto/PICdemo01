@@ -1,0 +1,81 @@
+# Requirements and how each is verified
+
+Every requirement, where the design meets it and what shows that it does. Status words:
+**simulated** (a script in this repository shows it, on assumed values), **checked** (a rule check or test
+passes on the design files), **open** (not met or not yet shown), **hardware** (only a measurement on a
+built set can show it; the step in `docs/bringup.md` is named).
+
+Optical limits are IEEE 802.3 Clause 52 (10GBASE-ER) values held in `demo_params.py` `LIMITS`, used as a
+familiar reference set; the chip is not a 10GBASE-ER device. Their source column there says which agree
+with secondary sources and which are recalled; none has yet been read from the standard itself.
+
+## Link (per lane, 10.3125 GBd NRZ, 1550 nm)
+
+| ID | Requirement | Met by | Verified by | Status |
+|---|---|---|---|---|
+| L1 | Average launch power -4.7 to 4.0 dBm | laser 80 mA, booster 60 mA, modulator, lens connector | `results/summary.md`: 3.26 dBm; 86 % of random parameter sets | simulated |
+| L2 | Launch OMA at least -1.7 dBm | as L1 | summary: 5.13 dBm, 100 % of sets | simulated |
+| L3 | Extinction ratio at least 3 dB | modulator drive 2.5 V peak to peak, bias at quadrature | summary: 8.88 dB | simulated |
+| L4 | Transmitter eye mask, no hits | as L3 | summary: 78 % margin back to back, no noise or jitter (upper bound) | simulated |
+| L5 | Dispersion penalty at most 3 dB over 40 km | bias slope with favourable chirp | summary: 0.48 dB (eye closure against an ideal transmitter); -0.50 dB by error ratio against itself | simulated |
+| L6 | Laser noise at most -128 dB/Hz referred to OMA (limit recalled) | DBR laser | summary: -143.7 dB/Hz | simulated |
+| L7 | Side-mode suppression at least 30 dB | DBR laser | assumed 40 dB, not simulated | open |
+| L8 | Receiver sensitivity at most -14.1 dBm OMA at 1e-12 | receive amplifier on the chip, transimpedance amplifier die | summary: -21.20 dBm, 100 % of sets | simulated |
+| L9 | Stressed sensitivity at most -11.3 dBm OMA | as L8 | summary: -21.58 dBm with this transmitter after fibre (not the standard's stressed-eye test) | simulated |
+| L10 | Link margin at least 0 dB over a 10.9 dB channel | L1 to L8 | summary: 15.81 dB | simulated |
+| L11 | Electrode bandwidth at least 7.2 GHz (own criterion, 0.7 x bit rate) | 1 mm electrode, 50 ohm through line | summary: 8.04 GHz, only 49 % of sets | simulated, marginal |
+| L12 | Receiver overload -1.0 dBm, damage 4.0 dBm, OMA minus TDP at least -2.1 dBm, average receive power -15.8 dBm, at least 5 dB channel loss on a loop-back | - | overload shown for information only; the rest not evaluated by `link_sim.py` | open; hardware C11 |
+| L13 | Bit error ratio 1e-12 measured | external pattern generator and error detector | `docs/app_notes.md` note 2 | hardware C10, C12 |
+
+## Chip and chip board
+
+| ID | Requirement | Met by | Verified by | Status |
+|---|---|---|---|---|
+| C1 | Layout free of shorts; tracks off waveguides except the one declared crossing | `inp_blocks.py` | `klayout_check.py` (exits 1 otherwise) | checked |
+| C2 | Chip board passes its rule check | `pcb/make_board.py`, `pcb/picdemo01.kicad_dru` | KiCad rule check, 0 violations; CI | checked |
+| C3 | RF bond path: loss at most 1 dB, reflection at most -10 dB to 7.7 GHz | 11 ground wires, short RF wires | `results/bond_transition.txt`: 0.65 dB, -10.7 dB; one hop, run not fully settled | simulated, marginal |
+| C4 | Wire bonds short enough for 25 µm gold wire (about 2.5 mm, workshop practice), loops below 0.2 mm | carrier and finger layout | `pcb/bonds.csv`; DC wires 1.9 to 2.4 mm | simulated, at the limit |
+| C5 | Chip heat (about 0.7 W) held at 25 °C by a cooler of 3 W at 30 K | cooler, AlN carrier | sum of drive currents times assumed voltages | open: no thermal simulation |
+
+## Controller board
+
+| ID | Requirement | Met by | Verified by | Status |
+|---|---|---|---|---|
+| B1 | 11 current sources, 150 / 50 / 20 mA full scale, 16-bit setting | `controller/circuit.py` | `results/spice.txt`: within 0.03 % | simulated (generic models) |
+| B2 | Each source bounded to 135 % of full scale whatever the converter does | 2.5 V full scale by pin straps, sense resistors | spice: 134 % with the converter wrongly at 5 V | simulated |
+| B3 | No current at switch-on; converters zero at power-on | quiet rails off until enabled; zero-reset converters (`controller/bom.csv`) | spice: at most 1.5 mA when the rail switches on | simulated; hardware B10, B14 |
+| B4 | Cooler gives no current while its set-point pin floats | mixing resistors to 1.5 V | spice: CTLI 1.504 V 54 ms after the pin floats | simulated |
+| B5 | Temperature held at the set point within ±0.01 K (`docs/hardware.md`) | cooler loop in firmware | twin: 24.996 to 25.022 °C; firmware "held" window is ±0.1 K | open: neither the twin nor the firmware window reaches ±0.01 K; loop not tuned; hardware C1 |
+| B6 | Modulator bias 0 to -8.1 V, read back | bias amplifiers, read-out converter | not simulated; read-back about 1 % low | hardware B13, C5 |
+| B7 | Photodiode read-out 1 µA to 2.5 mA, pad at -2.5 V | 1 kohm transimpedance stages | design calculation only | hardware C2 |
+| B8 | Programming and debugging over one USB-C cable | on-board debug probe | `docs/controller.md`; probe firmware loading | hardware B7 |
+| B9 | Board passes its rule check and matches its schematic | `controller/make_board.py`, autorouting | KiCad rule check with schematic parity, 0 violations; CI | checked; layout not reviewed by a person |
+| B10 | Parts can be ordered | `controller/bom.csv`, `pcb/bom.csv` with part numbers or specifications | - | checked; three data-sheet checks listed in `docs/hardware.md` |
+
+## Firmware
+
+| ID | Requirement | Met by | Verified by | Status |
+|---|---|---|---|---|
+| F1 | Everything off after reset and until `start` | `firmware/src/lib.rs` | `cargo test` | checked |
+| F2 | No laser current before the temperature has held for the settle time | state machine | `cargo test`; twin: Running after 9 s | checked, simulated |
+| F3 | Rails on one step before any current; currents ramp at a bounded rate | state machine | `cargo test` | checked |
+| F4 | Out-of-range or wrong-sign values refused | `set` | `cargo test` | checked |
+| F5 | Any fault switches everything off, latches, and erases set values on `clear` | state machine | `cargo test`; twin: thermistor fault | checked, simulated |
+| F6 | Host watchdog | `watchdog_ms` | `cargo test` | checked; off in the released build and not switchable by command |
+| F7 | Runs on the board: SPI frames, converter commands, USB | `firmware/board/` | builds; frames from memory | hardware B8 to B13 |
+
+## Use
+
+| ID | Requirement | Met by | Status |
+|---|---|---|---|
+| U1 | Usable from a serial terminal with no other software | text commands, `docs/user_guide.md` | written, not run |
+| U2 | Scriptable measurements | `tools/picdemo.py` | self-test against a fake board passes; not run on a board |
+| U3 | Safety information before first use | `docs/user_guide.md`, `docs/bringup.md` | written; laser not classified |
+| U4 | Every generated file reproducible | `build.sh` | checked locally; CI never run |
+
+## Known inconsistencies
+
+- The digital twin runs the modulator at -3 V bias, the link summary at its own quadrature point, so the
+  twin reports OMA 5.44 dBm and extinction 10.2 dB against 5.13 dBm and 8.88 dB in the summary.
+- B5: the ±0.01 K requirement predates the firmware; either the requirement is relaxed to ±0.1 K (enough
+  for a 0.1 nm/K laser: 0.01 nm) or the loop is tuned and the window tightened at bring-up.
