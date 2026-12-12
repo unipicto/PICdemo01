@@ -1,4 +1,4 @@
-# Checks the committed boards and runs the firmware tests. Never run yet: it starts with the first push.
+# Checks the committed boards and runs the firmware tests. Its steps were run locally (Windows) before the first push.
 # It does NOT re-run the generator scripts: they look for KiCad's Windows programs and for tools that are
 # not on a hosted machine. Regenerate locally with ./build.sh before committing.
 # Not run here: the chip layout (Nazca is not on the package index; install it by hand, see README),
@@ -11,7 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cargo test --manifest-path firmware/Cargo.toml
-      - run: rustup target add thumbv7em-none-eabihf && cargo build --release --manifest-path firmware/board/Cargo.toml
+      - run: rustup target add thumbv7em-none-eabihf
+      # from its own folder, so cargo reads firmware/board/.cargo/config.toml (the processor target)
+      - run: cargo build --release
+        working-directory: firmware/board
   python:
     runs-on: ubuntu-latest
     steps:
@@ -24,7 +27,9 @@ jobs:
       - run: python link_sim.py && ! grep -q FAIL results/summary.md
   boards:
     runs-on: ubuntu-latest
-    container: kicad/kicad:10.0
+    container:
+      image: kicad/kicad:10.0.8    # the version the committed boards were checked with
+      options: --user root         # the image's own user cannot write the checkout folder
     steps:
       - uses: actions/checkout@v4
       # the committed boards must pass the rule checks; the schematic must agree with its board
