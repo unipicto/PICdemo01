@@ -80,7 +80,7 @@ Supply current limit 2 A. Thermistor target 25 °C.
 | C8 | 10.3125 Gb/s, 2.5 V peak-to-peak into RF in, modulator at its half-power point. Eye through the reference receiver filter. | Extinction above 3.0 dB; modulation amplitude above −1.7 dBm; no hits on the eye mask. | 802.3 `er_min`, `launch_oma_min`, `mask` |
 | C9 | Relative intensity noise. | Below −128 dB/Hz. | 802.3 `rin_oma_max` |
 | C10 | Receiver: bit error ratio against received power, test pattern PRBS 2^31 − 1, RX P and RX N into the error detector. | Sensitivity at 10^−12 better than −14.1 dBm modulation amplitude. | 802.3 `rx_sens_oma_max`; see the result in `results/summary.md` before expecting this to pass |
-| C11 | Receiver overload. | Error ratio below 10^−12 at −1.0 dBm average. | 802.3 `rx_overload`; the amplifier is driven 6 % above its rated input at full gain, reduce RSOA if it fails |
+| C11 | Receiver overload. | Error ratio below 10^−12 at −1.0 dBm average. | 802.3 `rx_overload`; the model keeps the amplifier inside its rated input (1.64 of 2.5 mA), reduce RSOA if it fails |
 | C12 | Loop the transmitter through 40 km of fibre, or an attenuator set to 10.9 dB, into the receiver. | Error ratio below 10^−12 over 10 minutes. | 802.3 `channel_loss`, `ber` |
 | C13 | Second transmitter (GAINb and the "b" pads): repeat C2 to C9. | Same limits. | same |
 

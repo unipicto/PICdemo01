@@ -58,7 +58,7 @@ error detector <- DC block <- RX_P, RX_N <- chip receiver <------------------- f
 5. Step the attenuator down until errors appear, then record the error ratio against the received
    average power at the tap. Convert to modulation amplitude with the measured extinction ratio:
    OMA = 2 x P_avg x (ER - 1) / (ER + 1), ER as a linear ratio.
-6. Expected: sensitivity about -21 dBm OMA at 1e-12 (802.3 limit -14.1 dBm); with 40 km of fibre about
+6. Expected: sensitivity about -19 dBm OMA at 1e-12 (802.3 limit -14.1 dBm); with 40 km of fibre about
    the same or slightly better (pulse compression, see the README). Only PD1 is a fast lane; PD2 to PD4
    show DC power on `read`, which helps align the receive fibre.
 

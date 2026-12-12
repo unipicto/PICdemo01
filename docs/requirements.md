@@ -13,16 +13,16 @@ with secondary sources and which are recalled; none has yet been read from the s
 
 | ID | Requirement | Met by | Verified by | Status |
 |---|---|---|---|---|
-| L1 | Average launch power -4.7 to 4.0 dBm | laser 80 mA, booster 60 mA, modulator, lens connector | `results/summary.md`: 3.26 dBm; 86 % of random parameter sets | simulated |
-| L2 | Launch OMA at least -1.7 dBm | as L1 | summary: 5.13 dBm, 100 % of sets | simulated |
+| L1 | Average launch power -4.7 to 4.0 dBm | laser 80 mA, booster 60 mA, modulator, lens connector | `results/summary.md`: 1.16 dBm; 97 % of random parameter sets | simulated |
+| L2 | Launch OMA at least -1.7 dBm | as L1 | summary: 3.03 dBm, 100 % of sets | simulated |
 | L3 | Extinction ratio at least 3 dB | modulator drive 2.5 V peak to peak, bias at quadrature | summary: 8.88 dB | simulated |
 | L4 | Transmitter eye mask, no hits | as L3 | summary: 78 % margin back to back, no noise or jitter (upper bound) | simulated |
 | L5 | Dispersion penalty at most 3 dB over 40 km | bias slope with favourable chirp | summary: 0.48 dB (eye closure against an ideal transmitter); -0.50 dB by error ratio against itself | simulated |
 | L6 | Laser noise at most -128 dB/Hz referred to OMA (limit recalled) | DBR laser | summary: -143.7 dB/Hz | simulated |
 | L7 | Side-mode suppression at least 30 dB | DBR laser | assumed 40 dB, not simulated | open |
-| L8 | Receiver sensitivity at most -14.1 dBm OMA at 1e-12 | receive amplifier on the chip, transimpedance amplifier die | summary: -21.20 dBm, 100 % of sets | simulated |
-| L9 | Stressed sensitivity at most -11.3 dBm OMA | as L8 | summary: -21.58 dBm with this transmitter after fibre (not the standard's stressed-eye test) | simulated |
-| L10 | Link margin at least 0 dB over a 10.9 dB channel | L1 to L8 | summary: 15.81 dB | simulated |
+| L8 | Receiver sensitivity at most -14.1 dBm OMA at 1e-12 | receive amplifier on the chip, transimpedance amplifier die | summary: -19.10 dBm, 97 % of sets | simulated |
+| L9 | Stressed sensitivity at most -11.3 dBm OMA | as L8 | summary: -19.48 dBm with this transmitter after fibre (not the standard's stressed-eye test) | simulated |
+| L10 | Link margin at least 0 dB over a 10.9 dB channel | L1 to L8 | summary: 11.61 dB, with 2.1 dB facet mode mismatch at each end (`waveguide_sim.py`) | simulated |
 | L11 | Electrode bandwidth at least 7.2 GHz (own criterion, 0.7 x bit rate) | 1 mm electrode, 50 ohm through line | summary: 8.04 GHz, only 49 % of sets, with an assumed 0.8 pF junction; `electrode_sim.py` solves 0.37 pF for the assumed stack, 15 GHz | simulated, marginal on the assumed value; the solved value passes |
 | L12 | Receiver overload -1.0 dBm, damage 4.0 dBm, OMA minus TDP at least -2.1 dBm, average receive power -15.8 dBm, at least 5 dB channel loss on a loop-back | - | overload shown for information only; the rest not evaluated by `link_sim.py` | open; hardware C11 |
 | L13 | Bit error ratio 1e-12 measured | external pattern generator and error detector | `docs/app_notes.md` note 2 | hardware C10, C12 |
@@ -76,13 +76,13 @@ with secondary sources and which are recalled; none has yet been read from the s
 ## Known inconsistencies
 
 - The digital twin runs the modulator at -3 V bias, the link summary at its own quadrature point, so the
-  twin reports OMA 5.44 dBm and extinction 10.2 dB against 5.13 dBm and 8.88 dB in the summary.
+  twin reports OMA 3.34 dBm and extinction 10.2 dB against 3.03 dBm and 8.88 dB in the summary.
 - C5: the thermistor is on the carrier, so the loop holds the carrier, not the sections. At the demo
   currents the gain sections run at 30.0 °C and the amplifiers at 33.5 °C; at full scale the 50 µm front
   mirrors reach 59 °C (75 mW in 50 µm). Wavelength and threshold follow the section, not the thermistor;
   the twin's single temperature is the carrier's. Heat values are drive current times an assumed 1.5 V.
-- Facet: `connector_sim.py` and the link budget assume a round 1.5 µm mode at the chip facet; for the
-  assumed stack `waveguide_sim.py` gives 1.27 x 0.51 µm, a 2.1 dB mismatch the budget leaves out
-  (0.9 dB with a lens designed for a 0.85 µm spot). Not yet carried into `link_sim.py`.
+- Facet: `connector_sim.py` designs its lens for a round 1.5 µm mode at the chip facet; for the assumed
+  stack `waveguide_sim.py` gives 1.27 x 0.51 µm. The 2.1 dB mismatch is in the link budget
+  (`facet_mode`); a lens designed for a 0.85 µm spot would cut it to 0.9 dB.
 - B5: the ±0.01 K requirement predates the firmware; either the requirement is relaxed to ±0.1 K (enough
   for a 0.1 nm/K laser: 0.01 nm) or the loop is tuned and the window tightened at bring-up.

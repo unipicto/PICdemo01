@@ -51,15 +51,15 @@ nominal parameter set, per lane, against IEEE 802.3 Clause 52 (10GBASE-E) limits
 
 | Quantity | Result | Limit | |
 |---|---|---|---|
-| Average launch power | 3.3 dBm | -4.7 to 4.0 dBm | pass |
-| Launch OMA | 5.1 dBm | at least -1.7 dBm | pass |
+| Average launch power | 1.2 dBm | -4.7 to 4.0 dBm | pass |
+| Launch OMA | 3.0 dBm | at least -1.7 dBm | pass |
 | Extinction ratio | 8.9 dB | at least 3 dB | pass |
 | Eye mask, back to back | 78 % margin (no noise or jitter) | no hits | pass |
 | Dispersion and eye-closure penalty, 40 km | 0.5 dB | at most 3.0 dB | pass |
 | Same transmitter, by error ratio: sensitivity change from 40 km of fibre | -0.5 dB (a gain) | - | info |
 | Modulator electrode bandwidth | 8.0 GHz | at least 7.2 GHz (own criterion) | pass, 49 % of random parameter sets; with the junction capacitance solved by `electrode_sim.py` (0.37 pF, not 0.8 pF) 15 GHz |
-| Receiver sensitivity (OMA) | -21.2 dBm | at most -14.1 dBm | pass |
-| Link margin over a 10.9 dB channel | 15.8 dB | at least 0 dB | pass |
+| Receiver sensitivity (OMA) | -19.1 dBm | at most -14.1 dBm | pass |
+| Link margin over a 10.9 dB channel | 11.6 dB | at least 0 dB | pass |
 | RF bond path, to 7.7 GHz (3D field solution, board-to-carrier hop) | loss 0.65 dB, reflection -10.7 dB | 1 dB, -10 dB | at the limit: passes narrowly in a run that did not fully settle |
 
 The two fibre rows measure different things. The penalty row compares the eye after 40 km with an
@@ -82,7 +82,7 @@ and command replies as the board's processor) in the loop with models of the con
 sources, cooler driver, cooler, thermistor, laser and monitor photodiode. The commands go in as text,
 as from a terminal. In the run below the carrier cools from 30 to 25 °C, the lasers are allowed on
 after 9 s, the temperature then holds within 0.03 K, and when the thermistor comes loose every current
-and rail is off in the same 10 ms step. The operating point it reaches goes to the link model: 3.3 dBm
+and rail is off in the same 10 ms step. The operating point it reaches goes to the link model: 1.2 dBm
 average launch power, 10 dB extinction. The board-level values (`TWIN` in `demo_params.py`) are all
 assumed. `results/twin.txt` has the commands, replies and figures.
 
@@ -98,7 +98,7 @@ publishes none; `./build.sh fem` runs them.
   full scale the front mirrors reach 59 °C. The cooler needs 0.30 A and 0.62 A of its 1.5 A.
 - `waveguide_sim.py`: the deep guide is single-mode, the 3 µm shallow guide carries a second mode; both are
   lossless in bends at the PDK's minimum radii. The facet mode is 1.27 x 0.51 µm, not the round 1.5 µm the
-  connector model assumes: 2.1 dB the link budget does not yet include.
+  connector model assumes: 2.1 dB at each facet, now in the link budget (`facet_mode` in `demo_params.py`).
 - `electrode_sim.py`: the 1 mm junction is 0.37 pF, under the 0.8 pF the link model assumes, so its 8 GHz
   electrode bandwidth is pessimistic (15 GHz with the solved value); 1 mm is short enough to treat as lumped.
 

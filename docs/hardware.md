@@ -139,7 +139,7 @@ Limits of rev B, stated plainly:
   resonances have died away, so read the result as "at the limit", not as a margin. Not modelled: the chip-side hop, the chip, the cooler under the carrier.
 - **One fast receive lane only:** PD1 goes to the amplifier die; PD2 to PD4 are DC read-outs.
 - **Amplifier overload:** at full receive-amplifier gain and the overload power the photocurrent swing is
-  2.66 mA against the die's 2.5 mA rating. Reduce the RSOA current at high input power.
+  1.64 mA, inside the die's 2.5 mA rating (it was over before the facet mode mismatch was counted).
 - The PD1 wire to the amplifier is 0.60 mm (about 0.6 nH); the target was 0.5 nH.
 - Each ground finger reaches the ground planes through one via.
 - The chip thickness (0.35 mm) is assumed; the amplifier die's pads are not drawn.

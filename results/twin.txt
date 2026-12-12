@@ -25,7 +25,7 @@ Firmware control logic (firmware/examples/twin.rs, board settings) in the loop w
 | Laser power into the waveguide | 7.80 mW |
 | MON photodiode | 312.0 uA |
 | Wavelength | 1550.00 nm (802.3 window 1530 to 1565 nm) |
-| Launch average power (link model) | 3.26 dBm (limits -4.7 to 4.0) |
-| Launch OMA (link model) | 5.44 dBm (limit -1.7) |
+| Launch average power (link model) | 1.16 dBm (limits -4.7 to 4.0) |
+| Launch OMA (link model) | 3.34 dBm (limit -1.7) |
 | Extinction ratio (link model) | 10.2 dB (limit 3.0) |
 | Thermistor loose to all currents off and rails off | same 10 ms control step |

@@ -83,7 +83,7 @@ def connector_loss(p, ports_out=0):
     drift = ports_out * con.PITCH * (con.CTE_RESIN - con.CTE_INP) * con.DELTA_T
     hot = con.db(con.overlap(con.W_BEAM, con.W_BEAM, tilt=drift / (t_chip / con.index(wl)), wl=wl))
     gap = con.db(1 / (1 + (con.GAP * wl / (2 * np.pi * con.W_BEAM**2)) ** 2))
-    return con.db(con.T_AR_COATED) + gap + hot + p["facet_align"]
+    return con.db(con.T_AR_COATED) + gap + hot + p["facet_mode"] + p["facet_align"]
 
 
 def tx_on_power(p, hot=False):

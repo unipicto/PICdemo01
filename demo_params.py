@@ -40,6 +40,7 @@ P = {
     "awg_loss":        (3.0, 2.0, 5.0, "dB", "assumed centre-channel insertion loss"),
     "awg_spacing":     (400e9, 400e9, 400e9, "Hz", "assumed: demofab's awg1x4 states none"),
     "awg_xtalk":       (-25.0, -30.0, -20.0, "dB", "assumed adjacent-channel floor"),
+    "facet_mode":      (2.1, 0.9, 2.1, "dB", "waveguide_sim.py: chip mode 1.27 x 0.51 um into the connector's round 1.5 um spot; 0.9 dB with a lens for a 0.85 um spot"),
     "facet_align":     (0.5, 0.2, 1.0, "dB", "assumed lens-to-chip placement loss (1 dB at 0.72 um, connector_sim.py)"),
     # --- receiver -----------------------------------------------------------
     "pd_resp":         (0.8, 0.6, 0.9, "A/W", "assumed"),
