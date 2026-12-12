@@ -5,6 +5,8 @@
 # KLayout checks, the 3D assembly (FreeCAD) and the field solutions. Run ./build.sh locally for those.
 name: check
 on: [push, pull_request]
+permissions:
+  contents: read    # the jobs only read the code and upload a report
 jobs:
   firmware:
     runs-on: ubuntu-latest
