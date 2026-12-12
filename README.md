@@ -113,6 +113,7 @@ The USB-C sockets in the 3D views are plain stand-in shells: KiCad's library has
 | `pcb/make_board.py` | Generates the chip board for KiCad from `pads.csv` |
 | `pcb/make_carrier.py` | Thin-film carrier layout and the bond list `pcb/bonds.csv` |
 | `pcb/bond_diagram.py` | Bond diagram for the wire bonder |
+| `pcb/make_bom.py` | Parts list of the chip board, `pcb/bom.csv` (the controller's is `controller/bom.csv`) |
 | `pcb/bond_fieldcheck.py` | 3D field solution of board line, bond wires and carrier line |
 | `controller/` | Controller board: circuit as data, generated schematic, placement and routing script, circuit simulation (`spice_check.py`) |
 | `firmware/` | Control logic and its tests; `board/`: the program for the controller's processor |

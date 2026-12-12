@@ -65,9 +65,12 @@ The controller only sets currents and voltages and closes three kinds of slow lo
 
 ## Bill of materials
 
-Chip board: `pcb/fab/picdemo01-pos.csv` lists its parts (six edge-launch coaxial connectors, pin headers).
-Controller: `controller/bom.csv` is exported from the schematic and is the list to order from
-(71 lines with every resistor and capacitor value). Its main parts:
+Chip board: `pcb/bom.csv` (from `pcb/make_bom.py`) lists the placed parts and the parts mounted with the chip.
+Controller: `controller/bom.csv` is exported from the schematic and is the list to order from: 71 lines,
+each with a `Part` column holding the manufacturer part number for active parts and connectors and a
+specification for resistors and capacitors (the table is `PART` in `controller/circuit.py`). Still to confirm
+against the data sheets: the inductors' saturation current, the crystal's load capacitance and the barrel
+jack's pins. Its main parts:
 
 | Qty | Function | Key specification | Part |
 |---|---|---|---|

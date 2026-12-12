@@ -31,6 +31,7 @@ if [ "${1:-board}" = board ]; then
   cli pcb export gerbers -o fab/ --use-drill-file-origin -l "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts" picdemo01.kicad_pcb
   cli pcb export drill -o fab/ --format excellon --excellon-separate-th --drill-origin plot --generate-map --map-format pdf picdemo01.kicad_pcb
   cli pcb export pos -o fab/picdemo01-pos.csv --format csv --units mm --use-drill-file-origin picdemo01.kicad_pcb
+  "$PY" pcb/make_bom.py
   cli pcb export pdf -o drawings/fabrication.pdf -l "Edge.Cuts,Dwgs.User,F.Fab" --mode-single --black-and-white --include-border-title picdemo01.kicad_pcb
   cli pcb export pdf -o drawings/assembly.pdf -l "Edge.Cuts,F.SilkS,F.Fab,F.Mask" --mode-single --black-and-white --include-border-title --sketch-pads-on-fab-layers picdemo01.kicad_pcb
   cli pcb export step -o picdemo01.step --subst-models --force --drill-origin picdemo01.kicad_pcb
@@ -44,7 +45,7 @@ if [ "${1:-}" = controller ]; then
   "$KICAD/python" controller/make_schematic.py | tail -1
   (cd controller && "$KICAD/kicad-cli" sch erc --severity-all --exit-code-violations -o erc.rpt controller.kicad_sch > /dev/null)
   (cd controller && "$KICAD/kicad-cli" sch export pdf -o drawings/schematic.pdf controller.kicad_sch > /dev/null)
-  (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,${QUANTITY}' --labels 'Refs,Value,Footprint,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
+  (cd controller && "$KICAD/kicad-cli" sch export bom --fields 'Reference,Value,Footprint,Part,${QUANTITY}' --labels 'Refs,Value,Footprint,Part,Qty' --group-by 'Value,Footprint' --ref-range-delimiter "" -o bom.csv controller.kicad_sch > /dev/null)
   (cd firmware && cargo test --quiet)
   "$PY" controller/spice_check.py > /dev/null          # ngspice from KiCad: current source and cooler set-point
   (cd firmware/board && cargo build --release --quiet && "$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n "s/host: //p")/bin/rust-objcopy" -O ihex target/thumbv7em-none-eabihf/release/picdemo01-board ../picdemo01-controller.hex)

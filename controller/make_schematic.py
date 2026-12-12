@@ -23,6 +23,8 @@ FONT = "(effects (font (size 1.27 1.27))%s)"
 REV = "A"
 
 
+
+
 uid = kisym.uid
 
 
@@ -119,10 +121,11 @@ def draw(page, sheet_uuid, number):
             rx, ry, vy, side = sx + max(xs) + 4, sy - 1.2, sy + 1.2, " (justify left)"
         out.append('(symbol (lib_id "%s") (at %.4f %.4f %d) (unit %d) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "%s")\n'
                    '  (property "Reference" "%s" (at %.4f %.4f %d) %s)\n  (property "Value" "%s" (at %.4f %.4f %d) %s)\n'
-                   '  (property "Footprint" "%s" (at %.4f %.4f 0) (effects (font (size 1.27 1.27)) (hide yes)))\n%s\n'
+                   '  (property "Footprint" "%s" (at %.4f %.4f 0) (effects (font (size 1.27 1.27)) (hide yes)))\n'
+                   '  (property "Part" "%s" (at %.4f %.4f 0) (effects (font (size 1.27 1.27)) (hide yes)))\n%s\n'
                    '  (instances (project "%s" (path "/%s/%s" (reference "%s") (unit %d)))))'
                    % (p["sym"], sx, sy, up, unit, uid(p["ref"], unit), p["ref"], rx, ry, up, FONT % side, p["value"], rx, vy, up, FONT % side,
-                      p["footprint"], sx, sy, "\n".join('  (pin "%s" (uuid "%s"))' % (pin[1], uid(p["ref"], unit, pin[1])) for pin in pins),
+                      p["footprint"], sx, sy, circuit.part_number(p).replace('"', "'"), sx, sy, "\n".join('  (pin "%s" (uuid "%s"))' % (pin[1], uid(p["ref"], unit, pin[1])) for pin in pins),
                       PROJECT, uid("root"), sheet_uuid, p["ref"], unit))
         for _, number_, kind, px, py, angle, net in pins:
             x, y, direction = to_sheet(sx, sy, turned, px, py, angle)

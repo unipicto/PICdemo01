@@ -1,0 +1,36 @@
+"""Parts list of the chip board from its placement file, plus the parts mounted with the chip.
+
+    python pcb/make_bom.py   ->  pcb/bom.csv
+"""
+import csv
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PART = {  # placement-file value -> what to order
+    "SMA edge-launch jack": "generic SMA edge-launch jack for 1.6 mm board, 18 GHz or better (check against the footprint SMA_edge_launch_1.6mm)",
+    "1x09 header 1.27mm": "generic pin header 1x09, 1.27 mm, gold plated; mating height to suit the controller's sockets",
+    "1x05 header 1.27mm": "generic pin header 1x05, 1.27 mm, gold plated; mating height to suit the controller's sockets",
+    "1x01 header 1.27mm": "generic pin header 1x01, 1.27 mm, gold plated; mating height to suit the controller's sockets",
+    "2x04 header 2.54mm": "generic pin header 2x04, 2.54 mm, gold plated",
+    "InP_TRX_demo_revB": "the InP chip, inp_blocks.gds (built in a multi-project wafer run)",
+}
+OFF_BOARD = [  # mounted with the chip, not placed on the board itself
+    ("", "carrier", "custom AlN carrier, pcb/carrier/carrier.gds", 1),
+    ("", "receive amplifier", "ONET8551T bare die (10 Gb/s limiting transimpedance amplifier)", 1),
+    ("", "thermoelectric cooler", "generic, about 8 x 8 mm, 3 W at 30 K, 1.5 A", 1),
+    ("", "thermistor", "generic 10 kohm NTC, 1 %, B about 3950, 0402", 1),
+    ("", "bond wire", "25 um gold wire, 63 positions (pcb/drawings/bond_diagram.pdf)", 1),
+    ("", "lensed fibre", "single-mode lensed fibre or lens array, see connector_notes.md", 1),
+]
+
+groups = {}
+with open(os.path.join(HERE, "fab", "picdemo01-pos.csv"), newline="") as f:
+    for row in csv.DictReader(f):
+        groups.setdefault(row["Val"], []).append(row["Ref"])
+with open(os.path.join(HERE, "bom.csv"), "w", newline="") as f:
+    w = csv.writer(f, quoting=csv.QUOTE_ALL)
+    w.writerow(["Refs", "Value", "Part", "Qty"])
+    for val, refs in groups.items():
+        w.writerow([",".join(refs), val, PART[val], len(refs)])     # KeyError: a new part needs a line in PART
+    w.writerows(OFF_BOARD)
+print("OK: pcb/bom.csv, %d placed parts in %d lines, %d parts mounted with the chip" % (sum(map(len, groups.values())), len(groups), len(OFF_BOARD)))

@@ -45,6 +45,41 @@ for name, rail, full_ma, sense in SOURCES:
     assert abs(DAC_FULL_SCALE * MIRROR / sense * 1000 - full_ma) < 0.02 * full_ma, name + ": full code is not the full scale"
     assert (DAC_FULL_SCALE * MIRROR) ** 2 / sense < 0.5 * RATING_W[F_SENSE[sense].split(":")[1]], name + ": sense resistor above half its rating"
 
+# What to order. Active parts and connectors: manufacturer part numbers. Passives: a specification, as usual
+# for open hardware. The set-point converters must be the "Z" (power-on at zero) version: no laser current
+# can flow before the firmware runs.
+PART = {
+    "STM32G431CBT6": "STM32G431CBT6", "RP2040": "RP2040", "W25Q16JV": "W25Q16JVSSIQ",
+    "DAC80504": "DAC80504ZRTER (zero at power-on)", "ADS8688": "ADS8688IDBT", "OPA2333": "OPA2333AIDGKR",
+    "TL074": "TL074CDR", "AO3401A": "AO3401A", "BSS138": "BSS138", "LT3045": "LT3045EDD#PBF",
+    "MAX1968": "MAX1968EUI+", "TPS54202": "TPS54202DDCR", "LT1054": "LT1054CS8#PBF", "LM27761": "LM27761DSGR",
+    "LM4040-2.5": "LM4040BIM3-2.5", "USBLC6-2SC6": "USBLC6-2SC6", "5.0 V 1 A": "AMS1117-5.0",
+    "3.3 V 1 A": "AMS1117-3.3", "3 A 40 V": "SS34", "reverse clamp": "1N5819HW",
+    "10u 3A": "SRP5030T-100M (check: saturation current at least 3 A)",
+    "3.3u 3A": "SRP5030T-3R3M (check: saturation current at least 3 A)",
+    "12 MHz": "generic 12 MHz crystal, 3.2 x 2.5 mm, 10 pF load, 20 ppm",
+    "12 V 3 A": "generic 5.5 x 2.1 mm barrel jack, horizontal (check pins against the footprint)",
+    "USB-C DEBUG": "TYPE-C-31-M-12", "USB-C TARGET": "TYPE-C-31-M-12",
+    "BOOTSEL": "B3U-1000P", "PROBE RESET": "B3U-1000P",
+    "red": "generic 0603 LED, red", "green": "generic 0603 LED, green", "blue": "generic 0603 LED, blue",
+}
+
+
+def part_number(p):
+    v, fp = p["value"], p["footprint"]
+    if v in PART:
+        return PART[v]
+    if p["sym"] == "Device:R":
+        if "0.1%" in v:
+            return "generic thin film, 0.1 %%, 25 ppm/K, %s" % fp.split("_")[-2]
+        return "generic thick film, %s, %s" % ("1 %" if "%" not in v else v.split()[-1], fp.split("_")[-2])
+    if p["sym"] == "Device:C":
+        return ("generic ceramic C0G, 50 V, %s" if v.endswith("p") else "generic ceramic X7R or X5R, 25 V, %s") % fp.split("_")[-2]
+    if "PinSocket" in fp or "PinHeader" in fp:
+        return "generic %s, gold plated%s" % (fp.split(":")[1].replace("_", " "), "; mating height to suit the chip board headers" if "Socket" in fp else "")
+    raise KeyError("no part number for %s %s" % (p["ref"], v))       # a new part must be added to PART
+
+
 parts, counters = [], {}
 GROUP = ""
 

@@ -159,6 +159,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "72a4a6cd-c035-49dc-99de-28f343709551")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/7334cd44-1e0b-50b3-a6c3-73f12cb99ec4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -304,6 +315,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ccdb29ef-fb2e-4a95-b433-f40eaf760f12")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -455,6 +477,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "81a1113b-e47c-4d13-831a-adc39a96fff4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/dfd9d861-724f-50be-bab5-355804f30d93")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -600,6 +633,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2d983ada-b30f-4fad-a143-73613c529816")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -971,6 +1015,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2464b611-1415-4dca-b170-df94a6eadaef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/a6d3c548-ead8-5fba-b791-cd614f031a3f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1116,6 +1171,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "054488c2-bde1-44a7-8e36-c46b2aec6b30")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1267,6 +1333,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1210"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e156db8d-1e91-49de-9d8f-587537515336")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/e4a84f93-bde0-595c-922c-3e14a51f2545")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1415,6 +1492,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0af91957-bd93-41ef-9413-8c662ff2f264")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/aed9e0e0-857b-51b1-b807-134f221383fa")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1552,6 +1640,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "84699278-8cb6-414f-8122-3dc0f910e0a5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1841,6 +1940,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2afa11cf-f21f-458c-9f21-2716a640127f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/57ddb7db-015c-5bb6-89a4-3e9d373aaf49")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -1986,6 +2096,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5e66d0ba-157f-45bf-8fee-dd739eb95580")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2137,6 +2258,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f0890daa-4d13-4ea0-9638-ad1a1a01e4b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/82f790ae-7f14-5189-9e0d-21887d1ae95f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -2282,6 +2414,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0cb5b0e2-c0e3-4ed2-bd3d-b98cda050bfc")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2433,6 +2576,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c7cac686-f670-4fb3-ac05-83047900e7ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/df7fbc65-1f5b-5071-ad2b-279c4d25d146")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -2578,6 +2732,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "SRP5030T-100M (check: saturation current at least 3 A)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a11bbbb8-90cf-4afa-86fa-ccaf0292c580")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -2878,6 +3043,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bda52c42-9016-455b-979b-ef94856bba97")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/c3ccfad1-7d59-5477-b00c-e69fe2eb29b9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3023,6 +3199,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "41502991-56fb-4f03-8037-273cc3c7c05d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3174,6 +3361,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "636d9a61-1c06-40e8-a562-b5afe0e2212d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/6b423f44-ee98-5833-a4dc-88dd4da9c877")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3319,6 +3517,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9d891c54-4e7e-4084-933d-3fff9e0f75e3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3470,6 +3679,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f7aa372c-475c-440f-85f5-94f37cbe697f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/f8d687ba-e648-5c27-8b34-3ceed5ba5d00")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3615,6 +3835,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d556a220-2687-49ef-a430-50a8c20f7789")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -3766,6 +3997,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e143b4ec-2df4-4128-8a4b-e6013198eb6b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/c8cf84d5-8673-5191-b6de-ac3598676037")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -3911,6 +4153,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e6cce614-f657-4e97-9e4e-83b5d6c5df01")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4062,6 +4315,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0f121afa-fb53-4133-b9af-227b44d38da2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/2713ffe6-ff35-512d-92c0-7aaab5bfac7d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -4207,6 +4471,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c806ea20-05da-4707-a83d-dc4ed4068614")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -4358,6 +4633,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "06bce9d6-f543-49ff-bca7-f1ed7e5a7268")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/adb230bf-504b-5b9a-a0b2-a0f1a5ee9ebb")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -4506,6 +4792,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "37fbf348-2185-4b70-9136-becd466bca9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/a4d2baf7-adc2-55b3-afbf-e08986103805")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -4651,6 +4948,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "DAC80504ZRTER (zero at power-on)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ba244518-7200-4ec0-b0a0-b6774adb638a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5211,6 +5519,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "df62f593-d501-4be1-b8b2-bc6d8935a0b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/944e3a80-70d0-5793-9d94-53e624205744")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -5356,6 +5675,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ab15718a-da5f-457f-a1c0-846fdfe7c294")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5507,6 +5837,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cc73ee5e-e34a-46b8-bf01-094a8592cf80")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/625c0474-c234-5229-8d9e-76a9caf2dfc1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -5652,6 +5993,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bf4f33c8-d609-4de5-8a02-9339ca881086")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -5803,6 +6155,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2b9b8224-a5da-44e7-96fc-cc5c370f6a88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/6ade78cd-ff70-5a11-b854-140e745dd140")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -5948,6 +6311,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3b56e58f-f6ae-40a1-ad6c-ac632ac9f679")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6099,6 +6473,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e06cc3f3-8ac2-4747-9f7f-7bc1207763fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/0b98663e-a203-50b7-b140-ea7199389d5d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -6247,6 +6632,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2a7de1b3-8c53-4346-b939-fbe530b7c2ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/0a13bb64-f141-5e7d-a91a-16ee7f7ce785")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -6392,6 +6788,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic PinHeader 1x05 P1.27mm Vertical, gold plated"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "63730def-2a13-4310-b39d-cd3159e94c47")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -6668,6 +7075,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "DAC80504ZRTER (zero at power-on)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "23b785a2-4824-4cf6-a6e0-0d7bb8db981b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7228,6 +7646,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "aa01d269-a763-4969-9e48-3eefab60c0ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/3103d8bc-874e-5a4d-bea5-ed537e2c37d0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -7373,6 +7802,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0e2b2df6-cbda-4ba9-b41c-a78b3a84d1cf")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7524,6 +7964,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "79a9ba30-26e2-472e-9d01-db5283c5dddc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/721d3d70-5cb4-59ef-b977-1735987fe10c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -7669,6 +8120,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "457f1d42-440d-455c-94f7-9875168a32f3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -7820,6 +8282,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e885cca8-dff5-42d8-bf87-11ba4bd80d9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/bbd5a9c3-9be1-5170-b5d5-f0ef81b6a142")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -7968,6 +8441,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5a6a5249-70e1-4948-bf5b-e4abb26867f7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/2e39fd1c-1fcf-5201-ac07-fabc7b6c1517")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -8113,6 +8597,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "21295afd-5bb6-4dd0-b5f5-ef9cdfa4a200")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8471,6 +8966,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9a861d20-45e6-46d3-adc8-58e193fb6ea2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -8842,6 +9348,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0bc1da18-d9eb-45ff-987b-7562ea7fe8dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/37234bbb-66bc-5097-8535-a8982d2cabba/0817b17f-1a37-5d72-995a-d79905b69cad")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -8987,6 +9504,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e78ded39-fbc0-498b-bdc0-22032324698e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9138,6 +9666,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4cf4f174-3fea-4306-84c3-8952548e3b0a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/35c6b0ec-ff05-5df8-87e1-0231cf13a81e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -9283,6 +9822,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b2dff086-fcf2-4086-9eb5-718733e01d2a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9434,6 +9984,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fa2c2dd7-3e6d-4402-b3f3-880fba697980")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/b2130562-fc19-57b6-9b88-cb20f4b69892")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -9579,6 +10140,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7a07d42d-5281-49fa-af20-2d20c14a89c8")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -9730,6 +10302,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0a1dbf9d-0b24-43f6-8f94-09a588852322")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/2bf9775a-034d-5e6c-ba3f-db87df6701a3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -9875,6 +10458,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ae3ab849-a49f-4729-8f80-2451ed95c630")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10026,6 +10620,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ffad467b-a92c-491b-a5a2-0f6eefbc04c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/6ec2dcf0-9fae-5a16-b5a9-53e0f3d44a80")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -10171,6 +10776,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0d4ff9e9-8fec-4009-bc04-96c67d6f074e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10322,6 +10938,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3d011787-1aab-497a-8c73-3cb6b3b9e20c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/628b0ae1-1a7b-51e0-8647-e57abdfe3d56")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -10470,6 +11097,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e36ce12a-b975-49cd-9ca2-fafc8fae6008")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/4314bcf5-ebd4-5f42-bb54-a9daeb71bd6b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -10615,6 +11253,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "06b86e43-66f6-4583-b0be-f4cf0ad9e6b3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -10976,6 +11625,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1210"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "448baef9-0ca2-4219-95d9-909b046154d5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/3cd5dba6-77ef-500e-9b7b-da7e86702612")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -11121,6 +11781,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LM27761DSGR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9ee5a704-c6f0-4e1f-985e-6775eeef0b7d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11465,6 +12136,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "45fb839f-7557-4aee-bfa1-48f6e5c12c58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/4e24dc0a-c5ac-55e5-ac5d-a6f284006197")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -11610,6 +12292,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4d6e408c-57d8-42f1-b98a-f529d92b5763")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -11761,6 +12454,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c07d1aa3-9cb3-498d-a13a-510fb0caa033")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/9f317e36-172b-50c7-bd94-bb5eac49647f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -11898,6 +12602,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "TYPE-C-31-M-12"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1ccabedf-2678-4ba2-9ba2-396e1c60ee8e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12273,6 +12988,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "da293d54-e4f7-47df-98cd-9a894e328564")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/84f405a5-8ae6-5b0e-8dc4-80bfeb218fb5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -12421,6 +13147,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9f0f02ba-b7e1-440f-803f-1503b51598d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/9aee98de-1541-52a3-ae99-539401e5b653")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -12566,6 +13303,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LT1054CS8#PBF"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5ebc6d17-9956-492a-96c3-98306917f428")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -12927,6 +13675,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "610a219d-e9e4-438e-bdab-6fc5e082fe48")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/9d573f97-b788-5e4a-a500-adde7d224c33")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13072,6 +13831,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b310d305-ce4c-4e97-b5c8-e37c2f93b306")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13223,6 +13993,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b4663fe2-88ac-45f2-8b93-92dcec0cf625")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/ba2c4747-9b07-5cea-996c-e3f8f953c2d1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13368,6 +14149,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e286780a-554d-43b3-82fc-e758de049c5f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13519,6 +14311,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8c8b3328-e242-46e7-8936-09994a2ef417")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/92d70b96-27d9-5274-8738-16794a1221e8")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13664,6 +14467,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f1d45b79-887e-4b4f-91f6-93b7a195b1f7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -13815,6 +14629,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6659f700-7d40-4f98-9790-045b3c1a3864")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/e1d9b6a7-83dc-5387-8f0f-f0a99881442a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -13963,6 +14788,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "350e9c20-842d-4790-978e-a20ad42ad0ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/71fb436a-5364-5903-b8e1-3de21c4e8c81")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -14108,6 +14944,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4459c51e-9e27-4581-9d67-9197c09434b4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -14469,6 +15316,17 @@
 				)
 			)
 		)
+		(property "Part" "TPS54202DDCR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "54fc9e88-9abd-439b-a81e-07c86952f171")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/c194936d-bb88-52a0-89ea-b20934a8c0e6")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -14811,6 +15669,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8d5689d1-2fa2-4c57-b3e0-785970f47890")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/21db2227-b741-5fe2-b719-cb0572835119")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -14959,6 +15828,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e4e39be0-2db0-4fa9-93d0-3430354b6152")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/313c037a-f306-500b-8db1-46e788d86c94")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -15104,6 +15984,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic 0603 LED, green"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b0173742-6890-4bc5-bb76-a8e1b40b9767")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15304,6 +16195,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "aff94aaa-4425-4f20-a13a-b6c0f3ff9557")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/22aba8e2-9d8c-526e-80dd-bdb39431b694")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -15449,6 +16351,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "88652d35-3ac7-4f63-ad18-1dd6eb319ae2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -15600,6 +16513,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d7a297f0-ec0d-4206-a8e9-7137394e709a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/b45089c5-1561-5038-9c46-6d9b968bfb7e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -15748,6 +16672,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1be4e158-15cb-4c2c-8bae-a2b20964b1ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/19728d4f-ee0f-5eed-afc3-bfaf3417d5d3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -15885,6 +16820,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "828a657e-71d2-4111-a436-4eabfcf68563")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16174,6 +17120,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d0597b16-e1ff-4c48-946b-4e5e270cdaa2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/6e2bd943-f4b4-5560-9555-d5ca38f01505")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -16319,6 +17276,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f7ec4a98-3ea7-4061-accc-92bcf1142026")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16470,6 +17438,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1064c651-e48f-4c80-84f3-0627481dc83e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/3a46d04f-2f03-5168-93b4-c340ff9f9871")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -16615,6 +17594,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "21bae16b-b561-48ff-b16e-ae9904cb21e1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -16766,6 +17756,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2fcebca6-6396-4138-b5a2-06ad52585612")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/fc06fddd-68df-5fe6-b9dc-6d13b3902051")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -16911,6 +17912,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2df45784-dbe5-4d41-9913-63895ab2faaf")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17062,6 +18074,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "eca26c57-90ed-45ab-bccd-769784447b7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/bd530d91-a818-55b9-b864-6caf9ca0cfe0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -17207,6 +18230,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bedbd21a-9b99-4e7d-a42c-da4f5e7cbf6f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17358,6 +18392,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d1a77f37-0043-40cf-987c-953258c6f61e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/68b5f240-94f4-5ccf-99f6-908834125d2a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -17506,6 +18551,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "402bca60-ecd5-44b2-948f-43a3b0046563")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/50714eaf-3062-5966-ad31-452610d776e3")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -17643,6 +18699,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "SS34"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9f36c5f7-7907-46a6-b7d7-4c035817564d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -17922,6 +18989,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "023e3bf6-08b1-441b-95a7-d2814c8ad812")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/41616aab-3e72-5b4f-acb1-de4a7c5ea236")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18067,6 +19145,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bf7f3bca-b8c7-4864-8640-55908836a413")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18438,6 +19527,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6edf4896-2971-4b4f-a5cd-71ef04ea3e21")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/c33475ab-c3f5-5d73-a156-5d25e9ae7d7e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -18583,6 +19683,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b712ac20-de2b-489f-9d47-ce861826c322")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -18954,6 +20065,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4eea8896-a7a8-40f6-890c-cdc5aa0c4cd3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/ba8fe1cb-a7f2-505e-9144-eb550a2c9d64")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -19099,6 +20221,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c70ee57a-bf51-436b-b9ef-9963a3c0f088")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19250,6 +20383,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "95fb9b67-39cd-407c-9cb3-80499081081f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/dcb6216d-ccfd-50fa-bd17-5212bde9446c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -19395,6 +20539,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1210"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c875e7ce-ef6d-4c08-b3fd-014a0581bf85")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -19546,6 +20701,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "06db2a19-411c-468f-a6f7-55d79d077aee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/0bdd9e71-ecab-5249-a323-a44a5c6b86b7")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -19694,6 +20860,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "84a0a20e-649b-4528-a667-d472c99fa0ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/8588b3da-efe7-574f-b611-1dfd8ef44776")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -19839,6 +21016,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0af13e24-3715-4b3c-bdfe-b85beda58bf7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20202,6 +21390,17 @@
 				)
 			)
 		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5ca82ddb-d0fd-4673-864d-7598767743d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/437fb225-c42d-578f-a455-d34e5bed638e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -20488,6 +21687,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c1ebe1e3-98c4-4b39-a22f-a688fbe0eeb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/636c3dd8-4b9a-56fe-aafe-c94543dffd0e/925c586c-ed3d-5f2e-b483-030c9159e853")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -20633,6 +21843,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4ddc4d7c-50ca-402c-ae0a-b51401fc7d6b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -20784,6 +22005,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "566b9090-6c4c-4451-85b0-5a3c941deaf0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/d4767747-f0c2-5e57-bd98-272b4bc7d08c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -20929,6 +22161,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "096d4ec0-a98e-41ed-8d8d-9ff0ae3aaaa6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21080,6 +22323,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b315187f-d4a7-4d66-8d50-d9d97729bc93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/bb4beabb-f1bb-52ad-9a08-b08c397f7756")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -21225,6 +22479,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "958ddc5a-efc2-46b8-a38d-b67f417e8c97")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21376,6 +22641,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "54a7d1b3-e692-43ff-846d-f6c4496ca6e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/0c39c946-359e-54e0-9130-ac011c9ab019")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -21521,6 +22797,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2c9d96bc-8ca8-4951-b329-25adb0c2c8b1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21672,6 +22959,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "920d6219-2284-45e4-aecb-e7ff4f83d93b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/9d3e563f-6570-53b6-8dbb-60d067b13eb9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -21817,6 +23115,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fb82c75d-92c5-480c-a254-368e04ec74a2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -21968,6 +23277,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ee4496e1-3893-4f8f-a0fe-507e24fced62")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/0a61b39a-41f5-5615-826b-1c72f8ebba9a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -22116,6 +23436,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d5f5447e-568f-43ca-bad0-d84e13e46252")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/547696c1-ec20-5203-af02-2f37ba518660")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -22261,6 +23592,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "47d97338-29a9-4061-8f47-cd45cd0d883f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -22632,6 +23974,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "58263e18-39cb-49be-8b44-c8e6f105ccdd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/85ad7690-02d6-5db1-b7a5-1c3cba6d31d1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -22777,6 +24130,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "SRP5030T-100M (check: saturation current at least 3 A)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cd9426a0-33bb-425a-9210-a9bf2f9d7679")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23077,6 +24441,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "30ef4421-5de1-49b6-a339-54cc93da48b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/31d79f87-5afa-57b6-a4c0-2082f886f76d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23222,6 +24597,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "de6b51c6-2367-4254-ab3d-d3206f5ea615")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23373,6 +24759,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "93f709ab-2ccf-4a74-91ec-a0487e5b68f1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/d9b7a51f-0634-52d4-945f-ea4c1452b281")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23518,6 +24915,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c5deef13-cf2b-415d-aeb7-afa766b17bed")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23669,6 +25077,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2bb093ac-2afb-4232-b6d6-45f1577443ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/e74d185d-4580-582a-90ea-4b00dbe63455")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -23814,6 +25233,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "71e39a0e-f8e5-4819-99b8-eab33c42d62f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -23965,6 +25395,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6c7e8159-a930-48e4-b333-8893894d821f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/72417e44-10c9-5fd8-aeab-a1056de286c5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24110,6 +25551,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "43aa13df-1f2f-46a9-b500-3d125c1dffcb")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -24261,6 +25713,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "19dbb824-de15-43fc-a307-4840b329866f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/11bdc669-a298-5159-a066-5a12d1039be1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24406,6 +25869,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2ad12c2e-06b6-4d41-bd50-193905fe843a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -24557,6 +26031,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "abdb51fb-d2c0-4f29-98f8-2bb214703811")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/bb7ea329-491e-50be-86f6-8fbf1c360551")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24705,6 +26190,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ccb09928-32bd-4001-972a-112ada5e552d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/a222029a-61d6-5e8c-954e-4de0b776b652")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -24850,6 +26346,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "372f6c60-0ac7-4ca1-8aed-d62bf4b18446")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25211,6 +26718,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f58affee-c049-4277-9a30-c6b59e91a571")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/3d205ae2-923d-5814-9744-1510fdb60841")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -25348,6 +26866,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic 5.5 x 2.1 mm barrel jack, horizontal (check pins against the footprint)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1e37b28f-d911-4ad3-8776-5ed9ac86074a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -25709,6 +27238,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "95e20603-3f16-4e77-ba1e-56e309cef940")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/4a28c57f-2817-52db-b212-69ecb10cf783")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -25854,6 +27394,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e52f52a6-3c02-41d0-84b9-21db0c3fd5b2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26005,6 +27556,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5d29821b-0e1f-4a52-b4cf-e494fbc21b3a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/9bd46ef6-a109-5bbe-a349-941c867cb5f1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26150,6 +27712,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "27cd2829-6370-4ded-b0cf-8d85252f0ba5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26301,6 +27874,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4583bdb6-de86-415f-b49c-2d810918887d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/212822de-6d5d-52a1-bbba-e9d568060778")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26446,6 +28030,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5e582e0f-fd2b-496f-8633-e4c685828f18")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26597,6 +28192,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bbce4098-3e10-437b-baa6-9c85a7da2687")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/37234bbb-66bc-5097-8535-a8982d2cabba/62d337e6-5a9e-5e88-9fa0-cfdbdd67c084")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -26742,6 +28348,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "095a2d09-cffa-4c95-adac-a08f2dc5cdc1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -26893,6 +28510,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e34e8f89-1813-474c-95cb-318fb41df260")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/e93625d5-2bf5-5735-af28-777e3ed2c145")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -27038,6 +28666,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2ab934f7-4dcb-4e2b-b69d-25fc1d240abd")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27189,6 +28828,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cbf136c5-dbe2-4fa9-9b38-8683a8224392")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/a042cbd4-99fb-530f-b4fd-83aeb125cb11")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -27326,6 +28976,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "98474b61-2c1c-4bb6-90a8-0b0151d6ed36")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -27615,6 +29276,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7d50cc5c-6c26-4547-b227-c6cd66f66583")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/0aa0bae3-3686-54f5-bfce-812e07b5e6a4")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -27763,6 +29435,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "10e0df32-8250-48ae-8abb-9d3ba9c7635a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/7fc7886a-f9b0-5cbc-8544-cbc072aecc69")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -27908,6 +29591,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d85f3f2e-5dd5-4216-ae94-91c321bc2ffd")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28279,6 +29973,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ab2e55a0-38db-4168-906d-c91b2bf6bf88")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/636c3dd8-4b9a-56fe-aafe-c94543dffd0e/ef4dee74-1eb2-5f69-916e-6a379e6cc519")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -28424,6 +30129,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3dbb5a4f-d7f6-413e-8ac2-e0bf461bf86e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -28575,6 +30291,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "79167144-fc87-4152-b35c-ad164de94909")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/fc39537e-c00b-5a35-8663-176ec704c8a1")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -28723,6 +30450,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cb4def31-e196-4bf5-a9a3-5df580733b6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/e5a3be0b-aa78-57b2-8b6b-9afe9d9c4eeb")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -28868,6 +30606,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2aeaa7ca-e68e-4139-8784-b0818f87a574")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -29347,6 +31096,17 @@
 				)
 			)
 		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "caf7647b-86d1-48cf-887f-4f1e0b265745")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/b5c110cf-53dc-5991-8c51-a1a20393ec69")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -29715,6 +31475,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c7efc9ce-1e99-4118-8051-cef8967cd225")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/86feb7cc-5e3f-5f71-93f2-4f4c3291d8cf")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -29860,6 +31631,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7d3fd492-8f14-4b14-93a2-a1ade7f0a51f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30011,6 +31793,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e725f0c5-3486-49f4-ba92-a120815c2de3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/006c087c-2db9-5730-ae9f-343f9a352190")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -30156,6 +31949,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "18bc5071-bb53-4d03-8942-a0890e4c48ca")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30307,6 +32111,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bb8f8b7c-8d5c-47b3-9bf7-51ce5927e692")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/10d7c1af-80d1-5045-aa69-04db25be834d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -30452,6 +32267,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1ea85d5b-7817-443a-bdda-8fed1a2d7cde")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -30603,6 +32429,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f7971250-261d-43c3-a665-8e9344a6a874")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/e36e2aa5-b548-5274-9c0e-4e87b0f9548a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -30751,6 +32588,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a8511222-e298-4c94-96bf-651c1454dad6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/ee89fd9b-5443-5706-b235-90c62bb5b396")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -30896,6 +32744,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "58808479-4e3a-40b9-949e-5958d56cd267")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31257,6 +33116,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f11f39a5-5b3c-4f7b-be9b-6984d9f7ac9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/c0a8818a-5b37-5b75-b43a-73622441bd5c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -31402,6 +33272,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8c59b60e-a795-4d4d-a9db-a28c90a9a796")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31553,6 +33434,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4cbdbfe2-006f-42ae-b155-9b4408e29298")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/b16c918a-0d94-57cd-9c29-28ad39db2a5b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -31698,6 +33590,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6b000f47-20f5-4755-93ed-8d2b131e458a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -31849,6 +33752,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6f4739d7-4b0d-42b9-8051-5a8d09493aa0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/d72fc9f2-6c4c-56cb-9e3d-f227cdf1d13b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -31986,6 +33900,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "TYPE-C-31-M-12"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "52fccacd-6461-4544-9678-3b79dbfc9741")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32361,6 +34286,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "298a002f-c0a3-49f7-ae40-91f585abe7c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/af666385-49ed-5076-914b-c3f87fad55e5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -32506,6 +34442,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "af54a82c-d331-4993-bc15-b189edc43d8f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -32867,6 +34814,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e789b2e8-2049-4218-95d1-c89601e4d709")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/227275ef-1f35-5261-9a07-3c1e9a9367b8")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33012,6 +34970,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b0b04762-f7b0-412a-ac51-68b05be20605")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33163,6 +35132,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d5328650-749e-420b-a956-465438423241")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/636c3dd8-4b9a-56fe-aafe-c94543dffd0e/c447bb73-bd56-5ecd-bfa9-6fa4c566f308")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33311,6 +35291,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3eff695c-fff6-47bb-aecd-984a5aafb0d2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/b8f18675-104f-5cc2-b7f4-91ea666dfdf5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33456,6 +35447,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic 0603 LED, red"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d998687e-7510-4987-b436-36bc51375db0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -33656,6 +35658,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e21e1667-f28e-4e46-8be2-fbdd7a85dc53")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/0eee6fc6-5979-5b62-8c66-6c72338ee99f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -33801,6 +35814,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "DAC80504ZRTER (zero at power-on)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5e21e629-840e-4bb8-8434-003b109ddae7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -34361,6 +36385,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1fc8f682-0d7d-49df-845d-9618ab69fe13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/03a79167-ff38-5861-bef7-cc5248b56c16")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34509,6 +36544,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1564d149-e421-4ace-a0e3-6405a4e62026")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/f1bfad84-e6d7-53bc-90bd-b4484934ad1c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -34654,6 +36700,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "df0ab4fb-ad7b-43ef-89b5-6c226064f1ac")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35025,6 +37082,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c9a60acd-88ad-4a15-9aaa-76c2060d35b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/c4ddddde-7b34-50bc-814b-7c3a79e95a00")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35170,6 +37238,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ecccafc5-1ac7-4f2a-8fa7-ce895e1c2210")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35321,6 +37400,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f36b8aaf-03ca-400e-9f12-98fa9389cea9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/af8ed7dc-31fd-5f6d-85a4-44644a678334")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35466,6 +37556,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "17da69e1-3c7e-4988-b26b-ab8ca53ecd1e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -35617,6 +37718,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "724d779f-728e-4838-86c0-543f770135df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/e347c2fb-b000-511e-ae72-c6c5a6297f11")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -35762,6 +37874,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "555510a8-2a40-40b5-8ac7-266db2887c43")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -36123,6 +38246,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "98680e1e-d311-4bc0-994d-a80f711f760c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/1133bf4d-d463-5444-9cb2-f79fabbfd239")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36379,6 +38513,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "315313db-1a96-424f-b617-141891878565")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/b996fe8e-59b8-51be-aebd-c7b3a598de22")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36527,6 +38672,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d8fe868b-b8dc-4ad9-a51c-be8a38103901")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/12b58c68-4700-524c-b79c-866c9f02addc")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -36672,6 +38828,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "RP2040"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9bb40b1d-20d9-4b35-8b26-9ab35df836e5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -37554,6 +39721,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "daaf49b2-bd31-4408-9c90-07e43a07aaae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/ba96b746-ab03-5bac-9c89-24dea2b173c7")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37702,6 +39880,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bbe0dc3d-b686-4dc7-9e1f-1f723ceb5a47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/ba8de4d6-199e-5b26-8013-f39cca6b8bc5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -37839,6 +40028,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AMS1117-5.0"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "86d99dfe-d740-4949-8ed9-7036229ccd10")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38106,6 +40306,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d7b16092-be9d-4c71-9763-1cadfc61b8b4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/0d628692-b26b-56d9-9e7c-ecc0b2761e16")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -38251,6 +40462,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "119aedf8-6bb4-431d-8e4c-97d397fa8873")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38402,6 +40624,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5ffcc552-34ac-487b-b52e-6b02ffc1cef5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/7189e459-1ccd-530b-8d44-3886c28411cb")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -38547,6 +40780,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LM4040BIM3-2.5"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fa31a1d8-b62c-43ac-99e8-4a1f8ae1c996")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -38918,6 +41162,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dc42479a-ab80-43fe-a9c9-31f9efe43f7a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/cce593e2-f5ed-58cc-8f06-2ec0a54deb2e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -39063,6 +41318,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "930a98bb-cdab-4a1b-87fa-0ba6f332b64a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39214,6 +41480,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b74195bd-c565-4e46-9128-cbd95f9a6ddc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/a9ac8d11-3ef9-54d6-8373-a7a73813e36b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -39359,6 +41636,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LM4040BIM3-2.5"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6d4f3a11-8beb-496f-8380-44ab1ee68814")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -39727,6 +42015,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "TL074CDR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "52f0aa1f-d94b-4615-a6a6-418d8bc83101")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40136,6 +42435,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "32e87202-1534-49fe-9618-00957185e251")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/4cae9a25-58fa-599b-9110-5426cd9decc2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -40281,6 +42591,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "30a87731-cadf-4aac-8095-76a4fcdded74")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40432,6 +42753,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0766dc57-c507-4e88-bc6c-1bec62f9f2a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/31cb0e12-5715-5f8a-afb5-2117bb55c77d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -40569,6 +42901,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "33b2e683-fe10-431e-ad65-43e21b844d12")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -40855,6 +43198,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "DAC80504ZRTER (zero at power-on)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ff2b1038-275b-4a53-9bb8-3e02eb34d7d1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -41415,6 +43769,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2bbf6b9d-f187-443b-9e84-837a180616e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/f64ebb19-4ea5-5794-be7f-f82625701a1a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -41560,6 +43925,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "88ef01b0-4645-411d-8ea0-0393b03ae2b0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -41711,6 +44087,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4cd73aaf-249a-4ccd-b201-cccaaff1047e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/a504a770-6961-51f4-b515-0a637f1e24df")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -41856,6 +44243,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "daa72f7d-dd28-4101-9884-12d9768d6440")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42007,6 +44405,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b388904e-6977-427c-85e0-106ab157a4a0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/8a989bc9-ee4b-5c57-ad19-b6c081149c1d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -42155,6 +44564,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2c6c7dbf-8195-41ee-963a-c1a50f57ce00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/00fd7a38-b1ec-5844-af91-739a52a01214")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -42300,6 +44720,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ee1cf66e-cbec-43d5-90e2-598671f02dfa")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -42653,6 +45084,17 @@
 				)
 			)
 		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "79404ab0-440b-44c2-a8ee-ff070a0a1653")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/c42e2dbb-5989-51cc-9f26-fb37a38aeb8f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -42939,6 +45381,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d3ac1907-1b1e-4e06-bb81-7ba99813a737")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/f953d04c-8aed-58bb-899c-d366230ca6a8")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -43084,6 +45537,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fb9ff1c3-ac8d-438a-b1e6-d5185e879882")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43235,6 +45699,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3f0530b8-5277-492c-b9e8-f70695a91bef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/534f1595-f9df-5c34-a44b-cc17fafbba0e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -43380,6 +45855,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c9634d8c-4420-41c9-b0b0-433218b4e805")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -43531,6 +46017,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3d20fbfa-0920-4e93-a846-6c11dacb306e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/8e4fefdc-4194-5a2d-a34f-2e1bd87f3c97")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -43679,6 +46176,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0d8f7390-3dd1-4097-9415-e2a742cea1f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/8caba34d-f851-5c8b-b934-50f8a8d3280d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -43824,6 +46332,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2cfac9ce-adc8-4f51-b6a3-07ffa7e6716e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44195,6 +46714,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "93361cd3-509b-4c65-8de5-a6f1814f13c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/37234bbb-66bc-5097-8535-a8982d2cabba/005db1f0-f0c1-5684-bfd3-4539cc7e9d22")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44340,6 +46870,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c2bde1e5-f0e1-42c1-8611-62f499cfc01c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44491,6 +47032,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2041ca86-2013-4d78-b38f-f5df461c55be")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/f7211b36-bcfd-5e93-a115-b62b8955b48c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44636,6 +47188,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f9b85ca2-2dcc-4d33-8b66-61967e000930")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -44787,6 +47350,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "26a19aa4-6eb3-48aa-b6a3-5d4e3d1b0701")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/fc64b203-e12c-57ae-9df7-c64f4ededcfa")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -44935,6 +47509,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b2758855-e456-4257-8b4f-0534b21bc8bb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/2b9d160d-bde9-57df-b592-68de782155c6")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45072,6 +47657,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "18729163-761d-4dad-8d23-0598863697af")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -45361,6 +47957,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d7dfac28-f76e-4cf9-a91a-f281c0d7e9ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/06d0bade-3127-5f75-8d77-48a637fec42a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45506,6 +48113,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "86ef3122-d239-479d-90a9-925dafc013d8")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -45657,6 +48275,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0c940c48-1c13-4504-8265-8b2fbee58345")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/fed79069-6d48-58b8-a1a6-d6c5f246128d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45805,6 +48434,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0a586a30-fcc0-49bc-aaad-d70589e8fe49")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/982445f6-c780-579b-95e7-402d77eed7c0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -45950,6 +48590,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7ca8f3d0-31b2-4692-9449-01ec8365b08d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -46321,6 +48972,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1%, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "52578b3a-af48-4601-9e81-13f94bca370e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/235e5423-2af4-5560-aa88-55f0e667a185")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -46466,6 +49128,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "69fd9de0-b41f-4fdc-b03c-7641807202ea")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -46617,6 +49290,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e85d116a-f3ac-4581-9f08-ffd5e38d6160")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/852c76cf-60ee-5665-b874-00a88a5beb80")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -46762,6 +49446,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "TPS54202DDCR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "298fdab3-b2c6-4e43-bd1d-2d2691cecc89")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -47107,6 +49802,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d1f46c8e-ec97-4708-9294-8b93c88d432d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/3dcdfabf-17cc-5310-95c7-7585432131b0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -47252,6 +49958,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c1c1a9b7-42fe-437a-86b2-16ba428e697f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -47403,6 +50120,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fe09bd7d-5a73-4dd8-80dd-3450995fb40d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/fae7a0d2-7874-5f2b-8da3-588371bcdb78")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -47551,6 +50279,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b0132200-fcaa-4d26-a212-f1a1b4518303")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/e896d58e-b4bf-569e-bd56-c499b81ef072")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -47688,6 +50427,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "410e7645-c966-4a13-b050-17df088d52da")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -47977,6 +50727,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "37cb4cdf-ba23-48b6-95e0-0b42cedd2da1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/22d20c2a-a853-537f-9e73-a4a9b631d16d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -48122,6 +50883,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic PinHeader 1x03 P2.54mm Vertical, gold plated"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "495b890c-78aa-4425-a1c0-b2f7c5322fcb")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -48363,6 +51135,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1210"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "69e6a69b-3cfc-46d6-b00e-03f79a9c306b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/41512614-d8a1-5173-bb57-a0960a411360")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -48508,6 +51291,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "892f9aa4-cd00-4385-8069-9318a441d220")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -48659,6 +51453,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5daca515-0e27-4963-94ef-f7dce14c68d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/d036c1c3-f29b-574c-b14b-bf07b989daff")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -48807,6 +51612,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1e2f08e7-670a-4cec-aa61-b23f12c0f439")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/b45f2cf5-39da-5a92-98e0-e42b87183a0a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -48944,6 +51760,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7a6846d7-98c7-4665-aeff-8935f0962775")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -49233,6 +52060,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5f6b9252-e25b-4b90-8095-9fb28ffd4d65")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/37234bbb-66bc-5097-8535-a8982d2cabba/1b8444a2-5c95-580f-b868-1e57bfb3b203")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -49370,6 +52208,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "B3U-1000P"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "075fddd1-07c7-4e45-bf42-321600d37b8d")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -49628,6 +52477,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a0c201c0-3003-4683-ae97-2ef23f945632")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/d55b1623-1d2f-5f56-bc15-ffc9b2eeae80")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -49773,6 +52633,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "SRP5030T-3R3M (check: saturation current at least 3 A)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0b6a2e8d-1b65-4447-b218-fe509dbbfed4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -50073,6 +52944,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "65e18382-c1f2-40b5-bb1b-4f2a39396817")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/1bea9633-4024-53bf-8691-d17c0bdbdc90")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -50218,6 +53100,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9fffc7dc-cbb3-4f67-b5ae-49c55a0f29f3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -50589,6 +53482,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "56396ff0-b688-468f-9559-5b67fe407c50")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/0d6fa18c-740d-5fb2-a7b7-6c96f5130d7d")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -50734,6 +53638,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8be7da3c-9db1-4f3e-bfe6-67e03b407ec9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -51105,6 +54020,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "668f8444-a116-4f02-ba3c-53df6782be2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/3f4ca0a0-78c0-5712-acb8-c988b85fa735")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51250,6 +54176,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ddd047fe-b71a-47d5-a27a-11b4a214fe7a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -51401,6 +54338,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3edc3a92-5380-4ddd-8aa0-6965f41d2510")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/335f7fb9-af89-51e6-bc20-987ee9d62869")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51546,6 +54494,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d1b4be4e-6017-4b94-978c-2e556d8775b7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -51697,6 +54656,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8bdf3aa8-dad3-4b45-ade8-a52a2f0914a7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/d8275428-2366-5320-9780-7d3df9a9b9ab")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -51842,6 +54812,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8de110e7-7211-4351-915b-7b78abd60ed9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -52213,6 +55194,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "56e74190-1374-41e5-982d-55c31e586dde")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/298b5d3e-420d-5f68-a8d1-edb854355513")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -52358,6 +55350,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic PinHeader 2x04 P2.54mm Vertical, gold plated"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "56ad7e22-a4f4-4a63-94b4-d3c1d571eeb5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -52664,6 +55667,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "44e9efbc-9cd0-4ab0-8b74-e641911f1435")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/79f62d56-1fdc-5244-b158-4110bd5ea01c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -52809,6 +55823,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "39bd263e-55ff-48be-9f00-d5b9164236cb")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -52960,6 +55985,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "295ca286-f432-4a83-9a61-10f3c8076480")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/1ab94fc6-441e-52c8-908d-89546dd79d92")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -53108,6 +56144,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f0c1fc57-6bf1-4b5f-9ec8-b8c8f48e2b5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/9ca0ee7d-edbb-55e9-9348-26eb34824945")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -53253,6 +56300,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ff13bdfb-3ea5-4d16-ad35-271a0c9d1707")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -53614,6 +56672,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a02b1efa-8241-42a6-ac2a-883413f391c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/37234bbb-66bc-5097-8535-a8982d2cabba/27c79e19-7f1d-5162-84e1-6886739fa45c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -53759,6 +56828,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5dd3062e-df7b-498e-98c5-674ceba87330")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -54130,6 +57210,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "566b1dcb-530d-4740-bd26-33b8c4924a11")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/f59e5fbd-7592-519b-8ddf-705ec236953b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -54275,6 +57366,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b07add48-fb2f-43a7-b830-846d8be3e7e6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -54426,6 +57528,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6e5225a3-d3cf-4dc0-8f30-daaba0f2f332")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/26bf87bc-3750-5e92-a08d-6bb2aec8d7a6")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -54571,6 +57684,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "USBLC6-2SC6"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f79bd036-d372-4fac-823b-238a642ec9a4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -54916,6 +58040,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f634e71c-79c0-4b01-953b-73f661af510d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/c17d8f24-45da-5e3f-af20-d3955f0f0fa5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -55061,6 +58196,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6c1e610e-662e-45d6-9788-20044d5558dd")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -55212,6 +58358,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f025edda-5d7a-4164-a546-50913fdf3c07")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/649a437c-ee11-5dff-ba14-c7aa1a77cecd")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -55357,6 +58514,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8c810c3c-4f8d-40bf-8d32-d5959bdf6cba")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -55508,6 +58676,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic C0G, 50 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "df43c8fd-27dd-450b-ac0c-5ac84403cf8d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/d031591f-4645-5134-9d8c-dc90ee727d4e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -55653,6 +58832,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a32ebe00-c618-44b4-92af-d59e6a095738")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -55804,6 +58994,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "236e4d6b-65b0-436f-a003-c7dac0919653")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/31ff3949-b252-58cf-b71a-b2cc766a4756/9eb3dc74-758a-54fa-8087-0924b339d0e2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -55949,6 +59150,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "27557164-d9e9-49ff-af13-8461efd831d7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -56100,6 +59312,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bb3ac90d-31ec-4c0b-9db0-7775fbbcacd1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/f3e87807-13ec-54ba-bb8d-437d20509b79")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -56248,6 +59471,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f17f9515-7e8e-4c5c-b2a7-eb16d8058b05")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/c66080aa-0711-552c-9702-7dbb52505a6b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -56393,6 +59627,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "MAX1968EUI+"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e59c59a5-5a92-49a0-b9c1-3607abc53a9e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -56930,6 +60175,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "43a9366b-4b55-4104-8fc4-0f9e9d54d7ff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/f5fbd9ac-f98e-5cd7-8bcb-05bec5ae679b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -57075,6 +60331,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "217eed1b-ccf0-437e-aae8-27085705025b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -57334,6 +60601,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dad8d98e-6ad6-4795-97be-1a8e25bda9ad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/c2b8ea86-e47c-5916-a57f-7ebb609b566a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -57479,6 +60757,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b6678c7a-bfa9-4481-81ad-f42e1f0091aa")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -57630,6 +60919,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "af721939-97cd-4748-bcc7-0187c6f6a631")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/d19c9d66-e99d-5630-9ec6-54e787152f7f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -57775,6 +61075,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "34ecc300-49e5-4f44-b9aa-600722e7a0e1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -57926,6 +61237,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "525439e7-e1d9-41fa-922c-3bc5afa43768")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/79233637-ccbc-5769-a37c-9db3e3dc2daf")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -58071,6 +61393,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "89b363a6-ca44-479f-add8-4f911a44c4f9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -58222,6 +61555,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a8439108-e745-4027-b4f8-a02e7b6b6699")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/9643fd61-6b88-5da7-9d78-eb4b7304a3fe")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -58367,6 +61711,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2285fd55-a82b-4bba-a023-ee3f4ba1e799")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -58518,6 +61873,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b27f6d76-32fb-4311-af12-b965d929a6f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/d26de0af-330c-5ff3-9dcb-7c8b214d3f8b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -58663,6 +62029,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "W25Q16JVSSIQ"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cd4d810f-0d59-43ec-9eda-f984f152ec25")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -59024,6 +62401,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "84e6c2ec-b8c5-483f-84f4-5dc8b7a53d09")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/56e74e51-d047-5d21-8ea5-2e7088534f37")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -59172,6 +62560,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bced06dc-e4a4-4afe-bab5-b2c45a81e32d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/ca2c6b26-e2f5-5ba9-86e0-6a27070b731a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -59316,6 +62715,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic 12 MHz crystal, 3.2 x 2.5 mm, 10 pF load, 20 ppm"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "da7a9878-fd18-4431-b221-47f94385cdb4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -59484,6 +62894,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9eb4bfc6-9eae-4db0-9f8e-34b131e8c236")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/c61c837b-4b03-56c9-9ca1-784013d79c8b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -59632,6 +63053,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d17fa464-8c06-4644-8f5e-2060e4c329bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6c01478d-bd53-5d78-9149-a5ddb8eb7dab/af56d2ae-0110-50e2-b446-4aab2f08a228")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -59777,6 +63209,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "92b65869-5880-4adb-8190-a06f749e1d3c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -60138,6 +63581,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b6912e1c-a3f8-47f4-aaaa-7604d264848b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/08b9a262-f858-5e8e-9d20-5aa586bd87a8")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -60283,6 +63737,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "USBLC6-2SC6"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "297a4de5-13eb-4761-9e23-448f559096f8")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -60628,6 +64093,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0a9baab1-86fe-4306-98c2-82a5a6d1d594")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/a322f989-0c0f-5e4e-ae12-df306fd80e91")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -60773,6 +64249,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0a612656-11fc-47b0-8cce-5f5095d5e1d1")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -60924,6 +64411,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "36b39839-46bc-4862-b22d-5d65e32d88df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/87625f5b-4d81-5cbb-8833-707276a774ac")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -61069,6 +64567,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6cb4ec9a-f3e2-496b-ad82-ae70376fd9cf")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -61220,6 +64729,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "fc9b7674-1d59-4e6d-b8d1-bdb628dfa659")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/4bac0eeb-f7d5-5caf-afcf-448d9b9199db")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -61365,6 +64885,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f9f127ab-a07d-452f-be20-bf3686237e10")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -61516,6 +65047,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "46321426-dc53-45a2-be57-63a66ea64194")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/a095d59b-4e35-50c3-9457-404a99cc51f9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -61661,6 +65203,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e30efebb-8774-4d39-b34b-164cc1764aa5")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -61812,6 +65365,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "451bd6fc-1b84-4879-9249-7b6d9f91ce29")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/b4e21a13-9528-5b5c-9e6f-2f3b6d00bd48")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -61957,6 +65521,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4947e6ae-1aa6-48f8-be79-4ccbb0304705")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -62108,6 +65683,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e38a0d23-606c-49c4-9e9e-5f032fcfebff")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/66b0eca1-fe9a-51e9-aca8-cbceca88a303/944fce58-3834-5270-97df-0d62e4e86fb0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -62253,6 +65839,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "ADS8688IDBT"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "63f4ba43-f190-46fb-88d1-f96d9b588f6b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -62854,6 +66451,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "19273e91-7619-4c78-838b-f60223e8e17b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/37234bbb-66bc-5097-8535-a8982d2cabba/96387aeb-4dbb-5c91-ac19-70fa35f3ae37")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -62991,6 +66599,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "eab3ffcf-fc55-404b-a70e-aa2b2f25dac7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -63280,6 +66899,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "74881641-2f71-4473-8fd0-ad2103d7b0fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/e55abf17-b50b-57d4-93a0-8ded83684c0c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -63425,6 +67055,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LT3045EDD#PBF"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6f45a4d6-0517-4886-8fff-10d8af8eae92")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -63839,6 +67480,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ec1f3316-12e8-4721-9f1a-cd3e9ed5524f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/76f7ceac-e219-5551-8ef1-cf708d143dec/46dbaa6c-6f0f-52b4-90f4-bd6e0634f56b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -63984,6 +67636,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d9ee677c-874b-43f1-a0a2-82fa33e865d4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -64135,6 +67798,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "dea1a5b7-6cb9-4d01-b5bb-e260a70fbb2e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/fe021b6e-4aca-57b9-bba8-1a155b767521")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -64280,6 +67954,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b793b82e-2c97-4bc9-9c87-60bb49d077f9")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -64431,6 +68116,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "72fcb69d-7152-4fa2-aac8-9dfb8c1609cd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/039a74f1-ae37-5ee3-8473-86afb143c102")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -64576,6 +68272,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "334372be-afc9-4901-938d-7c666649598e")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -64727,6 +68434,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f0d6e67a-227a-4e09-bc76-27f119ff10a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/08163f69-1f61-539a-a4aa-1a559acd9c37")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -64872,6 +68590,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c2d551c5-964a-434d-9813-97555bce9a77")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -65023,6 +68752,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6e6ff595-01c2-4e47-9c85-cf41262af6d7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9602ab2e-0621-515b-b64b-12776cd39d1a/9b48fdea-62c2-53f8-b1bf-673e70b4771c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -65171,6 +68911,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "273d9734-0253-427e-9446-a189be9f07bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/3fece9f4-37eb-5751-b5c6-7452e1ceb338")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -65316,6 +69067,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f9ebc7ed-2e65-4df8-9150-ed5e5004f73c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -65687,6 +69449,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1385c92e-4a89-406b-b8b8-37a1262ba0c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/be578a26-24c5-5fce-bb4f-94de0bce68ae")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -65832,6 +69605,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "OPA2333AIDGKR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6f00e73b-7afd-4798-86d9-e989e2e79f0c")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -66193,6 +69977,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0805"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a40add1a-2ffb-40d9-a92c-2d45a9ad1600")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/9c6fc0e4-8f01-5e06-b741-f187d7b2287f")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -66338,6 +70133,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "71c1abfa-e63b-40ff-a917-b87820d32bf7")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -66709,6 +70515,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "637c91d9-201f-4e5c-a9dc-7609a4e60dbb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/61f4cc58-af83-51fa-8049-91cf07e91126")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -66857,6 +70674,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "15e1637a-96f7-4c11-88d0-e7dc8e3777c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/58bd14b4-705c-5431-b677-d62a25da7e7c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -67002,6 +70830,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5bac9741-b254-4545-9648-2b17444400bb")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -67261,6 +71100,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9ed7afb6-e0bf-4565-a38d-144a0483a958")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/5765a6a0-1d95-58f6-b12b-8c42b510687c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -67409,6 +71259,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "858e2596-d0ff-4525-97cc-57ed20ea3c77")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/a0713153-5f84-5b6e-87e2-37ea564008cf")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -67554,6 +71415,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "BSS138"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "35c0dbca-1515-443d-a673-e312af0a37d2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -67925,6 +71797,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "48546faf-eecd-414b-9e40-f83ee82d7e47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a910818c-c03e-52b9-b2f4-fa19acfff9cf/2fa71573-6579-55d3-a301-5177a714d703")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -68073,6 +71956,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7351537e-8b4f-4b51-a514-e9d5ab3ea359")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/0b6e1853-42f4-58ae-9e32-e60ee61c7800")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -68218,6 +72112,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LT3045EDD#PBF"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "909bfa68-53a6-4e2d-a50f-5926935e7da6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -68632,6 +72537,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d904fca0-753e-478f-ad15-5e0a5a7450cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/be9bfdc7-6090-5b51-806c-c58a5e29d47b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -68777,6 +72693,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "cbd1054b-3cc1-41dd-a3c1-94a648f5425a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -68928,6 +72855,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ae8fd15f-4c31-417b-8c69-d6b4c17d8f23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a87be79a-044e-5c2e-857a-e61bba8daf9e/615ffa52-8334-5643-bd97-55f4e6c5af2c")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -69073,6 +73011,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "825c0729-b06c-4a2a-9e39-cc35879ad88a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -69224,6 +73173,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c068a4c3-f7d2-4064-bc42-0b0fa4d33b45")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/2befae14-4ac7-5cb0-a3ec-ff4a6f80db3a")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -69369,6 +73329,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 1206"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8ccf0bf3-c483-4e9c-8e6e-544c4076bb70")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -69520,6 +73491,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1defb630-a769-4d62-839c-797a72cbc9aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/dbe4a31b-841a-5687-a174-afb20ae4f8bc")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -69665,6 +73647,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic 0603 LED, blue"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "49160f4b-3f9f-4e4e-bca9-bbefcb3fdef2")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -69854,6 +73847,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AMS1117-3.3"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ac5a90b6-e6a9-4d0f-b352-9dd4203204b4")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -70121,6 +74125,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5217ef18-229f-4f4c-8889-693a796c6bf9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cf4df207-0a6c-5b50-8537-19f8b1b61dc9/baa7748a-0215-534a-afce-01751601cadf")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -70266,6 +74281,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "767edda4-4cc3-45f3-8c9e-aaf22ca29ab6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -70417,6 +74443,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3b5efd33-7393-4c88-87b7-75efd6d67d58")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/fc6f76e4-d5ca-546a-9fdb-dcd0087a086c/20dab08e-210e-58c0-ae6f-9e81816b3e96")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -70562,6 +74599,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ac0b5cfc-167a-45be-b3de-769afe158f2b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -70821,6 +74869,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "80e813a0-7661-4985-af10-1770f4c33484")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/c584988c-ba91-5737-a448-78b6d4fb5ab9")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -70966,6 +75025,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "49357aa4-29de-48b0-be20-0b52e0aeb275")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -71117,6 +75187,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7c3c8cb0-52bd-4f4d-999e-b75d430ed266")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/b6d98084-fc04-5534-9026-999783f5cd96")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -71262,6 +75343,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "89ae3c94-c13e-4361-a1ad-57a35ef2fd6f")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -71413,6 +75505,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "6529bcad-a78e-4c31-836d-3bcaea6ba048")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/cb450125-f6a5-5d55-914d-2e8bb41c91e0")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -71558,6 +75661,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f5426c3f-0b57-4cd3-9e1f-3772f08baf7b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -71709,6 +75823,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7f716822-ba97-486d-b249-fc228b9bb184")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/e92c9889-2a10-5115-bca9-91a547719f90")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -71854,6 +75979,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "SRP5030T-3R3M (check: saturation current at least 3 A)"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bf023b17-1a93-4820-b9da-bcd5bcded1bc")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -72154,6 +76290,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 1210"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "60248a5d-005f-40cf-8319-fe2fd903570d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/81ce057f-288a-530c-9d9f-0898dd967121/ccf62a93-7c59-52c5-bcdf-ecc2bfded886")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -72299,6 +76446,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "891de1a9-7f8d-4749-95ca-899822baafc8")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -72450,6 +76608,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3c25edd2-23c4-4d9b-8720-04416e65e299")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/833668ea-ceac-529f-9ebc-9e01ac17ef50")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -72595,6 +76764,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "TL074CDR"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3ae0b301-8bac-4dd5-85be-8d6d4d6e90cd")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -73004,6 +77184,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d9d4fcc3-42d5-438a-8489-20ea36d5acb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/6fcbae77-4de9-53bb-b66c-e616b9cef786")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -73152,6 +77343,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3a1f411c-6e41-48a5-88f4-444b472b9a9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9e4f6032-c980-5b07-9e3c-91a73787021c/b0fef9d7-fb89-5505-bb80-5a4de2097322")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -73297,6 +77499,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "LT3045EDD#PBF"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "db7b6241-d94f-42a6-9db8-8ed4a482a20a")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -73711,6 +77924,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2adc9374-a21a-4cc8-a4a2-a7027058823c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/4e73f826-85e6-50bf-953d-70dd1617c30b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -73856,6 +78080,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7d2c82b2-c566-423b-8796-209ce0be7cab")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -74007,6 +78242,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "483cd66a-011e-4a3f-af02-f7f6404bb2f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/cafb54b3-d466-5c81-8f02-05b2f0252885/cb14c59b-0c83-5039-91e7-5ef46c65d88e")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -74152,6 +78398,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "988ea7cf-7dea-4b85-89ac-caa744572dcd")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -74520,6 +78777,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "STM32G431CBT6"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c1e755d8-ac3f-41ac-b997-779666b6e3a3")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -75301,6 +79569,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "57258c63-cbf5-4997-8ea0-cea34e641f13")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/9c5af41b-03a3-5942-85d1-7a7d0556ef1b/63bd0c6c-ea5f-5183-acb0-7c6b1a4c885b")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -75557,6 +79836,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f47464db-376d-4c06-a0d9-f605e055da23")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/6478c049-5e8b-5afb-a04d-991895ec069e/07f3644b-2845-57ee-b3b8-7d6560b6f7de")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -75702,6 +79992,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "172447b7-c6d7-4f80-90a4-c0fdb0065f5b")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -75853,6 +80154,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thick film, 1 %, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "3cfcfeed-3890-4c3d-bc09-6646760e7a5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/d92f12e0-80ff-5e5a-a66f-b6ece97a7056/65b822cf-93e2-5e2f-8ea7-4baeb6f124e2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -75998,6 +80310,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2daa7a27-770f-4410-911f-ac972eea12d6")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -76369,6 +80692,17 @@
 				)
 			)
 		)
+		(property "Part" "AO3401A"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "be7d21cb-bc1d-4d39-87a2-88ef465706a2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/636c3dd8-4b9a-56fe-aafe-c94543dffd0e/4104fea3-3e9c-5eea-8d97-c7881715abbd")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -76729,6 +81063,17 @@
 				)
 			)
 		)
+		(property "Part" "B3U-1000P"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "aaeed5da-35ce-406f-99e2-8bbf8c166f25")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/00b3dc9b-b580-5901-b430-57cff4d4f6be/f4c79085-ab5d-5e48-8dd0-146c7da142b5")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -76984,6 +81329,17 @@
 				)
 			)
 		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "542cd39a-5ef2-439c-8068-3db9baac26e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/19abfc59-dc89-57d5-a4a8-9bbfdfedbc26/f034b9f6-79fa-5dad-b521-f813bb956ae2")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -77121,6 +81477,17 @@
 				(font
 					(size 1.27 1.27)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "1N5819HW"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5258dfe2-1102-42af-bb12-5fdee7f17444")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -77410,6 +81777,17 @@
 				)
 			)
 		)
+		(property "Part" "generic thin film, 0.1 %, 25 ppm/K, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "c08f781b-6e23-4927-ab21-df13515af8e7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/979082eb-c628-55f7-bbe0-d4641c8739e7/526e582f-fc2e-5723-bbd0-7b71be1c8291")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -77555,6 +81933,17 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
+				)
+			)
+		)
+		(property "Part" "generic ceramic X7R or X5R, 25 V, 0402"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "633b9bb6-03a8-4a57-9ad2-fba2214cd8e0")
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -77709,6 +82098,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Part" "generic PinSocket 1x05 P1.27mm Vertical, gold plated; mating height to suit the chip board headers"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "246fe57d-d5b5-451b-a861-4beca4d0503d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(path "/15cd44d0-a476-5a2b-922b-d4426cae2d58/312d4e09-a6dc-51c4-b3c1-139ba7f2450b")
@@ -78022,6 +82422,17 @@
 				(justify mirror)
 			)
 		)
+		(property "Part" "generic PinSocket 1x01 P1.27mm Vertical, gold plated; mating height to suit the chip board headers"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "89b501f2-09b7-4db9-9467-a462bcd00ccb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/15cd44d0-a476-5a2b-922b-d4426cae2d58/5d1008c8-3326-59cf-878c-7c09b9ad04dd")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
@@ -78275,6 +82686,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Part" "generic PinSocket 1x05 P1.27mm Vertical, gold plated; mating height to suit the chip board headers"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "1494684a-6b35-43e6-a85f-2355490f1db9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(path "/15cd44d0-a476-5a2b-922b-d4426cae2d58/ac29d025-21dd-5943-81e0-4e8bb5f3bace")
@@ -78586,6 +83008,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Part" "generic PinSocket 1x09 P1.27mm Vertical, gold plated; mating height to suit the chip board headers"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "db1f4639-f64c-41ef-8448-8b2b17c96330")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(path "/15cd44d0-a476-5a2b-922b-d4426cae2d58/76c4e3d7-de07-52b0-8bc4-4b2ab32d9094")
@@ -78933,6 +83366,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Part" "generic PinSocket 1x09 P1.27mm Vertical, gold plated; mating height to suit the chip board headers"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "6207a333-0330-407a-a3e6-f8f7cc435133")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(path "/15cd44d0-a476-5a2b-922b-d4426cae2d58/c34bcda4-24c7-5740-a164-625bc58d9729")

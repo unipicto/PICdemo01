@@ -50,6 +50,12 @@ pt = lambda x, y: VECTOR2I(mm(x), mm(y))
 nets = {}
 
 
+def set_part(fp, p):
+    """The schematic's ordering field, hidden, so the board and schematic stay equal (rule check: schematic parity)."""
+    fp.SetField("Part", circuit.part_number(p).replace('"', "'"))
+    fp.GetField("Part").SetVisible(False)
+
+
 def net(name):
     if name not in nets:
         nets[name] = pcbnew.NETINFO_ITEM(board, name)
@@ -99,6 +105,7 @@ for p in circuit.parts:
         if pin[6]:
             kicad_name[pin[6]] = pad_net[(p["ref"], pin[1])]
     fp.SetReference(p["ref"]); fp.SetValue(p["value"]); fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    set_part(fp, p)
     first = min({pin[0] for pin in pins} - {0} or {1})
     fp.SetPath(pcbnew.KIID_PATH("/%s/%s" % (kisym.uid("sheet", p["group"]), kisym.uid(p["ref"], first))))
     fp.Reference().SetLayer(pcbnew.F_Fab); fp.Reference().SetTextSize(VECTOR2I(mm(0.5), mm(0.5))); fp.Reference().SetTextThickness(mm(0.08))
