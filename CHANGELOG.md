@@ -6,6 +6,9 @@ board's copper is at least a minor version.
 
 ## [Unreleased]
 
+### Added
+- `SECURITY.md`: scope, supported versions and private reporting through GitHub.
+
 ## [0.1.1] - 2026-12-12
 
 ### Fixed
