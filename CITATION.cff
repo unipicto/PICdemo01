@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use or adapt this demonstrator, please cite it as below."
 title: "PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation"
 version: 0.1.1
+doi: 10.5281/zenodo.25135742
 authors:
   - name: UniPicto
 repository-code: "https://github.com/unipicto/PICdemo01"
