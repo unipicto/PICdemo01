@@ -93,6 +93,6 @@ put the measured value into `demo_params.py` and re-run `link_sim.py`.
 - "USB DEBUG": the on-board probe. It gives single-wire debug access and a serial port to the
   controller's processor. It is powered from the board, so the 12 V supply must be on.
 - "USB TARGET": the controller's own USB port (a second serial port to the same command set).
-- Commands, one per line: `start`, `stop`, `clear`, `status`, `read`, `set <pad> <value>` with currents in mA
+- Full reference: `docs/user_guide.md`. Commands, one per line: `start`, `stop`, `clear`, `status`, `read`, `set <pad> <value>` with currents in mA
   and bias in volts (negative), for example `set GAIN 80`, `set MZT1 -3.5`.
 - After any fault the outputs stay off until `clear`; the set values are erased and must be sent again.

@@ -10,3 +10,6 @@ controller/autoroute.log
 controller/controller.dsn
 controller/controller.ses
 images/_build/
+# vendor data sheets and models fetched for reference: not ours to publish
+docs/DS_*.pdf
+docs/*.zip
