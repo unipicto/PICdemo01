@@ -1,0 +1,9 @@
+{
+  "title": "PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation",
+  "upload_type": "software",
+  "creators": [{"name": "UniPicto"}],
+  "license": "cern-ohl-p-2.0",
+  "description": "<p>A reproducible photonic integrated circuit design flow built with free tools: an indium phosphide transceiver chip layout (two DBR-laser transmitters with Mach-Zehnder modulators and a four-channel receiver), layout checks, RF feed and bond-path field solutions, a chip-to-fibre connector model, a 10 Gb/s link simulation, finite-element thermal, waveguide and electrode checks, a chip board and a controller board in KiCad, Rust firmware and a digital twin.</p><p><strong>Simulated design: all device values are assumed; nothing has been fabricated or measured.</strong></p><p>Licences: hardware design files CERN-OHL-P-2.0 (the licence of this record), code MIT, documents and images CC BY 4.0. LICENSES.md in the archive lists which files fall under which licence.</p>",
+  "keywords": ["photonic integrated circuit", "indium phosphide", "optical transceiver", "open hardware", "link simulation", "finite element analysis", "KiCad", "Nazca Design", "digital twin"],
+  "related_identifiers": [{"identifier": "https://github.com/unipicto/PICdemo01", "relation": "isSupplementTo", "scheme": "url"}]
+}
