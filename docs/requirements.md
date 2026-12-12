@@ -23,7 +23,7 @@ with secondary sources and which are recalled; none has yet been read from the s
 | L8 | Receiver sensitivity at most -14.1 dBm OMA at 1e-12 | receive amplifier on the chip, transimpedance amplifier die | summary: -21.20 dBm, 100 % of sets | simulated |
 | L9 | Stressed sensitivity at most -11.3 dBm OMA | as L8 | summary: -21.58 dBm with this transmitter after fibre (not the standard's stressed-eye test) | simulated |
 | L10 | Link margin at least 0 dB over a 10.9 dB channel | L1 to L8 | summary: 15.81 dB | simulated |
-| L11 | Electrode bandwidth at least 7.2 GHz (own criterion, 0.7 x bit rate) | 1 mm electrode, 50 ohm through line | summary: 8.04 GHz, only 49 % of sets | simulated, marginal |
+| L11 | Electrode bandwidth at least 7.2 GHz (own criterion, 0.7 x bit rate) | 1 mm electrode, 50 ohm through line | summary: 8.04 GHz, only 49 % of sets, with an assumed 0.8 pF junction; `electrode_sim.py` solves 0.37 pF for the assumed stack, 15 GHz | simulated, marginal on the assumed value; the solved value passes |
 | L12 | Receiver overload -1.0 dBm, damage 4.0 dBm, OMA minus TDP at least -2.1 dBm, average receive power -15.8 dBm, at least 5 dB channel loss on a loop-back | - | overload shown for information only; the rest not evaluated by `link_sim.py` | open; hardware C11 |
 | L13 | Bit error ratio 1e-12 measured | external pattern generator and error detector | `docs/app_notes.md` note 2 | hardware C10, C12 |
 
@@ -35,7 +35,7 @@ with secondary sources and which are recalled; none has yet been read from the s
 | C2 | Chip board passes its rule check | `pcb/make_board.py`, `pcb/picdemo01.kicad_dru` | KiCad rule check, 0 violations; CI | checked |
 | C3 | RF bond path: loss at most 1 dB, reflection at most -10 dB to 7.7 GHz | 11 ground wires, short RF wires | `results/bond_transition.txt`: 0.65 dB, -10.7 dB; one hop, run not fully settled | simulated, marginal |
 | C4 | Wire bonds short enough for 25 µm gold wire (about 2.5 mm, workshop practice), loops below 0.2 mm | carrier and finger layout | `pcb/bonds.csv`; DC wires 1.9 to 2.4 mm | simulated, at the limit |
-| C5 | Chip heat (about 0.7 W) held at 25 °C by a cooler of 3 W at 30 K | cooler, AlN carrier | sum of drive currents times assumed voltages | open: no thermal simulation |
+| C5 | Chip held at 25 °C by a cooler of 3 W at 30 K | cooler, AlN carrier, thermistor on the carrier | `thermal_sim.py` (`results/thermal.txt`): 0.61 W into the cooler at the demo currents, 1.58 W at full scale, amplifier die included; cooler current 0.30 A and 0.62 A of 1.5 A | simulated: the cooler has margin; the driven sections run warmer than 25 °C (below) |
 
 ## Controller board
 
@@ -77,5 +77,12 @@ with secondary sources and which are recalled; none has yet been read from the s
 
 - The digital twin runs the modulator at -3 V bias, the link summary at its own quadrature point, so the
   twin reports OMA 5.44 dBm and extinction 10.2 dB against 5.13 dBm and 8.88 dB in the summary.
+- C5: the thermistor is on the carrier, so the loop holds the carrier, not the sections. At the demo
+  currents the gain sections run at 30.0 °C and the amplifiers at 33.5 °C; at full scale the 50 µm front
+  mirrors reach 59 °C (75 mW in 50 µm). Wavelength and threshold follow the section, not the thermistor;
+  the twin's single temperature is the carrier's. Heat values are drive current times an assumed 1.5 V.
+- Facet: `connector_sim.py` and the link budget assume a round 1.5 µm mode at the chip facet; for the
+  assumed stack `waveguide_sim.py` gives 1.27 x 0.51 µm, a 2.1 dB mismatch the budget leaves out
+  (0.9 dB with a lens designed for a 0.85 µm spot). Not yet carried into `link_sim.py`.
 - B5: the ±0.01 K requirement predates the firmware; either the requirement is relaxed to ±0.1 K (enough
   for a 0.1 nm/K laser: 0.01 nm) or the loop is tuned and the window tightened at bring-up.

@@ -1,0 +1,27 @@
+# Waveguides (waveguide_sim.py)
+
+Generic InP stack, assumed (see the file header). 1550 nm, TE-like modes.
+
+| Guide | Width | n_eff TE0 | First-order mode | Mode radius x, y (1/e^2) |
+|---|---|---|---|---|
+| shallow | 3.0 um | 3.2597 | guided, 3.237 (multimode) | 1.27 um, 0.51 um |
+| deep | 1.5 um | 3.2272 | leaks away (single-mode) | 0.55 um, 0.51 um |
+
+| Guide | Radius | Bend loss per 90 deg |
+|---|---|---|
+| shallow | 100 um | 0.515 dB |
+| shallow | 150 um | 0.014 dB |
+| shallow | 200 um (PDK minimum) | < 0.001 dB (solver floor) |
+| shallow | 300 um | < 0.001 dB (solver floor) |
+| shallow | 500 um | < 0.001 dB (solver floor) |
+| deep | 30 um | 0.001 dB |
+| deep | 50 um | < 0.001 dB (solver floor) |
+| deep | 75 um (PDK minimum) | < 0.001 dB (solver floor) |
+| deep | 100 um | < 0.001 dB (solver floor) |
+| deep | 150 um | < 0.001 dB (solver floor) |
+
+## Facet: the shallow mode against a round Gaussian spot
+
+- connector_sim.py assumes a 1.5 um mode-field radius: coupling 61.6 % (2.10 dB).
+- Best round spot 0.85 um: 80.6 % (0.94 dB); the mode is 1.27 x 0.51 um, so a round spot cannot match it fully.
+- Bend loss at the PDK minimum radius: shallow < 0.001 dB (solver floor), deep < 0.001 dB (solver floor) per 90 deg.

@@ -27,7 +27,7 @@ sheet could be fetched; `docs/controller.md` lists what could not be checked.
 | RF termination, 2 channels | external 50 Ω load on each "RF out" connector (the electrode is a through line) | electrode model |
 | Slow photodiode read-out, 5 inputs (2 monitors, receiver photodiodes 2 to 4) | 1 µA to 2.5 mA, pad held at -2.5 V; the absorbers are grounded, the test photodiode is for a probe station | launch power |
 | Fast receiver, 1 lane (PD1) | transimpedance amplifier die on the carrier, input noise at most 14 pA/√Hz, 7.5 GHz; PD2 to PD4 are read at DC | receiver model |
-| Temperature control | 25 to 45 °C set point, ±0.01 K, 1.5 A bidirectional | about 0.7 W chip heat |
+| Temperature control | 25 to 45 °C set point, ±0.01 K, 1.5 A bidirectional | chip heat 0.5 W at the demo currents, 1.5 W at full scale (`results/thermal.txt`) |
 | Track-resistance test R1-R2 | on a probe station, 4-wire; not driven by the controller | layout |
 | Host link | USB, text commands; no signal processing of the 10 Gb/s data on the board | - |
 
@@ -164,7 +164,10 @@ Limits of rev B, stated plainly:
 
 - The receive path was redesigned (amplifier before the demultiplexer); the simulated sensitivity now
   passes (`results/summary.md`), on assumed device values.
-- No thermal simulation: the 0.7 W heat load is a sum of drive currents times assumed voltages.
+- Thermal: `thermal_sim.py` solves chip, amplifier die and carrier in 3D on an ideal cooler face, with an
+  assumed ridge shape, perfect solder joints and heat = drive current x 1.5 V; the cooler is the twin's
+  assumed model. Waveguides (`waveguide_sim.py`) and the modulator junction (`electrode_sim.py`) use a
+  generic InP stack, as the demo PDK publishes none; no bond pads in the junction capacitance.
 - Circuit simulation covers one 150 mA and one 20 mA current source, their switch-on, and the cooler
   set-point network, with generic part models (`controller/spice_check.py`); not the cooler driver's own
   current loop, the supply falling, or the bias amplifiers.

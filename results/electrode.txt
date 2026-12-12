@@ -1,0 +1,14 @@
+# Modulator electrode (electrode_sim.py)
+
+Assumed stack as in waveguide_sim.py; deep ridge 1.5 um, undoped core 0.5 um, 1 mm long.
+
+| Quantity | Value |
+|---|---|
+| Capacitance per length | 375 pF/m (parallel plate alone 343 pF/m) |
+| Junction capacitance, 1 mm | 0.37 pF (link_sim assumes 0.80 pF, corners 0.5 to 1.2) |
+| As a line: impedance, RF index | 22.5 ohm, 2.53 |
+| Electrode length / RF wavelength at 7.7 GHz | 0.065 (lumped is fair below about 0.1) |
+| Electrode 3 dB bandwidth, link model | 8.04 GHz with the assumed C, 15.07 GHz with the solved C |
+
+- LOWER than the link model's range (0.5 to 1.2 pF): its 0.8 pF is conservative for this stack; kept until measured.
+- OK: 1 mm electrode short enough to treat as lumped at 7.7 GHz.

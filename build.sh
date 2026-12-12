@@ -4,6 +4,7 @@
 #   ./build.sh board   board, carrier, bond list, fabrication files, drawings, 3D (needs KiCad 10, KLayout, FreeCAD)
 #   ./build.sh controller   controller schematic and its check, firmware tests (needs KiCad 10, cargo); add ROUTE=1 to place and route the board (about 12 minutes)
 #   ./build.sh images       stacked-board renders, block diagram, hero and social preview (needs KiCad, FreeCAD, Blender; about 4 minutes)
+#   ./build.sh fem          heat in chip and carrier, waveguide modes and bends, modulator capacitance (femwell, scikit-fem, gmsh in .venv; about 15 minutes)
 #   ./build.sh fields       3D field check of the bond transition (needs openEMS, see pcb/bond_fieldcheck.py; about 10 minutes)
 #   ./build.sh         chip and board
 # Tool locations: override KICAD, KLAYOUT, FREECAD, BLENDER, PY.
@@ -23,6 +24,11 @@ if [ "${1:-chip}" = chip ]; then
       -rd lyp="$("$PY" -c "import nazca, os; print(os.path.dirname(nazca.__file__).replace(os.sep, '/'))")/demofab/demofab_klayout_colors.lyp" | tail -1
   "$PY" link_sim.py | tail -1
   "$PY" twin.py | tail -1
+fi
+if [ "${1:-}" = fem ]; then
+  "$PY" thermal_sim.py | tail -3
+  "$PY" waveguide_sim.py | tail -4
+  "$PY" electrode_sim.py | tail -3
 fi
 if [ "${1:-board}" = board ]; then
   "$KICAD/python" pcb/make_board.py | tail -1

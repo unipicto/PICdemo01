@@ -57,7 +57,7 @@ nominal parameter set, per lane, against IEEE 802.3 Clause 52 (10GBASE-E) limits
 | Eye mask, back to back | 78 % margin (no noise or jitter) | no hits | pass |
 | Dispersion and eye-closure penalty, 40 km | 0.5 dB | at most 3.0 dB | pass |
 | Same transmitter, by error ratio: sensitivity change from 40 km of fibre | -0.5 dB (a gain) | - | info |
-| Modulator electrode bandwidth | 8.0 GHz | at least 7.2 GHz (own criterion) | pass, 49 % of random parameter sets |
+| Modulator electrode bandwidth | 8.0 GHz | at least 7.2 GHz (own criterion) | pass, 49 % of random parameter sets; with the junction capacitance solved by `electrode_sim.py` (0.37 pF, not 0.8 pF) 15 GHz |
 | Receiver sensitivity (OMA) | -21.2 dBm | at most -14.1 dBm | pass |
 | Link margin over a 10.9 dB channel | 15.8 dB | at least 0 dB | pass |
 | RF bond path, to 7.7 GHz (3D field solution, board-to-carrier hop) | loss 0.65 dB, reflection -10.7 dB | 1 dB, -10 dB | at the limit: passes narrowly in a run that did not fully settle |
@@ -88,6 +88,24 @@ assumed. `results/twin.txt` has the commands, replies and figures.
 
 ![Digital twin](results/twin.png)
 
+## Heat, waveguides and electrode
+
+Three finite-element checks (femwell, scikit-fem, gmsh), all on assumed cross-sections because the demo PDK
+publishes none; `./build.sh fem` runs them.
+
+- `thermal_sim.py`: chip, amplifier die and carrier in 3D. The thermistor sits on the carrier, so the loop
+  holds the carrier: at the demo currents the gain sections run at 30 °C and the amplifiers at 33.5 °C; at
+  full scale the front mirrors reach 59 °C. The cooler needs 0.30 A and 0.62 A of its 1.5 A.
+- `waveguide_sim.py`: the deep guide is single-mode, the 3 µm shallow guide carries a second mode; both are
+  lossless in bends at the PDK's minimum radii. The facet mode is 1.27 x 0.51 µm, not the round 1.5 µm the
+  connector model assumes: 2.1 dB the link budget does not yet include.
+- `electrode_sim.py`: the 1 mm junction is 0.37 pF, under the 0.8 pF the link model assumes, so its 8 GHz
+  electrode bandwidth is pessimistic (15 GHz with the solved value); 1 mm is short enough to treat as lumped.
+
+![Heat in chip and carrier](results/thermal.png)
+
+![Waveguide modes, bends and facet](results/waveguides.png)
+
 ## Gallery
 
 All rendered from the design files by `./build.sh images`; nothing here is a photograph.
@@ -114,6 +132,7 @@ The USB-C sockets in the 3D views are plain stand-in shells: KiCad's library has
 | `demo_params.py` | Every simulation parameter with range and source, and the reference limits |
 | `link_sim.py` | Device curves, eye diagrams, bit error curves, link budget, tolerance run |
 | `twin.py` | Digital twin: firmware control logic in the loop with board and chip models |
+| `thermal_sim.py`, `waveguide_sim.py`, `electrode_sim.py` | Finite-element checks: heat, waveguide modes and bends, modulator capacitance |
 | `docs/user_guide.md` | Quick start, command reference, faults, board facts |
 | `docs/requirements.md` | Every requirement, where the design meets it and what verifies it, with the open ones |
 | `docs/app_notes.md` | Laser power curve and tuning; error ratio over a fibre link; testing firmware in the twin |
@@ -145,7 +164,11 @@ The USB-C sockets in the 3D views are plain stand-in shells: KiCad's library has
 | FreeCAD 1.1 | 3D assembly | LGPL |
 | openEMS 0.37 | 3D field solution of the bond path | GPL |
 | Freerouting 2.6 (needs Java 25) | routes the controller board | GPL |
-| Rust (cargo) | firmware tests | MIT / Apache-2.0 |
+| Rust (cargo) with Embassy | firmware and its tests | MIT / Apache-2.0 |
+| probe-rs | flashing and debugging through the on-board probe | MIT / Apache-2.0 |
+| ngspice (KiCad's) | circuit checks of the controller | BSD-style |
+| femwell 0.1, scikit-fem, gmsh | heat, waveguide modes and bends | GPL-3.0, BSD, GPL |
+| Blender 5 | renders of the boards and the chip | GPL |
 | Autodesk Fusion (optional) | native 3D file of the assembly, through its MCP server | proprietary |
 
 ## Run it
@@ -158,6 +181,7 @@ klayout_app -b -r klayout_check.py -rd gds=<full path>/inp_blocks.gds -rd lyp=<f
 .venv/Scripts/python connector_sim.py
 .venv/Scripts/python link_sim.py
 .venv/Scripts/python twin.py                       # needs cargo: builds the firmware's control logic for the PC
+.venv/Scripts/python thermal_sim.py               # about 1 minute; waveguide_sim.py about 10, electrode_sim.py seconds
 .venv/Scripts/python controller/spice_check.py     # needs KiCad's ngspice.dll (or set NGSPICE to its path)
 <KiCad>/bin/python pcb/make_board.py                # KiCad's own Python; then kicad-cli pcb drc and the exports
 <FreeCAD>/bin/freecadcmd pcb/assembly.py

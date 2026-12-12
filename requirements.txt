@@ -2,4 +2,5 @@ numpy
 scipy
 matplotlib
 pyserial          # tools/picdemo.py only
+femwell           # thermal_sim.py, waveguide_sim.py (GPL-3.0); brings scikit-fem, gmsh, shapely
 # nazca-design 0.6.1 is not on PyPI: install the wheel/zip from https://nazca-design.org (AGPL-3.0)
