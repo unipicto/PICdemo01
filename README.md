@@ -54,10 +54,17 @@ nominal parameter set, per lane, against IEEE 802.3 Clause 52 (10GBASE-E) limits
 | Extinction ratio | 8.9 dB | at least 3 dB | pass |
 | Eye mask, back to back | 78 % margin (no noise or jitter) | no hits | pass |
 | Dispersion and eye-closure penalty, 40 km | 0.5 dB | at most 3.0 dB | pass |
+| Same transmitter, by error ratio: sensitivity change from 40 km of fibre | -0.5 dB (a gain) | - | info |
 | Modulator electrode bandwidth | 8.0 GHz | at least 7.2 GHz (own criterion) | pass, 49 % of random parameter sets |
 | Receiver sensitivity (OMA) | -21.2 dBm | at most -14.1 dBm | pass |
 | Link margin over a 10.9 dB channel | 15.8 dB | at least 0 dB | pass |
 | RF bond path, to 7.7 GHz (3D field solution, board-to-carrier hop) | loss 0.65 dB, reflection -10.7 dB | 1 dB, -10 dB | at the limit: passes narrowly in a run that did not fully settle |
+
+The two fibre rows measure different things. The penalty row compares the eye after 40 km with an
+ideal transmitter's eye, as a conservative estimate. The error-ratio row compares this transmitter with
+itself, with and without the fibre: the fibre improves it, because the modulator's chirp and the fibre's
+dispersion compress the pulses. That holds only on the bias slope the simulation picks; on the other
+slope the same fibre costs 5.9 dB, so the bias slope is a setting to get right at bring-up.
 
 The clause is used as a familiar reference set. The chip is not a 10GBASE-ER device,
 and the limit values have not been read from the standard itself: most agree with a summary

@@ -406,6 +406,11 @@ def main():
     check("Photocurrent swing at overload, amplifier at full gain (information)", overload, "mA")
     check("Receiver sensitivity, OMA, ideal transmitter", sens_ref, "dBm", high=L["rx_sens_oma_max"])
     check("Receiver sensitivity, OMA, this transmitter after fibre", sens_far, "dBm", high=L["rx_stressed_oma_max"])
+    # The eye-closure figure above compares with an ideal transmitter; this one is the same transmitter with and
+    # without the fibre, by error ratio. Negative: the fibre compresses the chirped pulses (bias slope chosen for it).
+    shape_b2b = np.abs(e) ** 2
+    sens_b2b = sensitivity_oma(p, shape_b2b / shape_b2b.mean(), b2b["oma"] / b2b["avg"])
+    check("Sensitivity change from the fibre, same transmitter, by error ratio", sens_far - sens_b2b, "dB")
     check("Link margin over a %.1f dB channel" % L["channel_loss"], launch_oma - L["channel_loss"] - sens_far, "dB", low=0)
 
     with open(os.path.join(OUT, "summary.md"), "w", encoding="utf-8") as fh:

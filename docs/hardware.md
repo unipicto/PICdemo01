@@ -165,5 +165,7 @@ Limits of rev B, stated plainly:
 - The receive path was redesigned (amplifier before the demultiplexer); the simulated sensitivity now
   passes (`results/summary.md`), on assumed device values.
 - No thermal simulation: the 0.7 W heat load is a sum of drive currents times assumed voltages.
-- No circuit simulation of the current sources, the cooler loop or the switch-on behaviour.
+- Circuit simulation covers one 150 mA and one 20 mA current source, their switch-on, and the cooler
+  set-point network, with generic part models (`controller/spice_check.py`); not the cooler driver's own
+  current loop, the supply falling, or the bias amplifiers.
 - The reference limits are not yet checked against the standard's text. Most agree with a summary from secondary sources (module datasheets, a test procedure); RIN, the eye mask and the error ratio are still from memory.
