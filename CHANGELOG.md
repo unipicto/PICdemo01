@@ -6,7 +6,7 @@ board's copper is at least a minor version.
 
 ## [Unreleased]
 
-## [0.1.0] - first public version
+## [0.1.0] - 2026-12-12
 
 Simulated design only: nothing has been fabricated or measured.
 
