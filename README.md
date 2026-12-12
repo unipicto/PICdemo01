@@ -29,6 +29,8 @@ What is finished and what is not:
 
 ![System block diagram](images/block_diagram.png)
 
+![How the chip works: light paths in 3D](images/chip_3d.png)
+
 ## The chip
 
 ![Chip layout](inp_blocks.png)
@@ -116,7 +118,7 @@ The USB-C sockets in the 3D views are plain stand-in shells: KiCad's library has
 | `docs/requirements.md` | Every requirement, where the design meets it and what verifies it, with the open ones |
 | `docs/app_notes.md` | Laser power curve and tuning; error ratio over a fibre link; testing firmware in the twin |
 | `tools/picdemo.py` | Python access to the board: any command, or a current sweep logged to CSV |
-| `images/` | Scripts for the stacked-board renders, block diagram, hero and social preview, and their output |
+| `images/` | Scripts for the stacked-board renders, the 3D chip view (`export_chip.py`, `render_chip.py`, `chip_post.py`), block diagram, hero and social preview, and their output |
 | `results/` | Plots, `summary.md`, `twin.txt` |
 | `docs/hardware.md` | Requirements, controller choice, architecture, bills of materials, chip board |
 | `docs/controller.md` | Controller board: blocks, programming and debugging, state of the layout, what is not verified |
