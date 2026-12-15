@@ -14,6 +14,8 @@ error curves, a chip board with its thin-film carrier and bond list, a controlle
 with an on-board USB-C programmer and debugger, firmware control logic, and the
 assembly, bring-up and test procedure.
 
+Continued in [PICdemo02](https://github.com/unipicto/PICdemo02): the same chip with a network port, a 10 Gb/s data path and a standard fibre connector.
+
 ![PICdemo01: boards, chip layout, eye diagram and error-ratio curve](images/hero.png)
 
 **This is a teaching demonstrator, not a product design.** The chip is drawn with
