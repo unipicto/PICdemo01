@@ -243,6 +243,9 @@ checks have not been refined to convergence.
 - The chip's field solver is static and 2D. The 3D solution covers one board-to-carrier hop only, without loss.
 - The controller board is autorouted and not reviewed, and unbuilt. Only one current source and the cooler
   set-point are simulated, with generic part models (`controller/spice_check.py`).
+- The cooler is an assumed placeholder. The parts list asks for about 8 x 8 mm, which does not fit the 4.6 mm
+  notch, and its assumed values give 2.2 W at 30 K, short of requirement C5's 3 W.
+  [PICdemo02](https://github.com/unipicto/PICdemo02) 0.3.0 replaces it with a catalogue part.
 - The connector model is paraxial with ideal lenses.
 - The eye diagrams contain no noise or jitter, so mask margins are upper bounds.
 
