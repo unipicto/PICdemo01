@@ -1,7 +1,7 @@
 # PICdemo01: an InP transceiver chip demonstrator, from layout to link simulation
 
 [![check](https://github.com/unipicto/PICdemo01/actions/workflows/check.yml/badge.svg)](https://github.com/unipicto/PICdemo01/actions/workflows/check.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135742.svg)](https://doi.org/10.5281/zenodo.25135742)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25135742-blue)](https://doi.org/10.5281/zenodo.25135742)
 ![status: simulated, not fabricated](https://img.shields.io/badge/status-simulated%2C%20not%20fabricated-orange)
 ![code: MIT](https://img.shields.io/badge/code-MIT-blue)
 ![hardware: CERN-OHL-P-2.0](https://img.shields.io/badge/hardware-CERN--OHL--P--2.0-blue)
