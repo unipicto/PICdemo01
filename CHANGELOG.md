@@ -6,10 +6,13 @@ board's copper is at least a minor version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
 The supply check no longer works from a list kept by hand. A reader's question, whether the thin supply tracks had
 become a rule that runs every time, led to a look at what the rule covers. The check is the one of the successor
 project, with this board's own table. No board's copper changed. `results/spice.txt` gains two rows; no figure in
-it changed.
+it changed: by the rule above that makes this a minor version. The firmware did not change: its crates stay at
+0.1.0 and `firmware/picdemo01-controller.hex` is the image of 0.1.0.
 
 ### Added
 - `SECURITY.md`: scope, supported versions and private reporting through GitHub.
@@ -23,6 +26,12 @@ it changed.
   resistance of the tracks from the sense resistor to the chip board's bond finger, 0.39 to 0.63 ohm against an
   allowance of 1.0 ohm. `controller/spice_check.py` reaches full scale with that 1.0 ohm in series.
 - The check runs in every `./build.sh controller` and in the `check` workflow, not only after a routing run.
+
+### Changed
+- The `check` workflow's token is read-only for all jobs.
+- `README.md` and `CITATION.cff` carry the Zenodo DOI. The README points to PICdemo02, which continues this
+  project, and says that the cooler is an assumed placeholder: the parts list asks for about 8 x 8 mm, which does
+  not fit the 4.6 mm notch, and its assumed values fall short of requirement C5.
 
 ### Fixed
 - `check_supply.py` did not judge the copper between a source and a load closer than 3 mm, and rounded its readings
