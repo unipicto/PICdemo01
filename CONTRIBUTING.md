@@ -39,6 +39,8 @@ stage with the tools in their default places.
    - `python tools/picdemo.py --selftest`
    - `python link_sim.py` and confirm `results/summary.md` has no FAIL
    - KiCad rule checks (`kicad-cli pcb drc`, `kicad-cli sch erc`) at zero for any board you touched
+   - `controller/check_supply.py` with KiCad's Python, for the controller. A net you put in a supply class needs a
+     row in the script's table or a stated reason, or the check fails.
 3. Add a line to `CHANGELOG.md` under "Unreleased". If a number in `results/` changed,
    say by how much and why.
 4. Keep documents plain: describe parts by function ("a USB-C debug probe"), and put part

@@ -43,6 +43,11 @@ jobs:
       - run: kicad-cli sch erc --severity-all --exit-code-violations -o /tmp/erc.rpt controller/controller.kicad_sch
       - run: kicad-cli pcb drc --severity-all --exit-code-violations -o /tmp/drc.rpt pcb/picdemo01.kicad_pcb
       - run: kicad-cli pcb drc --severity-all --schematic-parity --exit-code-violations -o /tmp/drc_c.rpt controller/controller.kicad_pcb
+      # the controller's high-current paths: every net its project file puts in a supply class, by copper width,
+      # temperature rise and vias; its current sources by track resistance too (the script needs numpy beside KiCad's Python)
+      - run: python3 -c "import numpy" || (apt-get update -qq && apt-get install -y -qq python3-numpy)
+      - run: python3 controller/check_supply.py
+      - run: if python3 controller/check_supply.py controller --drop VNEG; then echo "a supply net without a row passed"; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: reports, path: /tmp/*.rpt}

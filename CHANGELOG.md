@@ -6,8 +6,34 @@ board's copper is at least a minor version.
 
 ## [Unreleased]
 
+The supply check no longer works from a list kept by hand. A reader's question, whether the thin supply tracks had
+become a rule that runs every time, led to a look at what the rule covers. The check is the one of the successor
+project, with this board's own table. No board's copper changed. `results/spice.txt` gains two rows; no figure in
+it changed.
+
 ### Added
 - `SECURITY.md`: scope, supported versions and private reporting through GitHub.
+- `controller/check_supply.py` takes what it must judge from the design: every net the board's project file puts in a
+  supply class needs a row or a stated reason. It fails on a net without a row, on a class that names no net and on a
+  project file that names no supply class. `check_supply.py controller --drop VNEG` must fail; the workflow runs it.
+- The check holds a worst-case current for each path and estimates the temperature rise of the track and of every
+  via the whole current must pass (IPC-2221; 35 µm copper and 18 µm plating assumed). It fails above 20 K. The
+  committed board passes: tracks at most 11 K, vias at most 8 K.
+- The 11 current sources, which are in no class, are found on the board by their sense nets and judged: heat, and the
+  resistance of the tracks from the sense resistor to the chip board's bond finger, 0.39 to 0.63 ohm against an
+  allowance of 1.0 ohm. `controller/spice_check.py` reaches full scale with that 1.0 ohm in series.
+- The check runs in every `./build.sh controller` and in the `check` workflow, not only after a routing run.
+
+### Fixed
+- `check_supply.py` did not judge the copper between a source and a load closer than 3 mm, and rounded its readings
+  up by one 0.05 mm step. `TEC_LX1` and `TEC_LX2` were given as 0.80 mm and are 0.50 mm and 0.60 mm. All still pass.
+- Three supply nets were never measured (`VQB`, `VQC`, `VNEG`), and the current sources' rail was measured to the
+  amplifiers' supply pins, not to the sense resistors that carry its current. All pass on the committed board.
+
+### Open
+- The current sources' feedback is tapped 7 to 25 mm along the track that carries the load current, so that copper
+  adds to the sense resistor: the set current is up to 0.63 % low on the 150 mA sources, inside the 2 % of bring-up
+  step B10 and six times the resistor's 0.1 %. Reported by the check, not judged; the remedy needs a new routing run.
 
 ## [0.1.1] - 2026-12-12
 
