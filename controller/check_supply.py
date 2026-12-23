@@ -28,12 +28,14 @@ and the socket to the chip board's bond finger, every track of the three nets is
 path itself; vias left out) and must stay under TRACK_OHM, the resistance controller/spice_check.py puts in series
 with its load. The second table also gives the track that carries the load current between the sense resistor's pad
 and the point where the feedback tap leaves it: that copper adds to the sense resistor, and may add TAP_PCT at most
-(touchup.py lays each tap its own track; TAP_LEFT names a tap it found no way for, with that tap's own limit). The last column is the same on the rail side: the voltage along the rail
+(touchup.py lays each tap its own track). The last column is the same on the rail side: the voltage along the rail
 between the reference resistor's pad and the sense resistor's pad with every source of the rail at full scale, an
-offset that also moves with the other sources. It is reported, not judged.
+offset that also moves with the other sources. It is held to TAP_PCT of full scale too, either way (touchup.py
+gives each reference resistor its own track, and leads the rail past its pad where the rail passes through it).
 
 Prints the tables; exits 1 if a supply-class net has no row, if a path is below its width, if its track or one of
-those vias warms by more than RISE, if a source's tracks come to more than TRACK_OHM, or its tap adds more than TAP_PCT.
+those vias warms by more than RISE, if a source's tracks come to more than TRACK_OHM, or its tap or its rail adds more
+than TAP_PCT.
 """
 import collections
 import fnmatch
@@ -56,8 +58,7 @@ SIGNAL = ("Default",)                                     # the class that is no
 RHO = 0.0172                                              # copper, 1.72e-8 ohm m: ohm = RHO x mm / (mm x um)
 DAC_FULL_SCALE, MIRROR = 2.5, 4.99 / 10.0                 # as in circuit.py: full scale = 2.5 V x 0.499 / sense resistor
 TRACK_OHM = 1.0                                           # allowed between a sense resistor and the chip; spice_check.py tests with it
-TAP_PCT = 0.1                                             # most that copper shared by load and feedback tap may add to a sense resistor, %: its tolerance
-TAP_LEFT = {"PHASEb": 0.15}                               # a tap touchup.py found no way for, with the most it may add: 0.13 % here, 26 uA at full scale
+TAP_PCT = 0.1                                             # most that copper shared with a load may add to a sense resistor, on the tap's side and on the rail's, %: its tolerance
 RAILS = {"VQA": "U3.10", "VQB": "U4.10", "VQC": "U5.10"}  # the current sources' rails: output pin of each regulator
 # Per board: file; rows of net, source pad, load pads, required width (None: report only), worst-case current in A
 # (None: not judged); nets in a supply class that need no row, each with its reason.
@@ -67,7 +68,7 @@ BOARDS = {
         ("V5", "L1.2", ("U33.9", "U33.11", "U33.18", "U33.20", "U33.1"), 0.5, 1.0),   # cooler driver feed: 1.5 A at up to 3 V, from 5 V
         ("TEC_LX1", "L3.1", ("U33.19", "U33.21", "U33.23"), 0.8, 1.5),               # the cooler driver's limit (circuit.py)
         ("TEC_LX2", "L4.1", ("U33.6", "U33.8", "U33.10"), 0.8, 1.5),
-        ("TEC_CS", "L3.2", ("R168.1",), 0.5, 1.5),               # hemmed in on both sides: touchup.py finds no room to widen it
+        ("TEC_CS", "L3.2", ("R168.1",), 0.8, 1.5),
         ("TEC+", "R168.2", ("J6.1", "J6.2"), 0.5, 1.5),
         ("TEC-", "L4.2", ("J6.3", "J6.4"), 0.5, 1.5),
         # 12 V input, estimated: 5 V rail 1.0 A and 6.5 V rail 1.5 A (current sources at full scale 0.99 A, the rest about
@@ -394,7 +395,7 @@ if SOURCES:
         assert float(re.search(r"^TRACK_OHM = ([\d.]+)", f.read(), re.M).group(1)) == TRACK_OHM, "spice_check.py tests the sources with another track resistance"
     chip = pcbnew.LoadBoard(glob.glob(os.path.join(HERE, "..", "pcb", "picdemo*.kicad_pcb"))[0])
     ohms = lambda b, net: sum(RHO * mm(t.GetLength()) / (mm(t.GetWidth()) * COPPER) for t in b.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T and leaf(t.GetNetname()) == net)
-    print("\n| Source | Full scale, mA | Sense resistor, ohm | Tracks from there to the chip, ohm (at most %g) | Drop in them at full scale, mV | Load-carrying track inside the sense loop, mm | It adds to the sense resistor, %% (at most %g) | Rail between reference and sense resistor, %% of full scale |\n|---|---|---|---|---|---|---|---|" % (TRACK_OHM, TAP_PCT))
+    print("\n| Source | Full scale, mA | Sense resistor, ohm | Tracks from there to the chip, ohm (at most %g) | Drop in them at full scale, mV | Load-carrying track inside the sense loop, mm | It adds to the sense resistor, %% (at most %g) | Rail between reference and sense resistor, %% of full scale (at most %g either way) |\n|---|---|---|---|---|---|---|---|" % (TRACK_OHM, TAP_PCT, TAP_PCT))
     for s in SOURCES:
         parts = ohms(board, leaf(s.net)), ohms(board, s.name), ohms(chip, s.name)
         assert all(parts), "%s: a stretch of its path has no track" % s.name
@@ -402,8 +403,10 @@ if SOURCES:
         print("| %s | %.0f | %g | %.2f | %.0f | %s | %s | %s |" % (s.name, s.amps * 1000, s.ohm, sum(parts), sum(parts) * s.amps * 1000,
               "not traced" if loop is None else "%.1f" % loop[0], "-" if loop is None else "%.2f" % (100 * loop[1] / s.ohm),
               "not traced" if rail is None else "%+.2f" % (100 * rail / (s.amps * s.ohm))))
-        if loop is None or 100 * loop[1] / s.ohm > TAP_LEFT.get(s.name, TAP_PCT):
-            bad.append("%s: its feedback tap %s, at most %g %%" % (s.name, "cannot be traced" if loop is None else "shares copper with the load that adds %.2f %% to the sense resistor" % (100 * loop[1] / s.ohm), TAP_LEFT.get(s.name, TAP_PCT)))
+        if loop is None or 100 * loop[1] / s.ohm > TAP_PCT:
+            bad.append("%s: its feedback tap %s, at most %g %%" % (s.name, "cannot be traced" if loop is None else "shares copper with the load that adds %.2f %% to the sense resistor" % (100 * loop[1] / s.ohm), TAP_PCT))
+        if rail is None or abs(100 * rail / (s.amps * s.ohm)) > TAP_PCT:
+            bad.append("%s: the rail between its reference and its sense resistor %s, at most %g %% either way" % (s.name, "cannot be traced" if rail is None else "moves it by %+.2f %% of full scale" % (100 * rail / (s.amps * s.ohm)), TAP_PCT))
         if sum(parts) > TRACK_OHM:
             bad.append("%s: %.2f ohm of track between its sense resistor and the chip, at most %g" % (s.name, sum(parts), TRACK_OHM))
 if bad:

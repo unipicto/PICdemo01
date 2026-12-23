@@ -6,7 +6,7 @@ board's copper is at least a minor version.
 
 ## [Unreleased]
 
-The open item of 0.2.0 is worked off in copper, with the script of the successor project and this board's own
+The open item of 0.2.0 and what it brought to light are worked off in copper, with the script of the successor project and this board's own
 table. The controller board keeps its revision letter; its fabrication files, 3D model, renders and rule check
 report are new. The board was not routed anew: `controller/touchup.py` was run on the committed board. No result
 in `results/` and no firmware changed. Nothing was built or measured.
@@ -14,38 +14,59 @@ in `results/` and no firmware changed. Nothing was built or measured.
 ### Added
 - `controller/touchup.py`, run at the end of the routing and on the committed board. For each current source it
   gives the feedback tap, and the reference resistor on the rail side, a track of its own to the sense resistor's
-  pad, or lays the load's track anew where the tap finds no way; it widens supply tracks in place, drills vias
-  larger and lays narrow pours beside what is still thin. KiCad's rule check judges every step, a change it objects
-  to is stepped back, and the board file is put back if a finding remains that is not from the script.
-- `controller/check_supply.py` judges the feedback tap: it fails where copper shared by tap and load adds more than
-  0.1 % to a sense resistor, or where a tap cannot be traced. A new column reports the same on the rail side.
+  pad. A tap that finds no way there may join the load's track close to the pad; failing that the load's track is
+  laid anew. Where a net passes through the pad of a reference resistor, or of the cooler driver's sense pin, the
+  net is led past the pad first. The script also widens supply tracks in place, drills vias larger and lays
+  narrow pours beside what is still thin. KiCad's rule check judges every step, a change it objects to is stepped
+  back, and the board file is put back if a finding remains that is not from the script.
+- `controller/check_supply.py` judges the feedback tap and the rail: it fails where copper shared with a load adds
+  more than 0.1 % to a sense resistor on the tap's side, or moves a source by more than 0.1 % of full scale on
+  the rail's side, or where either cannot be traced. On the board of 0.2.0 it finds 10 taps and 3 rails.
 - `EXPORT=1 ./build.sh controller` writes the fabrication files from the board as it is.
 
 ### Fixed
 - `check_supply.py` traced a current source's tap without regard to the copper layer: a track that passes under a
   surface pad on the other side counted as joined to it. On the board of 0.2.0 one source read 0.03 % low
   (`SOA` 0.50 %, is 0.53 %). Vias now join the layers, and a pad joins only what lies on its own side.
+- `controller/relay.py` could lay two vias of one net on the same spot where two re-laid stretches met. The rule
+  check reports that, and `touchup.py` then stops. Seen on the routing run named under Open; the committed
+  board has no such via. The fix was tried on that run's board, not by a new routing run.
 
 ### Changed
-- Current sources: tap and load leave the sense resistor's pad on tracks of their own on 10 of 11 sources. The
-  copper they shared added up to 0.63 % to the sense resistor and now adds nothing on those ten. Eight load tracks
-  were laid anew at 0.15 mm; the longest is 32 mm through 4 vias. The tracks from sense resistor to chip come to
-  0.44 to 0.63 ohm of the 1.0 ohm allowed (were 0.39 to 0.63). Five of 11 reference resistors have a track of
-  their own to the sense resistor as well.
-- Cooler and converters: `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node read 0.80 mm and 5 K (were
-  0.50 to 0.60 mm, 8 to 11 K), and the check requires 0.8 mm on them. The 12 V input's single via is of 0.6 mm
-  drill, 4 K (was 0.4 mm, 8 K).
+- Current sources, sense side: tap and load leave the sense resistor's pad on tracks of their own on 10 of 11
+  sources. The copper they shared added up to 0.63 % to the sense resistor and now adds nothing on those ten.
+  `PHASEb`'s tap joins the load's track 12 mm from the pad instead of 25 mm: 0.06 %, was 0.13 %, and inside the
+  limit of 0.1 % that holds for every source. Five load tracks were laid anew at 0.15 mm; the longest is 23 mm
+  through 1 via. The tracks from sense resistor to chip come to 0.44 to 0.64 ohm of the 1.0 ohm allowed (were
+  0.39 to 0.63).
+- Current sources, rail side: 8 of 11 reference resistors have a track of their own to the sense resistor's pad.
+  The rail between the two moved a source by up to 0.34 % of full scale with what the other sources drew, and
+  now by 0.08 % at most. At three of the eight the rail ran through the resistor's pad and was led past it.
+- Cooler: the 1.5 A path of `TEC_CS` no longer runs through the pad of the driver's `CS` pin and under the
+  package. It is 0.80 mm wide and at 5 K (was 0.50 mm, 11 K), on 34 mm of new track through two vias of 0.40 mm
+  drill, and the pin has a track of its own to the 50 mohm sense resistor's pad. Up to 0.2.0 about 8 mohm of the
+  path lay between the pin and the resistor, so the driver read the cooler's current about 16 % high (tracks
+  only, an upper bound) and the cooler's current and its limit would have been low by that much.
+- Converters: `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node read 0.80 mm and 5 K (were 0.50 to
+  0.60 mm, 8 to 11 K). The check requires 0.8 mm on them and on `TEC_CS`. The 12 V input's single via is of
+  0.6 mm drill, 4 K (was 0.4 mm, 8 K).
 - `README.md` says who did the work: designed by an AI agent under the author's direction, who set the goals and the review gates.
 
 ### Open
-- `PHASEb`'s tap still shares 25 mm of track with the load: 0.13 %, 26 µA at full scale. Its sense pad has one way
-  out and the script found no second. The check names it with a limit of its own, 0.15 %.
-- `TEC_CS` stays at 0.50 mm and 11 K at 1.5 A: no room to widen it on either side of the board.
-- Six reference resistors (`DBRf`, `DBRfb`, `DBRrb`, `GAIN`, `SOA`, `SOAb`) sit in a chain on their rail that feeds
-  other parts and were left: an offset of up to 0.21 % of full scale that moves with the other sources' currents.
-  Reported by the check, not judged.
-- The routing chain with `touchup.py` at its end was not run end to end. The tap limit is a hard gate and the
-  script does what the board allows: a new run may fail on a tap it finds no way for.
+- Three reference resistors (`SOA`, `DBRfb`, `DBRrb`) still hang on a rail that passes through their pad: an
+  offset of 0.08, 0.05 and 0.02 % of full scale that moves with the other sources' currents, inside the 0.1 %
+  the check allows. The script found no way to lead the rail past these three pads.
+- No check measures the copper between the cooler driver's sense pins and the sense resistor. A new routing
+  run can bring the error back unseen; the script would lay the pin's track again where it finds a way.
+- New tracks lie 0.10 mm from copper of their own net at the least, 0.15 mm from other nets. The rule check does
+  not look at gaps inside a net; the fabricator has to hold that figure.
+- The routing chain was run once end to end with this version of `touchup.py`, on a copy, and the supply check
+  stopped it: both rails of the current sources came out of the router 0.15 and 0.20 mm wide where 0.5 mm is
+  asked, two new load tracks were 204 and 254 mm long (1.01 and 1.25 ohm of the 1.0 allowed), and four rails
+  stayed at 0.11 to 0.34 %. All 11 taps passed and the rule check was at zero. A run is a different board every
+  time; the limits are hard gates, so a run like that one is repeated, not shipped.
+- `touchup.py` lays a load track of any length where a tap finds no other way; the check's 1.0 ohm is what stops
+  one that is too long.
 - The pictures and the video under `images/` were not rendered again; they show the board before this change.
 
 ## [0.2.0] - 2026-12-22

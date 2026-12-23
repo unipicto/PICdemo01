@@ -53,7 +53,7 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 | `kisym.py`, `make_schematic.py` | writes the 22-page KiCad schematic and asserts that KiCad's netlist equals `circuit.py` |
 | `make_board.py` | places every part and writes the rules: outline keep-outs, track widths per net |
 | `autoroute.py` | routes with Freerouting, imports the result, widens supply tracks, checks widths and plane connections |
-| `relay.py`, `touchup.py`, `check_supply.py` | re-lays and pours the thin stretches of the high-current nets; gives each current source's feedback tap and reference resistor a track of its own to the sense resistor, widens supply tracks and vias in place; measures the copper from each source to each load of every net in a supply class, estimates its temperature rise and that of the vias in the path, and judges the current sources' tracks by resistance and their taps by the copper they share with the load |
+| `relay.py`, `touchup.py`, `check_supply.py` | re-lays and pours the thin stretches of the high-current nets; gives each current source's feedback tap and reference resistor, and the cooler driver's sense pin, a track of its own to the sense resistor, leads a net past such a pad where it passes through it, widens supply tracks and vias in place; measures the copper from each source to each load of every net in a supply class, estimates its temperature rise and that of the vias in the path, and judges the current sources' tracks by resistance, and their taps and rails by the copper they share with a load |
 | `controller.kicad_sch`, `sheets/`, `drawings/schematic.pdf`, `erc.rpt` | schematic, 0 electrical rule violations |
 | `controller.kicad_pcb`, `drc.rpt` | the routed board and KiCad's rule check report |
 | `drawings/placement.pdf`, `drawings/render_top.png`, `drawings/render_bottom.png` | placement drawing and renders |
@@ -81,15 +81,31 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 - Last comes `touchup.py`, for what the router cannot know. A current source is as exact as the voltage across
   its sense resistor, and the router joins a net wherever that is shortest. The script gives the feedback tap of
   each of the 11 sources, and its reference resistor on the rail side, a track of its own to the sense resistor's
-  pad and cuts the old branch; where the tap finds no way, it lays the load's track anew instead. Nothing is cut
-  unless a way is found. It then widens the cooler's switch and sense nets and the 6.5 V converter's switch node
-  to 0.8 mm in place as far as the rule check allows, lays a narrow pour beside what is still thinner, and drills
-  the 12 V input's single via 0.6 mm. On the committed board: 10 of 11 sources re-laid on the sense side (2 by a
-  new tap track, 8 by a new load track of 0.15 mm; the longest, `DBRrb`'s, is 32 mm through 4 vias), 5 of 11
-  reference resistors, 30 mm of track widened to 0.8 mm and 11 mm to 0.6 mm, 25 narrow pours. The committed board
-  is the routing run of 0.1.0 with this script applied to it, not a new run. A new run ends with the script
-  (`autoroute.py`); that chain has not been run end to end since, and a new run may fail the tap limit where a
-  pad is boxed in, as `PHASEb`'s is.
+  pad and cuts the old branch. A tap that finds no way to the pad may join the load's track close to the pad,
+  where that adds 0.05 % at most; failing that the load's track is laid anew, and failing that the tap joins the
+  load's track as close to the pad as it gets. Where the rail passes through a reference resistor's pad on its
+  way to other parts, a track to the sense resistor alone changes nothing: the rail is first led past the pad,
+  as wide as it was, and the pad then hangs on its own track only. The cooler driver's `CS` pin is treated the
+  same way on `TEC_CS`. Nothing is cut unless a way is found, and if the rule check objects to what one of these
+  jobs laid, the step is done again without that job. The script then widens the cooler's switch and sense nets
+  and the 6.5 V converter's switch node to 0.8 mm in place as far as the rule check allows, lays a narrow pour
+  beside what is still thinner, and drills the 12 V input's single via 0.6 mm and the cooler path's new vias
+  0.4 mm. On the committed board, sense side: 5 sources by a new tap track to the pad, `PHASEb` by a tap that
+  joins the load's track 12 mm from the pad, 5 by a new load track of 0.15 mm (the longest, `SOAb`'s, is 23 mm
+  through 1 via). Rail side: 8 of 11 reference resistors, 3 of them with the rail led past the pad on 4 to 23 mm
+  of new 0.5 mm track through vias of 0.25 mm drill (1 K at the rail's 0.42 A). Cooler: 34 mm of new 0.8 mm
+  track past the `CS` pin. Further 21 mm of track widened to 0.8 mm and 11 mm to 0.6 mm, 29 narrow pours.
+  One figure the fabricator has to hold: the new tracks keep 0.15 mm from other nets, but only 0.10 mm from
+  copper of their own net (a tap beside its load track, a reference track beside its rail). The rule check does
+  not look at gaps inside a net, so a bridge there would join tap and load again and no check would see it.
+  With 0.15 mm there too, `PHASEb` loses its way and fails at 0.13 %.
+  The committed board is the routing run of 0.1.0 with this script applied to it, not a new run. A new run ends
+  with the script (`autoroute.py`). One such run was made on a copy with this version, and the supply
+  check stopped it. The router had left the two rails of the current sources 0.15 and 0.20 mm wide where 0.5 mm is
+  asked, and `relay.py` found no wide way for them. `touchup.py` brought all 11 taps to nothing shared and gave the
+  cooler's sense pin its track, but two of its new load tracks came out 204 and 254 mm long, 1.01 and 1.25 Ω
+  against the 1.0 Ω allowed, and only 4 of 11 reference resistors got their track: four rails stayed at 0.11 to
+  0.34 %. Every run is a different board; that one would be thrown away and the routing repeated.
 - The router sometimes squeezes a signal track below the minimum width through a gap that is too small
   (seen in two of four runs). `autoroute.py` brings such pieces (under 1 mm long) up to the minimum;
   KiCad's rule check then fails on clearance, and the answer is another run.
@@ -139,7 +155,7 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
 | TEC_LX2 | L4.1 | U33.6 | 0.80 | 1.50 | 5 | none |
 | TEC_LX2 | L4.1 | U33.8 | 0.80 | 1.50 | 5 | none |
 | TEC_LX2 | L4.1 | U33.10 | 0.80 | 1.50 | 5 | none |
-| TEC_CS | L3.2 | R168.1 | 0.50 | 1.50 | 11 | none |
+| TEC_CS | L3.2 | R168.1 | 0.80 | 1.50 | 5 | 1 x 0.40 mm drill, 7 K |
 | TEC+ | R168.2 | J6.1 | 0.80 | 1.50 | 5 | 1 x 0.40 mm drill, 7 K |
 | TEC+ | R168.2 | J6.2 | 0.80 | 1.50 | 5 | 1 x 0.40 mm drill, 7 K |
 | TEC- | L4.2 | J6.3 | 0.80 | 1.50 | 5 | 1 x 0.40 mm drill, 7 K |
@@ -165,7 +181,7 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
 | DBRf | Q6.3 | J7.3 | 0.15 | 0.05 | 0 | 2 x 0.25 mm drill, 0 K |
 | I_DBRr_S2 | R85.2 | Q8.2 | 0.15 | 0.05 | 0 | 2 x 0.25 mm drill, 0 K |
 | DBRr | Q8.3 | J7.6 | 0.15 | 0.05 | 0 | 4 x 0.25 mm drill, 0 K |
-| I_PHASE_S2 | R94.2 | Q10.2 | 0.15 | 0.02 | 0 | 2 x 0.25 mm drill, 0 K |
+| I_PHASE_S2 | R94.2 | Q10.2 | 0.15 | 0.02 | 0 | 1 x 0.25 mm drill, 0 K |
 | PHASE | Q10.3 | J7.5 | 0.15 | 0.02 | 0 | 1 x 0.25 mm drill, 0 K |
 | I_GAINb_S2 | R103.2 | Q12.2 | 0.15 | 0.15 | 0 | 2 x 0.25 mm drill, 0 K |
 | GAINb | Q12.3 | J9.4 | 0.15 | 0.15 | 0 | 1 x 0.25 mm drill, 0 K |
@@ -173,28 +189,28 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
 | SOAb | Q14.3 | J9.2 | 0.15 | 0.15 | 0 | 2 x 0.25 mm drill, 0 K |
 | I_DBRfb_S2 | R121.2 | Q16.2 | 0.15 | 0.05 | 0 | 2 x 0.25 mm drill, 0 K |
 | DBRfb | Q16.3 | J9.3 | 0.15 | 0.05 | 0 | 2 x 0.25 mm drill, 0 K |
-| I_DBRrb_S2 | R130.2 | Q18.2 | 0.15 | 0.05 | 0 | 4 x 0.25 mm drill, 0 K |
+| I_DBRrb_S2 | R130.2 | Q18.2 | 0.15 | 0.05 | 0 | none |
 | DBRrb | Q18.3 | J9.6 | 0.15 | 0.05 | 0 | 4 x 0.25 mm drill, 0 K |
 | I_PHASEb_S2 | R139.2 | Q20.2 | 0.15 | 0.02 | 0 | 2 x 0.25 mm drill, 0 K |
 | PHASEb | Q20.3 | J9.5 | 0.15 | 0.02 | 0 | 2 x 0.25 mm drill, 0 K |
 | I_RSOA_S2 | R148.2 | Q22.2 | 0.15 | 0.15 | 0 | 2 x 0.25 mm drill, 0 K |
 | RSOA | Q22.3 | J8.4 | 0.15 | 0.15 | 0 | 2 x 0.25 mm drill, 0 K |
-| VQA | U3.10 | R58.1 | 0.50 | 0.42 | 1 | 2 x 0.40 mm drill, 0 K |
-| VQA | U3.10 | R67.1 | 0.50 | 0.42 | 1 | 2 x 0.40 mm drill, 0 K |
-| VQA | U3.10 | R76.1 | 0.50 | 0.42 | 1 | 2 x 0.40 mm drill, 0 K |
-| VQA | U3.10 | R85.1 | 0.50 | 0.42 | 1 | 2 x 0.40 mm drill, 0 K |
+| VQA | U3.10 | R58.1 | 0.50 | 0.42 | 1 | 4 x 0.40 mm drill, 0 K |
+| VQA | U3.10 | R67.1 | 0.50 | 0.42 | 1 | 1 x 0.25 mm drill, 1 K, 4 x 0.40 mm drill, 0 K |
+| VQA | U3.10 | R76.1 | 0.50 | 0.42 | 1 | 1 x 0.25 mm drill, 1 K, 4 x 0.40 mm drill, 0 K |
+| VQA | U3.10 | R85.1 | 0.50 | 0.42 | 1 | 3 x 0.25 mm drill, 1 K, 4 x 0.40 mm drill, 0 K |
 | VQA | U3.10 | R94.1 | 0.50 | 0.42 | 1 | 2 x 0.40 mm drill, 0 K |
 | VQB | U4.10 | R103.1 | 0.50 | 0.42 | 1 | 2 x 0.40 mm drill, 0 K |
 | VQB | U4.10 | R112.1 | 0.50 | 0.42 | 1 | 4 x 0.40 mm drill, 0 K |
-| VQB | U4.10 | R121.1 | 0.50 | 0.42 | 1 | 4 x 0.40 mm drill, 0 K |
-| VQB | U4.10 | R130.1 | 0.50 | 0.42 | 1 | 4 x 0.40 mm drill, 0 K |
-| VQB | U4.10 | R139.1 | 0.50 | 0.42 | 1 | 4 x 0.40 mm drill, 0 K |
+| VQB | U4.10 | R121.1 | 0.50 | 0.42 | 1 | 1 x 0.25 mm drill, 1 K, 4 x 0.40 mm drill, 0 K |
+| VQB | U4.10 | R130.1 | 0.50 | 0.42 | 1 | 1 x 0.25 mm drill, 1 K, 4 x 0.40 mm drill, 0 K |
+| VQB | U4.10 | R139.1 | 0.50 | 0.42 | 1 | 1 x 0.25 mm drill, 1 K, 4 x 0.40 mm drill, 0 K |
 | VQC | U5.10 | R148.1 | 0.50 | 0.15 | 0 | 2 x 0.40 mm drill, 0 K |
 
 **Current sources.** At up to 151 mA heat does not limit their 0.15 mm tracks (under 1 K). Two other things do:
 
 - Resistance. From the sense resistor through the transistor and the socket to the chip board's bond finger the
-  tracks come to 0.44 to 0.63 Ω, at most 79 mV at full scale (every track of the three nets counted in series,
+  tracks come to 0.44 to 0.64 Ω, at most 88 mV at full scale (every track of the three nets counted in series,
   which is more than the path; vias left out). The check fails above 1.0 Ω, and `spice_check.py` reaches full scale
   with that 1.0 Ω in series.
 - Accuracy. The amplifier makes two points equal in voltage: the reference resistor's pad on the rail and the
@@ -202,33 +218,36 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
   is an error.
   - Sense side. Up to 0.2.0 the feedback was tapped 7 to 25 mm along the track that carries the load current, so
     that copper added to the sense resistor: the set current was low by up to 0.63 % (`GAINb`). Tap and load now
-    leave the sense resistor's pad on tracks of their own: nothing shared on 10 of 11 sources. **Open:** `PHASEb`.
-    Its sense pad has one way out, a via in the pad, and the script found no second one: 25 mm shared, 0.13 %,
-    26 µA at its 20 mA full scale, as before. The check fails above 0.1 %, the sense resistors' tolerance, and
-    where a tap cannot be traced; `PHASEb` is named in the script with a limit of its own, 0.15 %.
-  - Rail side, **open on six sources**. The reference resistor hangs on the rail some way from the sense
-    resistor, and the rail between the two carries the other sources' current. The last column is that voltage
-    with every source of the rail at full scale, in % of the source's own full scale: an offset that moves with
-    what the others draw. Five reference resistors now have a track of their own to the sense resistor's pad. Six
-    sit in a chain that feeds other parts and were left: up to 0.21 % (`GAIN`); up to 0.2.0 it was up to 0.34 %
-    (`PHASE`). Reported, not judged; moving these six needs a new placement or a new routing run.
+    leave the sense resistor's pad on tracks of their own on 10 of 11 sources: nothing shared. `PHASEb`'s sense
+    pad has one way out, a via in the pad; its tap now joins the load's track 12 mm from the pad instead of
+    25 mm: 0.06 %, 12 µA at its 20 mA full scale (was 0.13 %). The check fails above 0.1 %, the sense resistors'
+    tolerance, and where a tap cannot be traced. No source has a limit of its own.
+  - Rail side. The reference resistor hung on the rail some way from the sense resistor, and the rail between
+    the two carries the other sources' current. The last column is that voltage with every source of the rail at
+    full scale, in % of the source's own full scale: an offset that moves with what the others draw, so it cannot
+    be calibrated out. Up to 0.2.0 it was up to 0.34 % (`PHASE`). Eight reference resistors now have a track of
+    their own to the sense resistor's pad and read 0.00 %; at three of them the rail ran through the resistor's
+    pad and was led past it first. **Open on three:** at `SOA`, `DBRfb` and `DBRrb` the rail runs through the
+    pad as well and the script found no way to lead it past: 0.08, 0.05 and 0.02 %. The check holds this to
+    0.1 % as well, either way.
 
   Estimated along track centre lines, vias left out. Bring-up step B10 allows ±2 %. Up to 0.2.0 the check traced
   the tap without regard to the copper layer, and `SOA` read 0.50 % where it was 0.53 %.
 
-| Source | Full scale, mA | Sense resistor, ohm | Tracks from there to the chip, ohm (at most 1) | Drop in them at full scale, mV | Load-carrying track inside the sense loop, mm | It adds to the sense resistor, % (at most 0.1) | Rail between reference and sense resistor, % of full scale |
+| Source | Full scale, mA | Sense resistor, ohm | Tracks from there to the chip, ohm (at most 1) | Drop in them at full scale, mV | Load-carrying track inside the sense loop, mm | It adds to the sense resistor, % (at most 0.1) | Rail between reference and sense resistor, % of full scale (at most 0.1 either way) |
 |---|---|---|---|---|---|---|---|
-| GAIN | 151 | 8.25 | 0.46 | 70 | 0.0 | 0.00 | +0.21 |
+| GAIN | 151 | 8.25 | 0.46 | 70 | 0.0 | 0.00 | +0.00 |
 | SOA | 151 | 8.25 | 0.46 | 69 | 0.0 | 0.00 | +0.08 |
-| DBRf | 50 | 24.9 | 0.44 | 22 | 0.0 | 0.00 | +0.04 |
+| DBRf | 50 | 24.9 | 0.44 | 22 | 0.0 | 0.00 | +0.00 |
 | DBRr | 50 | 24.9 | 0.57 | 29 | 0.0 | 0.00 | +0.00 |
-| PHASE | 20 | 61.9 | 0.58 | 12 | 0.0 | 0.00 | +0.00 |
-| GAINb | 151 | 8.25 | 0.52 | 79 | 0.0 | 0.00 | +0.00 |
-| SOAb | 151 | 8.25 | 0.45 | 68 | 0.0 | 0.00 | +0.02 |
+| PHASE | 20 | 61.9 | 0.60 | 12 | 0.0 | 0.00 | +0.00 |
+| GAINb | 151 | 8.25 | 0.58 | 88 | 0.0 | 0.00 | +0.00 |
+| SOAb | 151 | 8.25 | 0.45 | 68 | 0.0 | 0.00 | +0.00 |
 | DBRfb | 50 | 24.9 | 0.46 | 23 | 0.0 | 0.00 | +0.05 |
 | DBRrb | 50 | 24.9 | 0.53 | 26 | 0.0 | 0.00 | +0.02 |
-| PHASEb | 20 | 61.9 | 0.63 | 13 | 25.0 | 0.13 | +0.00 |
+| PHASEb | 20 | 61.9 | 0.64 | 13 | 12.2 | 0.06 | +0.00 |
 | RSOA | 151 | 8.25 | 0.49 | 74 | 0.0 | 0.00 | +0.00 |
+OK supply paths: controller, 15 nets in a supply class, 11 current sources
 
 - Width is not the whole story. The 5 V feed to the cooler driver is 0.5 mm wide over a long path (not
   measured on this board; it was 130 to 155 mm on earlier runs). At 130 mm of 35 µm copper that is about
@@ -236,10 +255,18 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
   the cooler at up to 3 V, from 5 V).
 - Each cooler supply pin reaches the bottom track through one via, 0.25 mm drill, about 0.2 A per pin.
   These vias lie in the last 1.5 mm at a pin, so the check does not judge them.
-- The warmest stretch is `TEC_CS`, **open**: 0.50 mm, 11 K at 1.5 A by the estimate. `touchup.py` widened 13 mm of
-  it and found no room for the rest on either side of the board; that needs a new routing run. `TEC_LX1`, `TEC_LX2`
-  and the 6.5 V converter's switch node were at 8 to 11 K up to 0.2.0 and are at 5 K.
-- The cooler's 1.5 A passes one single via on `TEC+` and one on `TEC-`, 7 K each by the estimate. One open via
+- `TEC_CS` was the warmest stretch up to 0.2.0: 0.50 mm, 11 K at 1.5 A by the estimate. Its path ran through the
+  pad of the driver's `CS` pin and on between the pin row and the thermal pad, where nothing can be widened.
+  `touchup.py` led the net past the pin on 34 mm of new 0.8 mm track through two vias of 0.40 mm drill: 0.80 mm
+  and 5 K now. The pin keeps a track of its own to the sense resistor's pad.
+- That also took out an error nobody had looked for. The driver reads the cooler's current across the 50 mΩ
+  resistor, between its pins `CS` and `OS1`. Up to 0.2.0, 8 mm of the old path, about 8 mΩ, lay between the `CS`
+  pin and the resistor's pad and carried the cooler's current: 16 % on top of the resistor (tracks only, pours
+  left out, so an upper bound). The cooler's current and its limit would have been low by about that much; the
+  temperature loop would still have settled. Now nothing is shared, and `OS1` had a track of its own already.
+  No check measures this yet. `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to
+  0.2.0 and are at 5 K.
+- The cooler's 1.5 A passes single vias on `TEC_CS`, `TEC+` and `TEC-`, 7 K each by the estimate. One open via
   opens the path.
 - The whole 12 V input passes one via, of 0.6 mm drill since 0.3.0: 4 K at the 1.6 A estimated for this board (0.4 mm
   and 8 K up to 0.2.0). At the 3 A the supply may deliver it would be about 18 K. A second via beside it needs a new
