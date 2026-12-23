@@ -97,7 +97,8 @@ current source cannot exceed 135 % of its full scale whatever the converter says
   track past the `CS` pin. Further 21 mm of track widened to 0.8 mm and 11 mm to 0.6 mm, 29 narrow pours.
   Inside a net the rule check sees no gap, and the board has such gaps: 180 places where tracks or vias of one
   net on the outer layers lie closer than 0.15 mm without touching, down to a few µm (156 on the board of
-  0.2.0), mostly where two tracks meet at a sharp angle. A fabricator may close them. `check_supply.py`
+  0.2.0), left by the router and by these scripts alike. In the current sources' nets most
+  lie between pieces of one and the same track, or at a pad. A fabricator may close them. `check_supply.py`
   therefore takes copper of one net that is closer than the gap rule as joined, at the point that hurts most:
   the tap's track against the load's, the reference's track and pad against the rest of the rail. The figures
   below are read that way. With that distance at 0.3 mm instead, several sources would fail: the margin is
@@ -271,7 +272,10 @@ OK supply paths: controller, 15 nets in a supply class, 11 current sources
   pin and the resistor's pad and carried the cooler's current: 16 % on top of the resistor (tracks only, pours
   left out, so an upper bound). The cooler's current, its limit and its reading were scaled by that: a true
   1.3 A would have read as 1.5 A, and the limit would have acted there; the
-  temperature loop would still have settled. Now nothing is shared, and `OS1` had a track of its own already.
+  temperature loop would still have settled. Now the pin's own track, with the copper
+  `touchup.py` poured over it afterwards as over any thin stretch of that net, meets the current path 0.7 mm
+  before the resistor's pad at the most: under 0.5 mΩ, 1 % of the resistor, which is its own tolerance. `OS1` had
+  a track of its own already.
   No check measures this yet. `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to
   0.2.0 and are at 5 K.
 - The cooler's 1.5 A passes single vias on `TEC_CS`, `TEC+` and `TEC-`, 7 K each by the estimate. One open via

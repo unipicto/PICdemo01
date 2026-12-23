@@ -62,6 +62,9 @@ in `results/` and no firmware changed. Nothing was built or measured.
   the check allows. The script found no way to lead the rail past these three pads.
 - No check measures the copper between the cooler driver's sense pins and the sense resistor. A new routing
   run can bring the error back unseen; the script would lay the pin's track again where it finds a way.
+  `touchup.py` also pours copper over that track, as over any thin stretch of the net. On the committed board
+  the pin's copper meets the cooler's current path 0.7 mm before the resistor's pad at the most, under 1 % on
+  the resistor; another run can come out otherwise.
 - The rule check holds the 0.15 mm gap between nets only. Inside a net the board has 180 closer places (156 on
   the board of 0.2.0). The supply check counts them as joined for the current sources; for the cooler's sense
   pin nothing does.
