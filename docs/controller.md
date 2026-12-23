@@ -95,17 +95,23 @@ current source cannot exceed 135 % of its full scale whatever the converter says
   through 1 via). Rail side: 8 of 11 reference resistors, 3 of them with the rail led past the pad on 4 to 23 mm
   of new 0.5 mm track through vias of 0.25 mm drill (1 K at the rail's 0.42 A). Cooler: 34 mm of new 0.8 mm
   track past the `CS` pin. Further 21 mm of track widened to 0.8 mm and 11 mm to 0.6 mm, 29 narrow pours.
-  One figure the fabricator has to hold: the new tracks keep 0.15 mm from other nets, but only 0.10 mm from
-  copper of their own net (a tap beside its load track, a reference track beside its rail). The rule check does
-  not look at gaps inside a net, so a bridge there would join tap and load again and no check would see it.
-  With 0.15 mm there too, `PHASEb` loses its way and fails at 0.13 %.
+  Inside a net the rule check sees no gap, and the board has such gaps: 180 places where tracks or vias of one
+  net on the outer layers lie closer than 0.15 mm without touching, down to a few µm (156 on the board of
+  0.2.0), mostly where two tracks meet at a sharp angle. A fabricator may close them. `check_supply.py`
+  therefore takes copper of one net that is closer than the gap rule as joined, at the point that hurts most:
+  the tap's track against the load's, the reference's track and pad against the rest of the rail. The figures
+  below are read that way. With that distance at 0.3 mm instead, several sources would fail: the margin is
+  the gap rule, not more.
   The committed board is the routing run of 0.1.0 with this script applied to it, not a new run. A new run ends
-  with the script (`autoroute.py`). One such run was made on a copy with this version, and the supply
-  check stopped it. The router had left the two rails of the current sources 0.15 and 0.20 mm wide where 0.5 mm is
-  asked, and `relay.py` found no wide way for them. `touchup.py` brought all 11 taps to nothing shared and gave the
-  cooler's sense pin its track, but two of its new load tracks came out 204 and 254 mm long, 1.01 and 1.25 Ω
-  against the 1.0 Ω allowed, and only 4 of 11 reference resistors got their track: four rails stayed at 0.11 to
-  0.34 %. Every run is a different board; that one would be thrown away and the routing repeated.
+  with the script (`autoroute.py`). One such run was made on a copy. It
+  stopped in `touchup.py`, at two vias that `relay.py` had laid on one spot (since corrected). With one of them
+  taken out by hand the touch-up ran through, and the supply check stopped the board. The router had left the
+  two rails of the current sources 0.15 and 0.20 mm wide where 0.5 mm is asked, and `relay.py` found no wide way
+  for them. `touchup.py` brought all 11 taps to nothing shared and gave the cooler's sense pin its track, but two
+  of its new load tracks came out 204 and 254 mm long, 1.01 and 1.25 Ω against the 1.0 Ω allowed, and only 4 of
+  11 reference resistors got their track: four rails stayed at 0.12 to 0.36 %. Every run is a different board;
+  that one would be thrown away and the routing repeated. The chain has not yet been shown to give a board
+  that passes.
 - The router sometimes squeezes a signal track below the minimum width through a gap that is too small
   (seen in two of four runs). `autoroute.py` brings such pieces (under 1 mm long) up to the minimum;
   KiCad's rule check then fails on clearance, and the answer is another run.
@@ -217,18 +223,19 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
   feedback tap. Copper that lies between one of them and the sense resistor's own pad, and carries load current,
   is an error.
   - Sense side. Up to 0.2.0 the feedback was tapped 7 to 25 mm along the track that carries the load current, so
-    that copper added to the sense resistor: the set current was low by up to 0.63 % (`GAINb`). Tap and load now
+    that copper added to the sense resistor: the set current was low by up to 0.65 % (`GAINb`). Tap and load now
     leave the sense resistor's pad on tracks of their own on 10 of 11 sources: nothing shared. `PHASEb`'s sense
     pad has one way out, a via in the pad; its tap now joins the load's track 12 mm from the pad instead of
-    25 mm: 0.06 %, 12 µA at its 20 mA full scale (was 0.13 %). The check fails above 0.1 %, the sense resistors'
+    25 mm: 0.07 %, 14 µA at its 20 mA full scale (was 0.13 %; the table counts 12.6 mm, since just past the
+    joint the two tracks are closer than the gap rule). The check fails above 0.1 %, the sense resistors'
     tolerance, and where a tap cannot be traced. No source has a limit of its own.
   - Rail side. The reference resistor hung on the rail some way from the sense resistor, and the rail between
     the two carries the other sources' current. The last column is that voltage with every source of the rail at
     full scale, in % of the source's own full scale: an offset that moves with what the others draw, so it cannot
-    be calibrated out. Up to 0.2.0 it was up to 0.34 % (`PHASE`). Eight reference resistors now have a track of
+    be calibrated out. Up to 0.2.0 it was up to 0.36 % (`PHASE`). Eight reference resistors now have a track of
     their own to the sense resistor's pad and read 0.00 %; at three of them the rail ran through the resistor's
     pad and was led past it first. **Open on three:** at `SOA`, `DBRfb` and `DBRrb` the rail runs through the
-    pad as well and the script found no way to lead it past: 0.08, 0.05 and 0.02 %. The check holds this to
+    pad as well and the script found no way to lead it past: 0.09, 0.06 and 0.02 %. The check holds this to
     0.1 % as well, either way.
 
   Estimated along track centre lines, vias left out. Bring-up step B10 allows ±2 %. Up to 0.2.0 the check traced
@@ -237,15 +244,15 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
 | Source | Full scale, mA | Sense resistor, ohm | Tracks from there to the chip, ohm (at most 1) | Drop in them at full scale, mV | Load-carrying track inside the sense loop, mm | It adds to the sense resistor, % (at most 0.1) | Rail between reference and sense resistor, % of full scale (at most 0.1 either way) |
 |---|---|---|---|---|---|---|---|
 | GAIN | 151 | 8.25 | 0.46 | 70 | 0.0 | 0.00 | +0.00 |
-| SOA | 151 | 8.25 | 0.46 | 69 | 0.0 | 0.00 | +0.08 |
+| SOA | 151 | 8.25 | 0.46 | 69 | 0.0 | 0.00 | +0.09 |
 | DBRf | 50 | 24.9 | 0.44 | 22 | 0.0 | 0.00 | +0.00 |
 | DBRr | 50 | 24.9 | 0.57 | 29 | 0.0 | 0.00 | +0.00 |
 | PHASE | 20 | 61.9 | 0.60 | 12 | 0.0 | 0.00 | +0.00 |
 | GAINb | 151 | 8.25 | 0.58 | 88 | 0.0 | 0.00 | +0.00 |
 | SOAb | 151 | 8.25 | 0.45 | 68 | 0.0 | 0.00 | +0.00 |
-| DBRfb | 50 | 24.9 | 0.46 | 23 | 0.0 | 0.00 | +0.05 |
+| DBRfb | 50 | 24.9 | 0.46 | 23 | 0.0 | 0.00 | +0.06 |
 | DBRrb | 50 | 24.9 | 0.53 | 26 | 0.0 | 0.00 | +0.02 |
-| PHASEb | 20 | 61.9 | 0.64 | 13 | 12.2 | 0.06 | +0.00 |
+| PHASEb | 20 | 61.9 | 0.64 | 13 | 12.6 | 0.07 | +0.00 |
 | RSOA | 151 | 8.25 | 0.49 | 74 | 0.0 | 0.00 | +0.00 |
 OK supply paths: controller, 15 nets in a supply class, 11 current sources
 
@@ -262,7 +269,8 @@ OK supply paths: controller, 15 nets in a supply class, 11 current sources
 - That also took out an error nobody had looked for. The driver reads the cooler's current across the 50 mΩ
   resistor, between its pins `CS` and `OS1`. Up to 0.2.0, 8 mm of the old path, about 8 mΩ, lay between the `CS`
   pin and the resistor's pad and carried the cooler's current: 16 % on top of the resistor (tracks only, pours
-  left out, so an upper bound). The cooler's current and its limit would have been low by about that much; the
+  left out, so an upper bound). The cooler's current, its limit and its reading were scaled by that: a true
+  1.3 A would have read as 1.5 A, and the limit would have acted there; the
   temperature loop would still have settled. Now nothing is shared, and `OS1` had a track of its own already.
   No check measures this yet. `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to
   0.2.0 and are at 5 K.
