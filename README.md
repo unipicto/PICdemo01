@@ -16,6 +16,8 @@ assembly, bring-up and test procedure.
 
 Continued in [PICdemo02](https://github.com/unipicto/PICdemo02): the same chip with a network port, a 10 Gb/s data path and a standard fibre connector.
 
+Designed by an AI agent under my direction; I set the goals and review gates.
+
 ![PICdemo01: boards, chip layout, eye diagram and error-ratio curve](images/hero.png)
 
 **This is a teaching demonstrator, not a product design.** The chip is drawn with
