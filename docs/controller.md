@@ -53,7 +53,7 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 | `kisym.py`, `make_schematic.py` | writes the 22-page KiCad schematic and asserts that KiCad's netlist equals `circuit.py` |
 | `make_board.py` | places every part and writes the rules: outline keep-outs, track widths per net |
 | `autoroute.py` | routes with Freerouting, imports the result, widens supply tracks, checks widths and plane connections |
-| `relay.py`, `touchup.py`, `check_supply.py` | re-lays and pours the thin stretches of the high-current nets; gives each current source's feedback tap and reference resistor, and the cooler driver's sense pin, a track of its own to the sense resistor, leads a net past such a pad where it passes through it, widens supply tracks and vias in place; measures the copper from each source to each load of every net in a supply class, estimates its temperature rise and that of the vias in the path, and judges the current sources' tracks by resistance, and their taps and rails by the copper they share with a load |
+| `relay.py`, `touchup.py`, `check_supply.py` | re-lays and pours the thin stretches of the high-current nets; gives each current source's feedback tap and reference resistor, and the cooler driver's two sense pins, a track of its own to the sense resistor, leads a net past such a pad where it passes through it, widens supply tracks and vias in place; measures the copper from each source to each load of every net in a supply class, estimates its temperature rise and that of the vias in the path, and judges the current sources' tracks by resistance, and their taps and rails by the copper they share with a load |
 | `controller.kicad_sch`, `sheets/`, `drawings/schematic.pdf`, `erc.rpt` | schematic, 0 electrical rule violations |
 | `controller.kicad_pcb`, `drc.rpt` | the routed board and KiCad's rule check report |
 | `drawings/placement.pdf`, `drawings/render_top.png`, `drawings/render_bottom.png` | placement drawing and renders |
@@ -85,8 +85,9 @@ current source cannot exceed 135 % of its full scale whatever the converter says
   where that adds 0.05 % at most; failing that the load's track is laid anew, and failing that the tap joins the
   load's track as close to the pad as it gets. Where the rail passes through a reference resistor's pad on its
   way to other parts, a track to the sense resistor alone changes nothing: the rail is first led past the pad,
-  as wide as it was, and the pad then hangs on its own track only. The cooler driver's `CS` pin is treated the
-  same way on `TEC_CS`. Nothing is cut unless a way is found, and if the rule check objects to what one of these
+  as wide as it was, and the pad then hangs on its own track only. The cooler driver's two sense pins, `CS` on
+  `TEC_CS` and `OS1` on `TEC+`, are treated the same way, and no pour is laid over a pin's own track. Nothing is
+  cut unless a way is found, and if the rule check objects to what one of these
   jobs laid, the step is done again without that job. The script then widens the cooler's switch and sense nets
   and the 6.5 V converter's switch node to 0.8 mm in place as far as the rule check allows, lays a narrow pour
   beside what is still thinner, and drills the 12 V input's single via 0.6 mm and the cooler path's new vias
@@ -94,7 +95,8 @@ current source cannot exceed 135 % of its full scale whatever the converter says
   joins the load's track 12 mm from the pad, 5 by a new load track of 0.15 mm (the longest, `SOAb`'s, is 23 mm
   through 1 via). Rail side: 8 of 11 reference resistors, 3 of them with the rail led past the pad on 4 to 23 mm
   of new 0.5 mm track through vias of 0.25 mm drill (1 K at the rail's 0.42 A). Cooler: 34 mm of new 0.8 mm
-  track past the `CS` pin. Further 21 mm of track widened to 0.8 mm and 11 mm to 0.6 mm, 29 narrow pours.
+  track past the `CS` pin; `OS1` had a track of its own already. Further 21 mm of track widened to 0.8 mm and
+  11 mm to 0.6 mm, 21 narrow pours, none over a sense pin's track.
   Inside a net the rule check sees no gap, and the board has such gaps: 180 places where tracks or vias of one
   net on the outer layers lie closer than 0.15 mm without touching, down to a few µm (156 on the board of
   0.2.0), left by the router and by these scripts alike. In the current sources' nets most
@@ -110,8 +112,10 @@ current source cannot exceed 135 % of its full scale whatever the converter says
   two rails of the current sources 0.15 and 0.20 mm wide where 0.5 mm is asked, and `relay.py` found no wide way
   for them. `touchup.py` brought all 11 taps to nothing shared and gave the cooler's sense pin its track, but two
   of its new load tracks came out 204 and 254 mm long, 1.01 and 1.25 Ω against the 1.0 Ω allowed, and only 4 of
-  11 reference resistors got their track: four rails stayed at 0.12 to 0.36 %. Every run is a different board;
-  that one would be thrown away and the routing repeated. The chain has not yet been shown to give a board
+  11 reference resistors got their track: four rails stayed at 0.12 to 0.36 %. A second run, with
+  the script as it is now, stopped earlier: the widening of supply tracks in `autoroute.py` did not settle on
+  `V5` and `VQA`, so re-lay and touch-up did not run. Every run is a different board; such a run is thrown away
+  and the routing repeated. The chain has not yet been shown to give a board
   that passes.
 - The router sometimes squeezes a signal track below the minimum width through a gap that is too small
   (seen in two of four runs). `autoroute.py` brings such pieces (under 1 mm long) up to the minimum;
@@ -269,14 +273,18 @@ OK supply paths: controller, 15 nets in a supply class, 11 current sources
   and 5 K now. The pin keeps a track of its own to the sense resistor's pad.
 - That also took out an error nobody had looked for. The driver reads the cooler's current across the 50 mΩ
   resistor, between its pins `CS` and `OS1`. Up to 0.2.0, 8 mm of the old path, about 8 mΩ, lay between the `CS`
-  pin and the resistor's pad and carried the cooler's current: 16 % on top of the resistor (tracks only, pours
-  left out, so an upper bound). The cooler's current, its limit and its reading were scaled by that: a true
-  1.3 A would have read as 1.5 A, and the limit would have acted there; the
-  temperature loop would still have settled. Now the pin's own track, with the copper
-  `touchup.py` poured over it afterwards as over any thin stretch of that net, meets the current path 0.7 mm
-  before the resistor's pad at the most: under 0.5 mΩ, 1 % of the resistor, which is its own tolerance. `OS1` had
-  a track of its own already.
-  No check measures this yet. `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to
+  pin and the resistor's pad and carried the cooler's current: about 16 % on top of the resistor by the track
+  lengths, pads counted to their centres (the net had no pour then, and no via in that stretch). The cooler's
+  current, its limit and its reading were scaled by that: a true 1.3 A would have read as 1.5 A, and the limit
+  would have acted there; the temperature loop would still have settled. Now the pin has a track of its own,
+  0.15 mm wide, to the resistor's pad, and no pour over it. A pour joins such a track to the current's path
+  again: with the pours that `touchup.py` first laid over it, as over any thin stretch of that net, the pin met
+  the path at the via where the current comes up, 0.75 mm before the pad's edge and 1.3 mm before the end of
+  that track inside the pad: 0.5 to 0.8 mΩ, 1 to 2 % on a resistor of 1 % tolerance. Without them the pin shares
+  nothing with the cooler's current, and outside the resistor's pad no other copper of the net lies within
+  0.15 mm of its track. `OS1` had a track of its own already, into the resistor's other pad, and reads the same.
+  **Open:** `check_supply.py` has no row for the two sense pins; these figures are from a script that is not in
+  the repository. `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to
   0.2.0 and are at 5 K.
 - The cooler's 1.5 A passes single vias on `TEC_CS`, `TEC+` and `TEC-`, 7 K each by the estimate. One open via
   opens the path.

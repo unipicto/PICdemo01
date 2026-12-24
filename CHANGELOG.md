@@ -15,10 +15,11 @@ in `results/` and no firmware changed. Nothing was built or measured.
 - `controller/touchup.py`, run at the end of the routing and on the committed board. For each current source it
   gives the feedback tap, and the reference resistor on the rail side, a track of its own to the sense resistor's
   pad. A tap that finds no way there may join the load's track close to the pad; failing that the load's track is
-  laid anew. Where a net passes through the pad of a reference resistor, or of the cooler driver's sense pin, the
-  net is led past the pad first. The script also widens supply tracks in place, drills vias larger and lays
-  narrow pours beside what is still thin. KiCad's rule check judges every step, a change it objects to is stepped
-  back, and the board file is put back if a finding remains that is not from the script.
+  laid anew. The cooler driver's two sense pins get a track of their own to the cooler's sense resistor in the
+  same way. Where a net passes through the pad of a reference resistor, or of such a pin, the net is led past
+  the pad first. The script also widens supply tracks in place, drills vias larger and lays narrow pours beside
+  what is still thin, none over a sense pin's own track. KiCad's rule check judges every step, a change it
+  objects to is stepped back, and the board file is put back if a finding remains that is not from the script.
 - `controller/check_supply.py` judges the feedback tap and the rail: it fails where copper shared with a load adds
   more than 0.1 % to a sense resistor on the tap's side, or moves a source by more than 0.1 % of full scale on
   the rail's side, or where either cannot be traced. On the board of 0.2.0 it finds 11 taps and 3 rails.
@@ -48,9 +49,10 @@ in `results/` and no firmware changed. Nothing was built or measured.
   now by 0.09 % at most. At three of the eight the rail ran through the resistor's pad and was led past it.
 - Cooler: the 1.5 A path of `TEC_CS` no longer runs through the pad of the driver's `CS` pin and under the
   package. It is 0.80 mm wide and at 5 K (was 0.50 mm, 11 K), on 34 mm of new track through two vias of 0.40 mm
-  drill, and the pin has a track of its own to the 50 mohm sense resistor's pad. Up to 0.2.0 about 8 mohm of the
-  path lay between the pin and the resistor, so the driver read the cooler's current about 16 % high (tracks
-  only, an upper bound): a true 1.3 A would have read as 1.5 A, and the limit would have acted there.
+  drill, and the pin has a track of its own, with no pour over it, to the 50 mohm sense resistor's pad. Up to
+  0.2.0 about 8 mohm of the path lay between the pin and the resistor, so the driver read the cooler's current
+  about 16 % high (by the track lengths): a true 1.3 A would have read as 1.5 A, and the limit would have acted
+  there. Now neither sense pin shares copper with the cooler's current. The narrow pours are 21.
 - Converters: `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node read 0.80 mm and 5 K (were 0.50 to
   0.60 mm, 8 to 11 K). The check requires 0.8 mm on them and on `TEC_CS`. The 12 V input's single via is of
   0.6 mm drill, 4 K (was 0.4 mm, 8 K).
@@ -61,20 +63,24 @@ in `results/` and no firmware changed. Nothing was built or measured.
   offset of 0.09, 0.06 and 0.02 % of full scale that moves with the other sources' currents, inside the 0.1 %
   the check allows. The script found no way to lead the rail past these three pads.
 - No check measures the copper between the cooler driver's sense pins and the sense resistor. A new routing
-  run can bring the error back unseen; the script would lay the pin's track again where it finds a way.
-  `touchup.py` also pours copper over that track, as over any thin stretch of the net. On the committed board
-  the pin's copper meets the cooler's current path 0.7 mm before the resistor's pad at the most, under 1 % on
-  the resistor; another run can come out otherwise.
+  run can bring the error back unseen; the script would lay each pin's track again where it finds a way, and
+  lays no pour over it. On the committed board neither pin shares copper with the cooler's current, and
+  outside the resistor's pads no other copper of their nets lies within 0.15 mm of their tracks. That was
+  measured with a script that is not in the repository.
 - The rule check holds the 0.15 mm gap between nets only. Inside a net the board has 180 closer places (156 on
   the board of 0.2.0). The supply check counts them as joined for the current sources; for the cooler's sense
-  pin nothing does.
-- The routing chain was run once with this version of `touchup.py`, on a copy. It stopped in `touchup.py` at the
+  pins no check does.
+- The routing chain was run on a copy, first with the script as it was before the cooler's second sense pin
+  and the rule against pours over a sense track. It stopped in `touchup.py` at the
   two vias on one spot (see Fixed). With one of them taken out by hand the touch-up ran through and the supply
   check stopped the board: both rails of the current sources came out of the router 0.15 and 0.20 mm wide where
   0.5 mm is asked, two new load tracks were 204 and 254 mm long (1.01 and 1.25 ohm of the 1.0 allowed), and four
-  rails stayed at 0.12 to 0.36 %. All 11 taps passed and the rule check was at zero. A run is a different board
-  every time; the limits are hard gates, so a run like that one is repeated, not shipped. The chain has not
-  yet been shown to give a board that passes.
+  rails stayed at 0.12 to 0.36 %. All 11 taps passed and the rule check was at zero. A second run, with the
+  script as it is now, stopped before the touch-up: the widening of supply tracks in `autoroute.py` did not
+  settle on `V5` and `VQA`. The second sense pin's job has therefore laid no copper on this board yet: on the
+  committed board `OS1` had its own track, and no new run got that far. A run is a different board every time;
+  the limits are hard gates, so such a run is repeated, not shipped. The chain has not yet been shown to give a
+  board that passes.
 - `touchup.py` lays a load track of any length where a tap finds no other way; the check's 1.0 ohm is what stops
   one that is too long.
 - The pictures and the video under `images/` were not rendered again; they show the board before this change.
