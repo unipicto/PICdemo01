@@ -31,6 +31,10 @@ in `results/` and no firmware changed. Nothing was built or measured.
   a pin with no track to the pad fails too. Both pins pass on the committed board. Tried by hand on earlier
   boards: the board of 0.2.0 fails on `CS` (two pads hang on the pin's track), the board with the first pours
   fails on the pour and on nothing else, and a new routing before its re-lay and touch-up steps fails on both.
+  Every run also tries the row itself: on each pin that passes, a track to another pad of the net, a loose stub
+  0.1 mm beside the pin's track and a pour over it are put on the board in memory, one at a time, and the run
+  stops unless each is found. With the pour test, the close-copper test or the walk over pads taken out of the
+  script, it stops.
 - `EXPORT=1 ./build.sh controller` writes the fabrication files from the board as it is.
 
 ### Fixed
@@ -68,8 +72,8 @@ in `results/` and no firmware changed. Nothing was built or measured.
 - Three reference resistors (`SOA`, `DBRfb`, `DBRrb`) still hang on a rail that passes through their pad: an
   offset of 0.09, 0.06 and 0.02 % of full scale that moves with the other sources' currents, inside the 0.1 %
   the check allows. The script found no way to lead the rail past these three pads.
-- The row for the cooler's sense pins has no negative test in the build or the workflow: that it fails on a
-  faulty board was shown by hand on three earlier boards (see Added), and `--drop VNEG` does not reach it.
+- The self-check of the sense-pin row places its faults itself. The earlier boards that had the fault were run
+  by hand (see Added) and are in no test.
 - The rule check holds the 0.15 mm gap between nets only. Inside a net the board has 180 closer places (156 on
   the board of 0.2.0). The supply check counts them as joined for the current sources and for the cooler's
   sense pins.

@@ -266,6 +266,7 @@ measurements. A path to one pin of several is judged at the whole current. Vias 
 |---|---|---|---|---|
 | U33.16 | TEC_CS | R168.1 | 7.3 | nothing |
 | U33.15 | TEC+ | R168.2 | 7.1 | nothing |
+Self-check of that row: on 2 of 2 pins a track to another pad, a loose stub and a pour, put on the pin's copper in memory, were each found
 OK supply paths: controller, 15 nets in a supply class, 11 current sources, 2 sense pins
 
 - Width is not the whole story. The 5 V feed to the cooler driver is 0.5 mm wide over a long path (not
@@ -293,9 +294,12 @@ OK supply paths: controller, 15 nets in a supply class, 11 current sources, 2 se
   `check_supply.py` judges both pins (third table): with the resistor's pad taken away, a pin's copper must hold
   no other pad, and no other copper of its net, pours included, may lie within 0.15 mm of it; a pin with no track
   to the pad fails too. Run on the board of 0.2.0 it fails on `CS`, whose track the inductor's and a capacitor's
-  pad hang on; run on the board with those first pours it fails on the pour and on nothing else. That was tried
-  by hand, not in the build. The figures above are from a script that is not in the repository. `TEC_LX1`,
-  `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to 0.2.0 and are at 5 K.
+  pad hang on; run on the board with those first pours it fails on the pour and on nothing else. Those
+  runs were by hand. In every run the script also tries the row itself: on each pin that passes it puts a track
+  to another pad of the net, a loose stub 0.1 mm beside the pin's track and a pour over it on the board in
+  memory, one at a time, and stops unless each is found. The figures above are from a script that is not in
+  the repository. `TEC_LX1`, `TEC_LX2` and the 6.5 V converter's switch node were at 8 to 11 K up to 0.2.0 and
+  are at 5 K.
 - The cooler's 1.5 A passes single vias on `TEC_CS`, `TEC+` and `TEC-`, 7 K each by the estimate. One open via
   opens the path.
 - The whole 12 V input passes one via, of 0.6 mm drill since 0.3.0: 4 K at the 1.6 A estimated for this board (0.4 mm
