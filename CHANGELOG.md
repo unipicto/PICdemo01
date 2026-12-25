@@ -25,6 +25,12 @@ in `results/` and no firmware changed. Nothing was built or measured.
   the rail's side, or where either cannot be traced. On the board of 0.2.0 it finds 11 taps and 3 rails.
   Copper of one net that lies closer than the 0.15 mm gap rule without touching counts as joined, at the point
   that hurts most: the rule check holds that gap between nets only, and a fabricator may close it.
+- `controller/check_supply.py` judges the cooler driver's two sense pins. It finds them on the board, as the IC
+  pins on either net of a resistor whose value is given in milliohms. With the resistor's pad taken away, a pin's
+  copper must hold no other pad, and no other copper of its net, pours included, may lie within 0.15 mm of it;
+  a pin with no track to the pad fails too. Both pins pass on the committed board. Tried by hand on earlier
+  boards: the board of 0.2.0 fails on `CS` (two pads hang on the pin's track), the board with the first pours
+  fails on the pour and on nothing else, and a new routing before its re-lay and touch-up steps fails on both.
 - `EXPORT=1 ./build.sh controller` writes the fabrication files from the board as it is.
 
 ### Fixed
@@ -62,14 +68,11 @@ in `results/` and no firmware changed. Nothing was built or measured.
 - Three reference resistors (`SOA`, `DBRfb`, `DBRrb`) still hang on a rail that passes through their pad: an
   offset of 0.09, 0.06 and 0.02 % of full scale that moves with the other sources' currents, inside the 0.1 %
   the check allows. The script found no way to lead the rail past these three pads.
-- No check measures the copper between the cooler driver's sense pins and the sense resistor. A new routing
-  run can bring the error back unseen; the script would lay each pin's track again where it finds a way, and
-  lays no pour over it. On the committed board neither pin shares copper with the cooler's current, and
-  outside the resistor's pads no other copper of their nets lies within 0.15 mm of their tracks. That was
-  measured with a script that is not in the repository.
+- The row for the cooler's sense pins has no negative test in the build or the workflow: that it fails on a
+  faulty board was shown by hand on three earlier boards (see Added), and `--drop VNEG` does not reach it.
 - The rule check holds the 0.15 mm gap between nets only. Inside a net the board has 180 closer places (156 on
-  the board of 0.2.0). The supply check counts them as joined for the current sources; for the cooler's sense
-  pins no check does.
+  the board of 0.2.0). The supply check counts them as joined for the current sources and for the cooler's
+  sense pins.
 - The routing chain was run on a copy, first with the script as it was before the cooler's second sense pin
   and the rule against pours over a sense track. It stopped in `touchup.py` at the
   two vias on one spot (see Fixed). With one of them taken out by hand the touch-up ran through and the supply
