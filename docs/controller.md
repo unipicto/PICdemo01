@@ -102,9 +102,9 @@ current source cannot exceed 135 % of its full scale whatever the converter says
   0.2.0), left by the router and by these scripts alike. In the current sources' nets most
   lie between pieces of one and the same track, or at a pad. A fabricator may close them. `check_supply.py`
   therefore takes copper of one net that is closer than the gap rule as joined, at the point that hurts most:
-  the tap's track against the load's, the reference's track and pad against the rest of the rail. The figures
-  below are read that way. With that distance at 0.3 mm instead, several sources would fail: the margin is
-  the gap rule, not more.
+  the tap's track against the load's, the reference's track and pad against the rest of the rail, a cooler
+  sense pin's copper against the rest of its net. The figures below are read that way. With that distance at
+  0.3 mm instead, several sources would fail: the margin is the gap rule, not more.
   The committed board is the routing run of 0.1.0 with this script applied to it, not a new run. A new run ends
   with the script (`autoroute.py`). One such run was made on a copy. It
   stopped in `touchup.py`, at two vias that `relay.py` had laid on one spot (since corrected). With one of them
