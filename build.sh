@@ -61,8 +61,8 @@ if [ "${1:-}" = controller ]; then
     "$KICAD/python" controller/autoroute.py | tail -8
   fi
   "$KICAD/python" controller/check_supply.py | tail -1        # every supply-class net, the current sources and their taps, the cooler's sense pins
+  "$KICAD/python" controller/fit_check.py | tail -1           # and the fit on the chip board
   if [ "${ROUTE:-}" = 1 ] || [ "${EXPORT:-}" = 1 ]; then       # EXPORT=1: after touchup.py was run by hand on the committed board
-    "$KICAD/python" controller/fit_check.py | tail -1
     (cd controller && "$KICAD/kicad-cli" pcb drc --severity-all --schematic-parity --exit-code-violations -o drc.rpt controller.kicad_pcb | tail -2)
     (cd controller && "$KICAD/kicad-cli" pcb render --side top -w 2000 -h 1950 -o drawings/render_top.png controller.kicad_pcb > /dev/null)
     (cd controller && "$KICAD/kicad-cli" pcb render --side bottom -w 2000 -h 1950 -o drawings/render_bottom.png controller.kicad_pcb > /dev/null)

@@ -9,7 +9,8 @@ board's copper is at least a minor version.
 The open item of 0.2.0 and what it brought to light are worked off in copper, with the script of the successor project and this board's own
 table. The controller board keeps its revision letter; its fabrication files, 3D model, renders and rule check
 report are new. The board was not routed anew: `controller/touchup.py` was run on the committed board. No result
-in `results/` and no firmware changed. Nothing was built or measured.
+in `results/` changed. The firmware image is new: it starts the processor's watchdog (see Fixed). Nothing was
+built or measured.
 
 ### Added
 - `controller/touchup.py`, run at the end of the routing and on the committed board. For each current source it
@@ -38,6 +39,10 @@ in `results/` and no firmware changed. Nothing was built or measured.
 - `EXPORT=1 ./build.sh controller` writes the fabrication files from the board as it is.
 
 ### Fixed
+- Firmware: the processor's independent watchdog now runs (0.5 s, reloaded once per control step). Before, a
+  halt or a hang left the enables and set values as they were, with nothing watching the temperature. A reset
+  brings everything up off, and the pull resistors hold the enables off meanwhile. The image of 0.2.0 and
+  before does not have it. Never run on a board: bring-up step B15 is new.
 - `check_supply.py` traced a current source's tap without regard to the copper layer: a track that passes under a
   surface pad on the other side counted as joined to it. On the board of 0.2.0 one source read 0.03 % low
   (`SOA` 0.50 %, is 0.53 %). Vias now join the layers, and a pad joins only what lies on its own side.
@@ -48,6 +53,9 @@ in `results/` and no firmware changed. Nothing was built or measured.
   unconnected. Not tried by a new routing run.
 
 ### Changed
+- The fit check over the chip board (`controller/fit_check.py`) runs in every `./build.sh controller` and in the
+  board job of the `check` workflow. Before, it ran only with a routing or export run, and never in the
+  workflow.
 - Current sources, sense side: tap and load leave the sense resistor's pad on tracks of their own on 10 of 11
   sources. The copper they shared added up to 0.65 % to the sense resistor and now adds nothing on those ten.
   `PHASEb`'s tap joins the load's track 12 mm from the pad instead of 25 mm: 0.07 %, was 0.13 %, and inside the
@@ -90,6 +98,9 @@ in `results/` and no firmware changed. Nothing was built or measured.
   board that passes.
 - `touchup.py` lays a load track of any length where a tap finds no other way; the check's 1.0 ohm is what stops
   one that is too long.
+- The fit check lists every socket pin that the controller ties to ground and passes it; it does not ask which
+  pins may be grounded. Today the list is the two absorber pins (TERM, TERMb), as the circuit intends. A signal
+  pin grounded by mistake would be listed and would pass.
 - The pictures and the video under `images/` were not rendered again; they show the board before this change.
 
 ## [0.2.0] - 2026-12-22

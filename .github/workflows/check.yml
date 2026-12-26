@@ -48,6 +48,8 @@ jobs:
       - run: python3 -c "import numpy" || (apt-get update -qq && apt-get install -y -qq python3-numpy)
       - run: python3 controller/check_supply.py
       - run: if python3 controller/check_supply.py controller --drop VNEG; then echo "a supply net without a row passed"; exit 1; fi
+      # the controller's sockets and screw holes over the chip board's headers
+      - run: python3 controller/fit_check.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: reports, path: /tmp/*.rpt}

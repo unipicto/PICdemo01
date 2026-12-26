@@ -63,6 +63,7 @@ with secondary sources and which are recalled; none has yet been read from the s
 | F5 | Any fault switches everything off, latches, and erases set values on `clear` | state machine | `cargo test`; twin: thermistor fault | checked, simulated |
 | F6 | Host watchdog | `watchdog_ms` | `cargo test` | checked; off in the released build and not switchable by command |
 | F7 | Runs on the board: SPI frames, converter commands, USB | `firmware/board/` | builds; frames from memory | hardware B8 to B13 |
+| F8 | A halted or hung processor leaves nothing on: it is reset within 0.5 s and comes up off | the processor's independent watchdog, started first and reloaded once per control step (`firmware/board/src/main.rs`); pull resistors on the enables (`controller/circuit.py`) | builds; the watchdog's start and reload writes are in the image | hardware B15 |
 
 ## Use
 

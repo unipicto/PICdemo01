@@ -91,6 +91,7 @@ and set the values again.
 | `Fault(TooHot)` | thermistor node below 0.76 V, about 45 °C | cooler polarity, heat sinking of the base plate |
 | `Fault(Supply)` | 12 V input outside 10.8 to 13.2 V | the supply and its cable |
 | `Fault(HostSilent)` | no command for longer than the host watchdog time | only when the watchdog is on; in the released firmware it is off (`watchdog_ms: 0` in `firmware/src/lib.rs`) and can only be changed by rebuilding |
+| `Off` without a `stop`, set values gone | the processor restarted: its watchdog reset it after a halt or a hang of more than 0.5 s, or the supply dipped | set the values and `start` again; if it happens twice, note what was running |
 
 ## Board facts
 

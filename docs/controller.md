@@ -42,6 +42,8 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 - After that the PC sees a standard debug probe and a serial port. Any tool that speaks that probe
   protocol can flash and debug the controller.
 - A 5-pin header carries the same debug signals for an external probe.
+- From memory, to check at bring-up: the watchdog keeps counting while a debugger holds the processor, unless the
+  debug tool freezes it. A stop of more than 0.5 s can then end in a reset.
 - The controller's own USB port is a serial port only. Its boot pin is tied low: it cannot be flashed
   through that port.
 
@@ -57,7 +59,7 @@ current source cannot exceed 135 % of its full scale whatever the converter says
 | `controller.kicad_sch`, `sheets/`, `drawings/schematic.pdf`, `erc.rpt` | schematic, 0 electrical rule violations |
 | `controller.kicad_pcb`, `drc.rpt` | the routed board and KiCad's rule check report |
 | `drawings/placement.pdf`, `drawings/render_top.png`, `drawings/render_bottom.png` | placement drawing and renders |
-| `fit_check.py` | checks the sockets, screw holes and clear area against the chip board |
+| `fit_check.py` | checks the sockets, screw holes and clear area against the chip board, in every controller build |
 | `fab/`, `controller.step` | fabrication files and 3D model |
 | `bom.csv`, `channels.csv` | bill of materials; channel table shared with the firmware |
 
@@ -311,7 +313,9 @@ OK supply paths: controller, 15 nets in a supply class, 11 current sources, 2 se
 **Fit over the chip board** (`fit_check.py`, plan view only): 29 socket pins sit on 5 headers pin for
 pin with matching signals, two screw holes line up, and no chip-board part lies under the controller
 except the mating headers. The controller leaves three header pins open (R1, R2, TPD) and ties the two
-absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are not checked.
+absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are not checked. The check runs in
+every `./build.sh controller` and in the `check` workflow; up to 0.2.0 it ran only with a routing or export run.
+It lists the pins tied to ground and passes them: it does not ask which pins may be grounded.
 
 - Fabrication files: `fab/` (Gerber for 4 copper layers, mask, paste, silk, outline; drill files and
   maps; placement list) and `controller.step`.
@@ -357,6 +361,9 @@ reads all eight read-out converter inputs (the thermistor is input 5, counting f
 current and the 12 V monitor, runs one control step, and
 writes the 16 set-point outputs, the cooler set-point and the enables, set values before enables. It
 answers the commands on both serial ports: the probe's (115 200 baud) and the board's own USB port.
+The processor's independent watchdog is started before anything else, with a limit of 0.5 s, and reloaded at the
+end of every control step and nowhere else. A halt or a hang in any part of the program therefore resets the
+chip: the pull resistors hold the enables off meanwhile, and it comes up `Off` with the set values gone.
 Built: `firmware/picdemo01-controller.hex`, 56 kB of the 128 kB flash. Never run on a board.
 
 - Build: `rustup target add thumbv7em-none-eabihf`, then `cargo build --release` in `firmware/board/`.
