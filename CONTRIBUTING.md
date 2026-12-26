@@ -42,6 +42,8 @@ stage with the tools in their default places.
    - `controller/check_supply.py` and `controller/fit_check.py` with KiCad's Python, for the controller or the chip
      board. A net you put in a supply class needs a
      row in the script's table or a stated reason, or the check fails.
+     The fit check loads the socket footprints from KiCad's library: where KiCad is not in its standard Windows
+     folder, set `KICAD10_FOOTPRINT_DIR` to the footprint folder first (`/usr/share/kicad/footprints` in the workflow)
 3. Add a line to `CHANGELOG.md` under "Unreleased". If a number in `results/` changed,
    say by how much and why.
 4. Keep documents plain: describe parts by function ("a USB-C debug probe"), and put part

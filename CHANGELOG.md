@@ -55,7 +55,9 @@ built or measured.
 ### Changed
 - The fit check over the chip board (`controller/fit_check.py`) runs in every `./build.sh controller` and in the
   board job of the `check` workflow. Before, it ran only with a routing or export run, and never in the
-  workflow.
+  workflow. A socket pin tied to ground passes only for the two absorber pins (`circuit.ABSORBERS`); before, any
+  pin tied to ground passed. Tried on a copy of the board with the socket pin of `GAIN` put on ground: the check
+  stops on that pin, and the check as it was passes it.
 - Current sources, sense side: tap and load leave the sense resistor's pad on tracks of their own on 10 of 11
   sources. The copper they shared added up to 0.65 % to the sense resistor and now adds nothing on those ten.
   `PHASEb`'s tap joins the load's track 12 mm from the pad instead of 25 mm: 0.07 %, was 0.13 %, and inside the
@@ -98,9 +100,6 @@ built or measured.
   board that passes.
 - `touchup.py` lays a load track of any length where a tap finds no other way; the check's 1.0 ohm is what stops
   one that is too long.
-- The fit check lists every socket pin that the controller ties to ground and passes it; it does not ask which
-  pins may be grounded. Today the list is the two absorber pins (TERM, TERMb), as the circuit intends. A signal
-  pin grounded by mistake would be listed and would pass.
 - The pictures and the video under `images/` were not rendered again; they show the board before this change.
 
 ## [0.2.0] - 2026-12-22

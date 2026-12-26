@@ -315,7 +315,7 @@ pin with matching signals, two screw holes line up, and no chip-board part lies 
 except the mating headers. The controller leaves three header pins open (R1, R2, TPD) and ties the two
 absorber pins (TERM, TERMb) to ground, both as the circuit intends. Heights are not checked. The check runs in
 every `./build.sh controller` and in the `check` workflow; up to 0.2.0 it ran only with a routing run.
-It lists the pins tied to ground and passes them: it does not ask which pins may be grounded.
+A socket pin tied to ground passes only if `circuit.py` names it as an absorber pin (`ABSORBERS`).
 
 - Fabrication files: `fab/` (Gerber for 4 copper layers, mask, paste, silk, outline; drill files and
   maps; placement list) and `controller.step`.
